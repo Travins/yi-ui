@@ -1,0 +1,74 @@
+---
+title: 个人中心
+titleEn: Account Center
+description: 管理个人资料、登录方式、安全凭据与设备，支持数据导出和注销冷静期。
+group: app
+status: new
+---
+
+<BlockViewer name="account-01" />
+
+## 安装
+
+<InstallCommand name="account-01" />
+
+安装后访问 `/account`，也可以在已有页面中引入 `Account01`。
+
+## 用法
+
+```tsx
+"use client"
+
+import { Account01 } from "@/components/account-01/account-01"
+
+export default function AccountPage() {
+  return <Account01 defaultSection="profile" />
+}
+```
+
+传入 `account`、`connections`、`passkeys` 和 `sessions` 时，这些数据由调用方控制。写操作成功后，在对应回调中更新数据或重新请求。省略这些属性会用示例数据，写操作会更新区块内的数据。用 `defaultAccount` 可覆盖非受控账号的初始值。
+
+`section` 和 `onSectionChange` 可以接入应用自己的分区状态。组件发起的分区切换会检查资料是否有未保存的修改。调用方直接改变受控分区时，由调用方处理离开确认。
+
+## 示例
+
+- **个人资料**。点击资料完整度下的链接可聚焦首个缺失字段。头像使用单文件槽位做本地预览。保存时先调用 `onUploadAvatar`，再把返回的地址交给 `onSaveProfile`。
+- **账号绑定**。更换手机或邮箱时，先向新地址发送验证码，提交前再验证当前身份。账号至少保留一个可用的手机号、已验证邮箱或第三方登录。实名认证的姓名由调用方传入脱敏值，区块用证件号组件的格式化函数遮盖证件号。
+- **登录与安全**。查看登录设备、当前会话和异常登录记录。验证器设置回调返回用于手动设置的密钥，验证码由启用回调校验。重新生成的恢复码只在本次对话框中显示。
+- **账号操作**。先准备导出文件，再交由下载回调处理。注销须输入用户名确认，剩余天数以服务端返回的注销时间为准。
+- **失败路径**。预览里可以试用用户名 `admin`、昵称「保存失败」、验证码 `000000`，以及下线 Windows PC。验证码用 `123456`，演示密码用 `Cloud-2026`。演示验证成功后 5 分钟内免重复输入。
+
+## API
+
+<PropsTable name="account-01" component="Account01" />
+
+公开类型从 `account-01.tsx` 导出。完整签名和数据字段见 `types.ts`。
+
+| 用途       | 属性                                                                                                                                                                             |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 数据       | `account`、`defaultAccount`、`connections`、`sessions`、`loginHistory`、`passkeys`、`regions`                                                                                    |
+| 分区       | `section`、`defaultSection`、`onSectionChange`                                                                                                                                   |
+| 资料       | `onSaveProfile`、`onUploadAvatar`、`onCheckUsername`。检查回调会收到可取消的 `signal`                                                                                            |
+| 绑定       | `onSendContactCode`、`onChangeContact`、`onResendEmailVerification`、`onConnect`、`onDisconnect`、`onStartVerification`                                                          |
+| 凭据       | `onChangePassword`、`onStartAuthenticator`、`onEnableAuthenticator`、`onDisableAuthenticator`、`onAddPasskey`、`onRenamePasskey`、`onDeletePasskey`、`onRegenerateRecoveryCodes` |
+| 设备       | `onRevokeSession`、`onRevokeOtherSessions`                                                                                                                                       |
+| 导出和注销 | `onPrepareExport`、`onDownloadExport`、`onScheduleDeletion`、`onCancelDeletion`、`coolingOffDays`                                                                                |
+| 二次验证   | `onReauthenticate(action)` 返回 `Promise<boolean>`。返回 `false` 取消本次操作。省略时演示直接通过                                                                                |
+| 本地化     | `labels`、`controlLabels`、`locale`                                                                                                                                              |
+| 验证码     | `resendSeconds`，默认 60 秒                                                                                                                                                      |
+
+保存和提交回调抛出的 `Error.message` 会显示在当前操作附近。地区可传树形数据或返回地区树的异步函数。
+
+## 可访问性
+
+宽屏使用按钮导航。容器宽度小于 768 px 时切换为分段选择，可用方向键切换。分区切换后焦点移到分区标题，完整度和安全建议可定位到对应操作。
+
+对话框使用焦点陷阱，取消或按 Esc 退出时回到触发按钮。用户名可用性、保存状态和验证码发送结果会自动播报。
+
+## 注意事项
+
+日期使用 Unix 毫秒时间戳，按中国标准时间显示。注销剩余天数在挂载后计算。实际接入时，请在服务端验证身份、验证码和最后一种登录方式，并由服务端管理注销及导出的状态。示例数据和默认回调可用于预览。
+
+## 源码
+
+<ComponentSource name="account-01" />

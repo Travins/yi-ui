@@ -221,6 +221,7 @@ export const registryExamples: Record<string, LazyExoticComponent<ComponentType>
 
 // 区块 / 页面的整页预览，键为 registry 条目名
 export const registryViews: Record<string, LazyExoticComponent<ComponentType>> = {
+  "account-01": lazy(() => import("./blocks/account-01/demo")),
   "agent-chat-01": lazy(() => import("./blocks/agent-chat-01/demo")),
   "app-shell-01": lazy(() => import("./pages/app-shell-01/demo")),
   "auth-01": lazy(() => import("./blocks/auth-01/demo")),
