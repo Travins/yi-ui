@@ -40,8 +40,10 @@ const barSelectVariants = cva(
     defaultVariants: { size: "default" },
   },
 )
+// 触屏或窄视口（< 640px）用底部面板，与 bar-date-range 一致
+const SHEET_QUERY = "(max-width: 639px), (pointer: coarse)"
 function subscribePointer(notify: () => void) {
-  const media = window.matchMedia("(pointer: coarse)")
+  const media = window.matchMedia(SHEET_QUERY)
   media.addEventListener("change", notify)
   return () => media.removeEventListener("change", notify)
 }
@@ -108,12 +110,12 @@ function BarSelect(props: BarSelectProps) {
       setQuery("")
     }
   }
-  const coarse = React.useSyncExternalStore(
+  const sheet = React.useSyncExternalStore(
     subscribePointer,
-    () => window.matchMedia("(pointer: coarse)").matches,
+    () => window.matchMedia(SHEET_QUERY).matches,
     () => false,
   )
-  const Trigger = coarse ? Button : ComboboxTrigger
+  const Trigger = sheet ? Button : ComboboxTrigger
   const values = Array.isArray(value) ? value : value ? [value] : []
   const selected = values
     .map((v) => options.find((o) => o.value === v))
@@ -153,7 +155,7 @@ function BarSelect(props: BarSelectProps) {
           showClear={false}
           className={cn(
             "m-0! h-9! rounded-none! border-0! border-b! border-border! bg-transparent! shadow-none! has-[[data-slot=input-group-control]:focus-visible]:ring-0! [&_[data-slot=input-group-addon]:empty]:hidden [&_input]:text-base md:[&_input]:text-sm",
-            coarse && "h-11! px-2",
+            sheet && "h-11! px-2",
           )}
         >
           <InputGroupAddon>
@@ -165,7 +167,7 @@ function BarSelect(props: BarSelectProps) {
       <ComboboxList
         className={cn(
           "overflow-auto p-1!",
-          coarse
+          sheet
             ? "max-h-[50dvh] px-3! [&_[data-slot=combobox-item]]:min-h-11 [&_[data-slot=combobox-item]]:text-base"
             : "max-h-72",
         )}
@@ -220,7 +222,7 @@ function BarSelect(props: BarSelectProps) {
           </ComboboxGroup>
         ))}
       </ComboboxList>
-      {coarse ? (
+      {sheet ? (
         // 触屏：底部两颗等宽大按钮，留出安全区
         <div className="grid grid-cols-2 gap-3 border-t border-border p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <Button
@@ -284,9 +286,9 @@ function BarSelect(props: BarSelectProps) {
         multiple={multiple}
         value={value}
         disabled={disabled}
-        open={!disabled && !coarse && open}
+        open={!disabled && !sheet && open}
         onOpenChange={(next) => {
-          if (coarse || (disabled && next)) return
+          if (sheet || (disabled && next)) return
           setOpen(next)
           if (!next) setQuery("")
         }}
@@ -294,7 +296,7 @@ function BarSelect(props: BarSelectProps) {
         onInputValueChange={setQuery}
         itemToStringLabel={text}
         filter={null}
-        inline={coarse}
+        inline={sheet}
         onValueChange={(next) => {
           setValue(next)
           setQuery("")
@@ -354,7 +356,7 @@ function BarSelect(props: BarSelectProps) {
             </div>
           )}
           <Trigger
-            {...(coarse
+            {...(sheet
               ? {
                   type: "button" as const,
                   variant: "ghost" as const,
@@ -369,11 +371,11 @@ function BarSelect(props: BarSelectProps) {
             id={id}
             aria-label={props["aria-label"]}
             aria-labelledby={label ? `${id}-label ${id}-value` : undefined}
-            aria-expanded={coarse ? sheetOpen : open}
+            aria-expanded={sheet ? sheetOpen : open}
             aria-invalid={!!error}
             // 触屏时列表内联在底部面板里，Combobox 不再自己弹出，由触发键打开面板
             onClick={() => {
-              if (coarse) changeSheetOpen(true)
+              if (sheet) changeSheetOpen(true)
             }}
             aria-describedby={
               [error && `${id}-error`, description && `${id}-description`]
@@ -413,7 +415,7 @@ function BarSelect(props: BarSelectProps) {
                 </>
               )}
             </span>
-            {coarse && (
+            {sheet && (
               <ChevronDown
                 aria-hidden="true"
                 className="size-4 text-muted-foreground"
@@ -435,7 +437,7 @@ function BarSelect(props: BarSelectProps) {
             </Button>
           )}
         </div>
-        {coarse ? (
+        {sheet ? (
           <Sheet open={!disabled && sheetOpen} onOpenChange={changeSheetOpen}>
             <SheetContent
               side="bottom"

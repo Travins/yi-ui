@@ -20,7 +20,7 @@
     "qa:loading": "tsx scripts/qa-loading.ts",
     "qa:interaction": "tsx scripts/qa-interaction.ts",
     "qa:shots": "tsx scripts/qa-shots.ts",
-    "test": "node --import tsx --test scripts/*.test.ts && pnpm test:chinese-number && tsx scripts/registry-lint/self-test.ts",
+    "test": "node --import tsx --test scripts/*.test.ts && pnpm test:chinese-number && tsx scripts/registry-lint.ts --self-test",
     "test:chinese-number": "tsx scripts/chinese-number-self-test.ts",
     "regions:build": "env -u ALL_PROXY -u all_proxy -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy tsx scripts/build-china-regions.ts"
   },
