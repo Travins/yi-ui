@@ -39,6 +39,7 @@
 | [file-upload](https://yiui.dev/md/components/file-upload.md) | 文件上传 | `@/components/ui/file-upload/file-upload` | 多文件选择与证件槽位，支持拖放、拍照、格式大小校验与受控上传状态，组件不发送请求。 |
 | [bar-field](https://yiui.dev/md/components/bar-field.md) | 方条文本框 | `@/components/ui/bar-field/bar-field` | 方条系列基础文本框，支持标签、图标、后缀和错误提示。 |
 | [bar-select](https://yiui.dev/md/components/bar-select.md) | 方条下拉选择 | `@/components/ui/bar-select/bar-select` | 方条下拉选择，支持搜索、多选、分组与触屏底部面板。 |
+| [bar-date-range](https://yiui.dev/md/components/bar-date-range.md) | 方条日期范围 | `@/components/ui/bar-date-range/bar-date-range` | 通过快捷项、日历或直接输入选择起止日期，适合订单筛选、对账和排班。 |
 | [color-picker](https://yiui.dev/md/components/color-picker.md) | 颜色选择 | `@/components/ui/color-picker/color-picker` | 可直接编辑 HEX 的方条颜色选择，支持二维取色、透明度与预设色板。 |
 | [palette-editor](https://yiui.dev/md/components/palette-editor.md) | 配色编辑器 | `@/components/ui/palette-editor/palette-editor` | 编辑有序配色，提供色觉模拟与可区分性提示。 |
 

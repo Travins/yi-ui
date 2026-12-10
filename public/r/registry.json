@@ -3784,6 +3784,74 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bar-date-range",
+      "title": "方条日期范围",
+      "description": "用快捷项、日历或键入日期选择连续区间，支持表单和触屏底部面板。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/bar-date-range/bar-date-range.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bar-date-range/bar-date-range.tsx"
+        },
+        {
+          "path": "src/registry/ui/bar-date-range/types.ts",
+          "type": "registry:ui",
+          "target": "@ui/bar-date-range/types.ts"
+        },
+        {
+          "path": "src/registry/ui/bar-date-range/config.ts",
+          "type": "registry:ui",
+          "target": "@ui/bar-date-range/config.ts"
+        },
+        {
+          "path": "src/registry/ui/bar-date-range/dates.ts",
+          "type": "registry:ui",
+          "target": "@ui/bar-date-range/dates.ts"
+        },
+        {
+          "path": "src/registry/ui/bar-date-range/calendar-grid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bar-date-range/calendar-grid.tsx"
+        },
+        {
+          "path": "src/registry/ui/bar-date-range/range-panel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bar-date-range/range-panel.tsx"
+        },
+        {
+          "path": "src/registry/hooks/use-controllable-state.ts",
+          "type": "registry:ui",
+          "target": "hooks/use-controllable-state.ts"
+        },
+        {
+          "path": "src/registry/hooks/use-now.ts",
+          "type": "registry:ui",
+          "target": "hooks/use-now.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-edge": "var(--edge)"
+        },
+        "light": {
+          "edge": "color-mix(in oklch, var(--foreground) 12%, transparent)"
+        },
+        "dark": {
+          "edge": "color-mix(in oklch, var(--foreground) 18%, transparent)"
+        }
+      },
+      "type": "registry:ui"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "color",
       "title": "颜色计算",
       "description": "零依赖 HEX、RGB、HSV 与 HSL 颜色转换。",

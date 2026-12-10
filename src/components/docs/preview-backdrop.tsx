@@ -11,6 +11,7 @@ const BACKDROPS: Record<string, "dots" | "grid"> = {
   "palette-editor": "dots",
   "bar-field": "dots",
   "bar-select": "dots",
+  "bar-date-range": "dots",
   "grid-toolbar": "dots",
   "context-panel": "dots",
   "grid-pagination": "dots",

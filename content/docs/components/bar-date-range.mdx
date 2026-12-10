@@ -1,0 +1,85 @@
+---
+title: 方条日期范围
+titleEn: Bar Date Range
+description: 通过快捷项、日历或直接输入选择起止日期，适合订单筛选、对账和排班。
+group: input
+status: new
+---
+
+<ComponentPreview name="bar-date-range-demo" />
+
+## 安装
+
+<InstallCommand name="bar-date-range" />
+
+## 用法
+
+```tsx
+import { BarDateRange } from "@/components/ui/bar-date-range/bar-date-range"
+
+export function ReportPeriod() {
+  return <BarDateRange label="报表期间" name="period" clearable />
+}
+```
+
+值为 `{ from: string; to: string } | null`。两个字段都是本地日历日期 `YYYY-MM-DD`，包含首尾两天，同一天也可以构成区间。用 `defaultValue` 指定初值，或由 `value` 和 `onValueChange` 管理当前值。
+
+桌面上点一个快捷项即可应用。自选时先点起点，再点终点，反向点击会自动对调。在输入框中可以使用 `2026-12-01`、`2026/12/1` 或 `20261201`，失焦时校验并整理格式，按 Enter 或「确定」应用。清空后值为 `null`。
+
+## 示例
+
+### 快捷项与自定义日期
+
+默认提供今天、昨天、近 7 天、近 30 天、本月和上月。「本月」包含月末，「近 7 天」包含今天。用 `presets` 替换快捷项，每项的 `getRange(today)` 接收本地日期。传空数组时仍可用日历或手输选择。
+
+<ComponentPreview name="bar-date-range-presets-demo" />
+
+### 限制可选范围
+
+`min`、`max` 均包含当天。示例禁用周末，周五到下周一也无法提交，因为区间中间经过了禁用日。`maxDays` 计算含首尾的天数。快捷项、日历和手输遵守相同的限制。
+
+<ComponentPreview name="bar-date-range-limits-demo" />
+
+### 表单提交与重置
+
+`name="period"` 会提交两个隐藏字段 `period_from`、`period_to`，未选时两个值均为空字符串。重置表单会丢弃面板草稿，并恢复 `defaultValue`（默认空）。受控时，调用方通过 `onValueChange` 接收重置请求。
+
+<ComponentPreview name="bar-date-range-form-demo" />
+
+### 订单筛选工具栏
+
+在 `GridToolbarItem` 上设置 `grow`，字段会铺满这一格。改变区间会立即筛选下方订单。
+
+<ComponentPreview name="bar-date-range-toolbar-demo" />
+
+### 手机体验
+
+触屏设备或视口窄于 640px 时，底部面板显示一个月。点「确定」后应用草稿，点「取消」、按 Esc 或点遮罩会保留原值。这个示例使用 `presentation="sheet"`，桌面上也可体验。
+
+<ComponentPreview name="bar-date-range-mobile-demo" />
+
+## API
+
+<PropsTable name="bar-date-range" component="BarDateRange" />
+
+入口另导出 `BarDateRangeProps`、`BarDateRangeValue`、`BarDateRangePreset` 和 `BarDateRangeLabels`。用 `labels` 覆盖控件名称、操作、校验消息、快捷项名称、星期以及月份和区间的显示格式。
+
+| 部位 | data-slot |
+| --- | --- |
+| 字段 | `bar-date-range` |
+| 触发按钮 | `bar-date-range-trigger` |
+| 面板内容 | `bar-date-range-panel` |
+| 日历 | `bar-date-range-calendar` |
+| 面板校验消息 | `bar-date-range-error` |
+
+## 可访问性
+
+用 Tab 在快捷项、输入框、日历和操作键之间移动。日历只有一个 Tab 停靠点。左右键移动一天，上下键移动一周，Home / End 跳到当周的周一 / 周日，PageUp / PageDown 切换月份。Enter 或空格选中当前日期，Esc 关闭并把焦点还给触发按钮。输入错误通过常驻的礼貌型实时区域播报，校验文字也通过 `aria-describedby` 关联。
+
+## 注意事项
+
+实时的「今天」在水合后按设备本地时区计算。可用 `today` 传入固定日期，让示例和测试在跨时区或跨午夜时得到相同结果。禁用回调接收规范的日期字符串，并对区间中的每个日期生效。
+
+## 源码
+
+<ComponentSource name="bar-date-range" />
