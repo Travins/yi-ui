@@ -7,7 +7,7 @@ import {
   Copy,
   Share,
 } from "lucide-react"
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 import { useEffect, useRef, useState } from "react"
 import {
   DropdownMenu,

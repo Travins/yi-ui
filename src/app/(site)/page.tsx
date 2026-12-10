@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 import { ArrowUpRight, Globe, Mail } from "lucide-react"
 import type { ComponentType, SVGProps } from "react"
 

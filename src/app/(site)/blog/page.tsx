@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 import { ArrowUpRight } from "lucide-react"
 import { siteConfig } from "@/config/site"
 import { PostEntry } from "@/components/blog/post-entry"

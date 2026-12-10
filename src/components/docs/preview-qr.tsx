@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 import { Smartphone } from "lucide-react"
 import { encode } from "uqr"
 

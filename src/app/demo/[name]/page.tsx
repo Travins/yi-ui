@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs"
 import type { Metadata, Viewport } from "next"
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 import { ChevronLeft } from "lucide-react"
 
 import { cn } from "@/lib/utils"

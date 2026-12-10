@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 
 import { SiteShell } from "@/components/site/site-shell"
 import { buttonVariants } from "@/components/ui/button"

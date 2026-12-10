@@ -1,5 +1,5 @@
 import { Fragment } from "react"
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 import { ArrowUpRight } from "lucide-react"
 
 import { entryGroup, entryTitleEn } from "@/lib/source"

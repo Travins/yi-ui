@@ -1,5 +1,5 @@
 import { NavigationProgress } from "./navigation-progress"
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 
 import { SearchButton } from "@/components/search/search-button"
 import { GithubStars } from "@/components/site/github-stars"

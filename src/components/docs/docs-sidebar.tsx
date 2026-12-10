@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 import { DocsNavScroll } from "./docs-nav-scroll"
 import { sectionNav, type NavSectionId } from "./docs-nav"
 

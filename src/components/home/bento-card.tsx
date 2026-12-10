@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 import { useId, type ComponentProps, type ReactNode } from "react"
 import { ArrowUpRight } from "lucide-react"
 

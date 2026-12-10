@@ -1,6 +1,6 @@
 "use client"
 import { ChevronDown, Terminal } from "lucide-react"
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 import type { ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import {

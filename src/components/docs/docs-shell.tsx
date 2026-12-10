@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import type { ReactNode } from "react"
 import type { TOCItemType } from "fumadocs-core/toc"

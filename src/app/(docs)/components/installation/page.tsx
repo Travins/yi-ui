@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/site/intent-link"
 import type { Metadata } from "next"
 import { siteConfig } from "@/config/site"
 import { GridSection } from "@/registry/ui/grid-layout/grid-layout"
