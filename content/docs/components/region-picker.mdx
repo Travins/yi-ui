@@ -31,9 +31,7 @@ export function AddressForm() {
       label="所在地区"
       name="region"
       required
-      regions={() =>
-        import("@/lib/china-regions").then((m) => m.chinaRegions)
-      }
+      regions={() => import("@/lib/china-regions").then((m) => m.chinaRegions)}
     />
   )
 }
@@ -102,7 +100,10 @@ type RegionOption = {
 后端回显或导出时把代码转成名称，用 `findRegionPath`（纯函数，服务端可用）：
 
 ```ts
-import { findRegionPath, formatRegionPath } from "@/components/ui/region-picker/utils"
+import {
+  findRegionPath,
+  formatRegionPath,
+} from "@/components/ui/region-picker/utils"
 import { chinaRegions } from "@/lib/china-regions"
 
 const path = findRegionPath(chinaRegions, "330106")
@@ -133,12 +134,12 @@ findRegionPath(chinaRegions, "999999") // []，找不到返回空数组
 
 搜索框在**任意层级**命中，结果显示完整路径并高亮命中部分：
 
-| 输入 | 命中 |
-| --- | --- |
-| `杭州`、`西湖` | 名称包含 |
-| `hangzhou`、`hang zhou` | 全拼，去掉空格后匹配 |
-| `hz` | 拼音首字母 |
-| `3301` | 代码前缀 |
+| 输入                                      | 命中                                                   |
+| ----------------------------------------- | ------------------------------------------------------ |
+| `杭州`、`西湖`                            | 名称包含                                               |
+| `hangzhou`、`hang zhou`                   | 全拼，去掉空格后匹配                                   |
+| `hz`                                      | 拼音首字母                                             |
+| `3301`                                    | 代码前缀                                               |
 | `杭州 西湖`、`浙江 杭州`、`hangzhou xihu` | 带路径：最后一个词命中本级，其余的词命中本级或任一上级 |
 
 排序：完全匹配与开头匹配优先，同级时层级浅的优先，再同级保持数据里的顺序；最多显示 50 条，超出时列表下方提示缩小范围。选中末级节点直接确认；选中非末级节点则跳到它的下级继续选。
@@ -250,8 +251,15 @@ function searchRegions(
 ): RegionSearchResult[]
 
 // 高频搜索：先建一次索引，再反复查
-function createRegionIndex(regions: RegionOption[], options?: { depth?: number }): RegionIndex
-function searchRegionIndex(index: RegionIndex, query: string, limit?: number): {
+function createRegionIndex(
+  regions: RegionOption[],
+  options?: { depth?: number },
+): RegionIndex
+function searchRegionIndex(
+  index: RegionIndex,
+  query: string,
+  limit?: number,
+): {
   results: RegionSearchResult[]
   total: number // 命中总数，results 最多 limit 条
 }
@@ -294,33 +302,42 @@ type RegionPickerProps = {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   labels?: Partial<RegionPickerLabels>
-} & Omit<React.ComponentProps<"button">, /* 以上已定义的属性 */ "value" | "defaultValue" | "onChange" | "type" | "children">
+} & Omit<
+  React.ComponentProps<"button">,
+  | /* 以上已定义的属性 */ "value"
+  | "defaultValue"
+  | "onChange"
+  | "type"
+  | "children"
+>
 ```
 
 ## data-slot
 
-| 元素 | `data-slot` |
-| --- | --- |
-| 根元素 | `region-picker` |
-| 触发器 | `region-picker-trigger` |
-| 触发器里的标签 / 路径文字 | `region-picker-label` / `region-picker-value-text` |
-| 提交与校验用的隐藏输入 | `region-picker-value` |
-| 面板内容（带 `data-variant="sheet"` 或 `"popover"`） | `region-picker-panel` |
-| 手机底部面板 / 遮罩 | `region-picker-sheet` / `sheet-overlay`（内嵌模式为 `region-picker-backdrop`） |
-| 搜索框 | `region-picker-search` |
-| 步骤条 / 单个步骤（带 `data-state`：`done` / `current` / `todo`） | `region-picker-steps` / `region-picker-step` |
-| 拼音首字母分组 / 手机字母索引条 | `region-picker-group` / `region-picker-index` |
-| 选项列表 / 单项 | `region-picker-list` / `region-picker-option` |
-| 搜索命中高亮 | `region-picker-mark` |
-| 加载中 / 出错 / 无结果 | `region-picker-notice` |
-| 结果被截断的提示 | `region-picker-hint` |
-| 错误提示 | `region-picker-error` |
-| 底部操作区 | `region-picker-footer` |
+| 元素                                                              | `data-slot`                                                                    |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 根元素                                                            | `region-picker`                                                                |
+| 触发器                                                            | `region-picker-trigger`                                                        |
+| 触发器里的标签 / 路径文字                                         | `region-picker-label` / `region-picker-value-text`                             |
+| 提交与校验用的隐藏输入                                            | `region-picker-value`                                                          |
+| 面板内容（带 `data-variant="sheet"` 或 `"popover"`）              | `region-picker-panel`                                                          |
+| 手机底部面板 / 遮罩                                               | `region-picker-sheet` / `sheet-overlay`（内嵌模式为 `region-picker-backdrop`） |
+| 搜索框                                                            | `region-picker-search`                                                         |
+| 步骤条 / 单个步骤（带 `data-state`：`done` / `current` / `todo`） | `region-picker-steps` / `region-picker-step`                                   |
+| 拼音首字母分组 / 手机字母索引条                                   | `region-picker-group` / `region-picker-index`                                  |
+| 选项列表 / 单项                                                   | `region-picker-list` / `region-picker-option`                                  |
+| 搜索命中高亮                                                      | `region-picker-mark`                                                           |
+| 加载中 / 出错 / 无结果                                            | `region-picker-notice`                                                         |
+| 结果被截断的提示                                                  | `region-picker-hint`                                                           |
+| 错误提示                                                          | `region-picker-error`                                                          |
+| 错误播报（隐藏）                                                  | `region-picker-announcer`                                                      |
+| 底部操作区                                                        | `region-picker-footer`                                                         |
 
 根元素带 `data-size`、`data-disabled`，出错时带 `data-invalid`；选项带 `data-active`（键盘或鼠标高亮）与 `data-selected`（在已选路径上）；浮层打开时触发器带 `data-popup-open`。
 
 ## 可访问性
 
+- 外部传入的 `error` 通过 `aria-describedby` 关联到触发按钮。错误出现或改变时，由一个常驻的隐藏区域（`aria-live="polite"`）播报一次；可见的错误文字只供 `aria-describedby` 引用，对读屏隐藏，浏览时不会念两遍。
 - 搜索框是 **combobox**：焦点始终留在输入框，选项通过 `aria-activedescendant` 表达高亮，选项是 `role="option"`，列表是 `role="listbox"`。
 - 键盘：`↑` `↓` 逐项移动，搜索框为空时 `←` `→` 也能逐项移动；`Enter` 选择；`Backspace` 在搜索框为空时回到上一步；`Esc` 关闭并把焦点还给触发器。
 - 屏幕阅读器：每次换步骤播报「第 2 步，选择城市，共 21 项」，搜索时播报「找到 12 个结果」，通过隐藏的 `role="status"` 区域；步骤条是有序列表，当前步带 `aria-current="step"`；手机面板是带标题的对话框，打开时焦点落在关闭按钮上。

@@ -117,18 +117,19 @@ type NumberStepperLabels = {
 
 ## data-slot
 
-| 元素     | `data-slot`                |
-| -------- | -------------------------- |
-| 根元素   | `number-stepper`           |
-| 方条     | `number-stepper-control`   |
-| 上方标签 | `number-stepper-label-above` |
-| 条内标签 | `number-stepper-label`     |
-| 减号按钮 | `number-stepper-decrement` |
-| 输入框   | `number-stepper-input`     |
-| 加号按钮 | `number-stepper-increment` |
-| 单位后缀 | `number-stepper-unit` |
-| 加载图标 | `number-stepper-spinner`   |
-| 错误提示 | `number-stepper-error`     |
+| 元素             | `data-slot`                  |
+| ---------------- | ---------------------------- |
+| 根元素           | `number-stepper`             |
+| 方条             | `number-stepper-control`     |
+| 上方标签         | `number-stepper-label-above` |
+| 条内标签         | `number-stepper-label`       |
+| 减号按钮         | `number-stepper-decrement`   |
+| 输入框           | `number-stepper-input`       |
+| 加号按钮         | `number-stepper-increment`   |
+| 单位后缀         | `number-stepper-unit`        |
+| 加载图标         | `number-stepper-spinner`     |
+| 错误提示         | `number-stepper-error`       |
+| 错误播报（隐藏） | `number-stepper-announcer`   |
 
 根元素带 `data-size`；出错、禁用、只读时分别带 `data-invalid`、`data-disabled`、`data-readonly`。
 
@@ -137,7 +138,7 @@ type NumberStepperLabels = {
 - Base UI 当前可见输入默认是 text，并未声明 spinbutton；本组件补充 `role="spinbutton"` 和 `aria-valuemin/max/now`。键盘与步进逻辑仍交给 NumberField。
 - ↑ / ↓ 增减；Shift 配合上下键用 `largeStep`（默认 `step × 10`），Alt 用 `smallStep`。Home 跳到 min，End 在设置 max 时跳到 max；Enter 整理并提交，同时让输入失焦。
 - 按钮沿用 NumberField 的 `tabIndex=-1`，键盘通过输入框操作，触屏读屏仍可访问加减按钮。按钮名称可用 `labels` 覆盖。
-- 条内 `label` 与输入关联；无可见标签时传 `aria-label`，否则默认为「数量」。错误通过 `aria-describedby` 关联并播报，提交状态通过 `role="status"` 提示。
+- 条内 `label` 与输入关联；无可见标签时传 `aria-label`，否则默认为「数量」。错误通过 `aria-describedby` 关联；错误出现或改变时，由一个常驻的隐藏区域（`aria-live="polite"`）播报一次；可见的错误文字只供 `aria-describedby` 引用，对读屏隐藏，浏览时不会念两遍；提交状态通过 `role="status"` 提示。
 - 转圈仅在允许动画时旋转，减少动态效果时保留静态图标。
 
 ## 注意事项

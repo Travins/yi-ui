@@ -229,6 +229,7 @@ function BarField({
               <p
                 id={`${id}-error`}
                 data-slot="bar-field-error"
+                aria-hidden="true"
                 className="text-destructive"
               >
                 {error}
@@ -243,6 +244,15 @@ function BarField({
           {footerAction}
         </div>
       )}
+      {/* 读屏播报：常驻的礼貌型实时区域，错误出现或改变时念一次；上面可见的错误只供 aria-describedby 引用，对读屏隐藏，避免浏览时念两遍 */}
+      <span
+        data-slot="bar-field-announcer"
+        className="sr-only"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {error ?? ""}
+      </span>
     </div>
   )
 }

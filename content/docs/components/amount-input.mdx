@@ -224,6 +224,7 @@ type AmountInputProps = {
 | 人民币大写       | `amount-input-uppercase`   |
 | 估读             | `amount-input-approximate` |
 | 错误提示         | `amount-input-error`       |
+| 错误播报（隐藏） | `amount-input-announcer`   |
 | 提交用的隐藏输入 | `amount-input-value`       |
 | 读屏播报区       | `amount-input-status`      |
 
@@ -234,7 +235,7 @@ type AmountInputProps = {
 - 输入框是 `type="text"` 加 `inputMode`（有小数位用 `decimal`，整数用 `numeric`，允许负数时用 `text`，因为移动端数字键盘没有减号），不用 `type="number"`：后者不能带千分位，滚轮和方向键还会误改金额。
 - `label` 写在方条内左侧，通过 `htmlFor` 与输入框关联，点标签或条内空白都会聚焦输入框；没有可见标签时传 `aria-label`。
 - 货币符号是装饰，`aria-hidden`；金额的单位由标签或大写读数传达，所以标签最好写明，如「付款金额（元）」。
-- 错误提示通过 `aria-describedby` 与输入框关联，输入框同时有 `aria-invalid`；错误态不只靠红色，还有文字。
+- 错误提示通过 `aria-describedby` 与输入框关联，输入框同时有 `aria-invalid`；错误态不只靠红色，还有文字。错误出现或改变时，由一个常驻的隐藏区域（`aria-live="polite"`）播报一次；可见的错误文字只供 `aria-describedby` 引用，对读屏隐藏，浏览时不会念两遍。
 - 读屏策略见「原理」：描述在聚焦时朗读，敲字停顿后 polite 播报一次，不逐字打断。
 - 焦点环加在外框上（`focus-within`），键盘和鼠标聚焦都可见。
 

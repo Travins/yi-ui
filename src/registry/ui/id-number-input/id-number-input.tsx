@@ -146,7 +146,7 @@ function IdNumberInput({
       data-invalid={invalid ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       className={cn(
-        "@container/id-number-input in-data-[slot=grid-toolbar]:h-full flex w-full min-w-0 flex-col gap-1.5",
+        "@container/id-number-input flex w-full min-w-0 flex-col gap-1.5 in-data-[slot=grid-toolbar]:h-full",
         className,
       )}
     >
@@ -158,7 +158,7 @@ function IdNumberInput({
           aria-hidden="true"
           onClick={() => document.getElementById(id)?.focus()}
           data-slot="id-number-input-label-above"
-          className="hidden text-xs text-muted-foreground @max-[20rem]/id-number-input:block in-data-[slot=grid-toolbar]:hidden!"
+          className="hidden text-xs text-muted-foreground in-data-[slot=grid-toolbar]:hidden! @max-[20rem]/id-number-input:block"
         >
           {label}
         </span>
@@ -185,7 +185,7 @@ function IdNumberInput({
           <label
             data-slot="id-number-input-label"
             htmlFor={id}
-            className="shrink-0 text-muted-foreground max-md:text-sm @max-[20rem]/id-number-input:sr-only in-data-[slot=grid-toolbar]:not-sr-only! in-data-[slot=grid-toolbar]:whitespace-nowrap!"
+            className="shrink-0 text-muted-foreground in-data-[slot=grid-toolbar]:not-sr-only! in-data-[slot=grid-toolbar]:whitespace-nowrap! max-md:text-sm @max-[20rem]/id-number-input:sr-only"
           >
             {label}
           </label>
@@ -295,12 +295,21 @@ function IdNumberInput({
         <p
           id={errorId}
           data-slot="id-number-input-error"
+          aria-hidden="true"
           className="text-xs text-destructive"
-          aria-live="polite"
         >
           {errorMessage}
         </p>
       )}
+      {/* 读屏播报：常驻的礼貌型实时区域，错误出现或改变时念一次；上面可见的错误只供 aria-describedby 引用，对读屏隐藏，避免浏览时念两遍 */}
+      <span
+        data-slot="id-number-input-announcer"
+        className="sr-only"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {errorMessage}
+      </span>
       {name && (
         <input
           type="hidden"

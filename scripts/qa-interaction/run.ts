@@ -213,7 +213,11 @@ export async function runScenario(
           shot,
           visible: async (target, message) => {
             try {
-              await target.waitFor({ state: "visible" })
+              // 只看可见的那一个：输入组件的错误文字另有一份对读屏的隐藏播报副本，同一段文字会匹配两处
+              await target
+                .filter({ visible: true })
+                .first()
+                .waitFor({ state: "visible" })
             } catch {
               throw new Error(message)
             }

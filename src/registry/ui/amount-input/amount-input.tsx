@@ -252,7 +252,11 @@ function AmountInput({
       data-invalid={invalid ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       data-readonly={readOnly ? "" : undefined}
-      className={cn("flex w-full flex-col gap-1.5", !display && "in-data-[slot=grid-toolbar]:h-full", className)}
+      className={cn(
+        "flex w-full flex-col gap-1.5",
+        !display && "in-data-[slot=grid-toolbar]:h-full",
+        className,
+      )}
     >
       {display && labelNode}
       {readoutPlacement === "above" && readout}
@@ -391,11 +395,21 @@ function AmountInput({
         <p
           id={errorId}
           data-slot="amount-input-error"
+          aria-hidden="true"
           className="text-xs text-destructive"
         >
           {errorMessage}
         </p>
       )}
+      {/* 读屏播报：常驻的礼貌型实时区域，错误出现或改变时念一次；上面可见的错误只供 aria-describedby 引用，对读屏隐藏，避免浏览时念两遍 */}
+      <span
+        data-slot="amount-input-announcer"
+        className="sr-only"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {errorMessage}
+      </span>
       {name && (
         <input
           type="hidden"

@@ -410,11 +410,21 @@ function RegionPicker({
         <p
           id={errorId}
           data-slot="region-picker-error"
+          aria-hidden="true"
           className="mt-1.5 text-xs text-destructive"
         >
           {error}
         </p>
       )}
+      {/* 读屏播报：常驻的礼貌型实时区域，错误出现或改变时念一次；上面可见的错误只供 aria-describedby 引用，对读屏隐藏，避免浏览时念两遍 */}
+      <span
+        data-slot="region-picker-announcer"
+        className="sr-only"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {error ?? ""}
+      </span>
     </div>
   )
 }

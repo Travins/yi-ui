@@ -115,22 +115,23 @@ type PhoneInputLabels = {
 
 ## data-slot
 
-| 元素             | `data-slot`           |
-| ---------------- | --------------------- |
-| 根元素           | `phone-input`         |
-| 方条外框         | `phone-input-control` |
-| 条内标签         | `phone-input-label`   |
-| 输入框           | `phone-input-input`   |
-| 获取验证码按钮   | `phone-input-send`    |
-| 错误提示         | `phone-input-error`   |
-| 提交用的隐藏输入 | `phone-input-value`   |
+| 元素             | `data-slot`             |
+| ---------------- | ----------------------- |
+| 根元素           | `phone-input`           |
+| 方条外框         | `phone-input-control`   |
+| 条内标签         | `phone-input-label`     |
+| 输入框           | `phone-input-input`     |
+| 获取验证码按钮   | `phone-input-send`      |
+| 错误提示         | `phone-input-error`     |
+| 错误播报（隐藏） | `phone-input-announcer` |
+| 提交用的隐藏输入 | `phone-input-value`     |
 
 根元素带 `data-size`，出错时带 `data-invalid`，禁用带 `data-disabled`；发送按钮带 `data-state`（`idle` / `sending` / `counting` / `again`）。
 
 ## 可访问性
 
 - `label` 写在方条内左侧，通过 `htmlFor` 与输入框关联，点标签或条内空白都会聚焦输入框；没有可见标签时传 `aria-label`。
-- 错误提示通过 `aria-describedby` 关联，输入框同时带 `aria-invalid`；错误态不只靠红色，还有文字。
+- 错误提示通过 `aria-describedby` 关联，输入框同时带 `aria-invalid`；错误态不只靠红色，还有文字。错误出现或改变时，由一个常驻的隐藏区域（`aria-live="polite"`）播报一次；可见的错误文字只供 `aria-describedby` 引用，对读屏隐藏，浏览时不会念两遍。
 - 发送按钮是原生 `button`，倒计时期间 `disabled`；秒数每秒都在变，不用 `aria-live` 逐秒播报，读屏聚焦时会念出当前文字。
 
 ## 注意事项

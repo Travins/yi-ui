@@ -68,7 +68,7 @@ import { BarField } from "@/components/ui/bar-field/bar-field"
 
 ## 可访问性
 
-字段通过 label 关联输入框，error 和 description 用 aria-describedby 关联。支持 name、form 和原生输入属性；非受控表单重置恢复 defaultValue。窄容器标签移到条上方。文字输入聚焦使用加深边框，后缀按钮用键盘聚焦环。
+字段通过 label 关联输入框，error 和 description 用 aria-describedby 关联。错误出现或改变时，由一个常驻的隐藏区域（`aria-live="polite"`）播报一次；可见的错误文字只供 `aria-describedby` 引用，对读屏隐藏，浏览时不会念两遍。支持 name、form 和原生输入属性；非受控表单重置恢复 defaultValue。窄容器标签移到条上方。文字输入聚焦使用加深边框，后缀按钮用键盘聚焦环。
 
 ## 注意事项
 

@@ -129,22 +129,23 @@ type ParsedIdCard = {
 
 ## data-slot
 
-| 元素           | data-slot                 |
-| -------------- | ------------------------- |
-| 字段容器       | `id-number-input`         |
-| 方条           | `id-number-input-control` |
-| 标签           | `id-number-input-label`   |
-| 输入框         | `id-number-input-input`   |
-| 解析或长度提示 | `id-number-input-hint`    |
-| 错误提示       | `id-number-input-error`   |
-| 提交用隐藏输入 | `id-number-input-value`   |
+| 元素             | data-slot                   |
+| ---------------- | --------------------------- |
+| 字段容器         | `id-number-input`           |
+| 方条             | `id-number-input-control`   |
+| 标签             | `id-number-input-label`     |
+| 输入框           | `id-number-input-input`     |
+| 解析或长度提示   | `id-number-input-hint`      |
+| 错误提示         | `id-number-input-error`     |
+| 错误播报（隐藏） | `id-number-input-announcer` |
+| 提交用隐藏输入   | `id-number-input-value`     |
 
 容器带 `data-kind`、`data-size`，出错时带 `data-invalid`，禁用时带 `data-disabled`。
 
 ## 可访问性
 
 - 标签通过 `htmlFor` 关联输入；没有可见 `label` 时传 `aria-label`。窄容器内标签在视觉上收起，读屏仍能读取。
-- 错误态包含文字和 `aria-invalid`；提示、错误均通过 `aria-describedby` 关联，并以 `aria-live="polite"` 播报更新。
+- 错误态包含文字和 `aria-invalid`；提示、错误均通过 `aria-describedby` 关联，提示以 `aria-live="polite"` 播报更新。错误出现或改变时，由一个常驻的隐藏区域（`aria-live="polite"`）播报一次；可见的错误文字只供 `aria-describedby` 引用，对读屏隐藏，浏览时不会念两遍。
 - 保留原生文本输入的键盘操作；表单校验失败时浏览器聚焦无效输入。聚焦外框有清晰的焦点环。
 
 ## 注意事项

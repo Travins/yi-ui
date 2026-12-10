@@ -118,8 +118,13 @@ function NumberStepper({
       ariaInvalid !== "false")
   const errorId = `${id}-error`
   const description =
-    [describedBy, unit != null ? `${id}-unit` : undefined, message ? errorId : undefined].filter(Boolean).join(" ") ||
-    undefined
+    [
+      describedBy,
+      unit != null ? `${id}-unit` : undefined,
+      message ? errorId : undefined,
+    ]
+      .filter(Boolean)
+      .join(" ") || undefined
   const buttonSize =
     size === "sm" ? "icon-sm" : size === "lg" ? "icon-lg" : "icon"
   const buttonClass = buttonVariants({
@@ -160,7 +165,7 @@ function NumberStepper({
         // 只在有标签时建容器：容器查询会让无标签的自适应宽度塌成 0
         label && "@container/number-stepper w-full",
         // 工具栏的格子按内容定宽，这里取消容器查询（否则宽度塌成 0），标签始终留在条内
-        "in-data-[slot=grid-toolbar]:h-full in-data-[slot=grid-toolbar]:w-full in-data-[slot=grid-toolbar]:[container-type:normal]",
+        "in-data-[slot=grid-toolbar]:[container-type:normal] in-data-[slot=grid-toolbar]:h-full in-data-[slot=grid-toolbar]:w-full",
         className,
       )}
       value={value}
@@ -272,7 +277,15 @@ function NumberStepper({
               }
             }}
           />
-          {unit != null && <span data-slot="number-stepper-unit" aria-hidden="true" className="shrink-0 text-xs text-muted-foreground">{unit}</span>}
+          {unit != null && (
+            <span
+              data-slot="number-stepper-unit"
+              aria-hidden="true"
+              className="shrink-0 text-xs text-muted-foreground"
+            >
+              {unit}
+            </span>
+          )}
         </div>
         <NumberField.Increment
           data-slot="number-stepper-increment"
@@ -299,17 +312,30 @@ function NumberStepper({
           )}
         </NumberField.Increment>
       </NumberField.Group>
-      {unit != null && <span id={`${id}-unit`} className="sr-only">{unit}</span>}
+      {unit != null && (
+        <span id={`${id}-unit`} className="sr-only">
+          {unit}
+        </span>
+      )}
       {message && (
         <p
           id={errorId}
           data-slot="number-stepper-error"
-          role="alert"
+          aria-hidden="true"
           className="text-xs text-destructive"
         >
           {message}
         </p>
       )}
+      {/* 读屏播报：常驻的礼貌型实时区域，错误出现或改变时念一次；上面可见的错误只供 aria-describedby 引用，对读屏隐藏，避免浏览时念两遍 */}
+      <span
+        data-slot="number-stepper-announcer"
+        className="sr-only"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {message ?? ""}
+      </span>
       <span role="status" className="sr-only">
         {pending ? labels.pending : ""}
       </span>
