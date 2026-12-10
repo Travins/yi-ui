@@ -257,6 +257,13 @@ export default {
         await popup.waitFor()
         for (let index = 0; index < 7; index++) {
           await page.keyboard.press("Tab")
+          // 焦点到达边缘的焦点守卫后，下一帧才被送回对话框另一端；等它落定再断言，也避免连按快过真人
+          await page.waitForFunction(
+            () =>
+              !document.activeElement?.hasAttribute(
+                "data-base-ui-focus-guard",
+              ),
+          )
           assert(
             await popup.evaluate((element) =>
               element.contains(document.activeElement),

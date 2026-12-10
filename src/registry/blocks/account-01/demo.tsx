@@ -18,7 +18,6 @@ import { SAMPLE_ACCOUNT } from "./config"
 import {
   Account01Error,
   Account01Field,
-  cycleDialogFocus,
   footerClass,
 } from "./parts"
 
@@ -166,7 +165,6 @@ export default function Account01Demo() {
         <DialogContent
           showCloseButton={false}
           data-slot="account-01-demo-reauth"
-          onKeyDown={cycleDialogFocus}
         >
           <DialogTitle>再次验证身份</DialogTitle>
           <DialogDescription>

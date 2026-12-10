@@ -176,36 +176,6 @@ const dialogClass =
   "max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain motion-reduce:animate-none"
 const footerClass = "flex flex-wrap justify-end gap-2"
 
-// 对话框边缘直接把焦点交给另一端的控件，避免焦点守卫将 Tab 交回背景。
-function cycleDialogFocus(event: React.KeyboardEvent<HTMLElement>) {
-  if (event.key !== "Tab" || event.defaultPrevented) return
-  const controls = Array.from(
-    event.currentTarget.querySelectorAll<HTMLElement>(
-      "button, input, select, textarea, a[href], [tabindex]",
-    ),
-  ).filter(
-    (element) =>
-      element.tabIndex >= 0 &&
-      !element.matches(":disabled") &&
-      element.getClientRects().length > 0,
-  )
-  const first = controls[0]
-  const last = controls.at(-1)
-  if (!first || !last) {
-    event.preventDefault()
-    return
-  }
-  const current = event.currentTarget.ownerDocument.activeElement
-  if (
-    current === event.currentTarget ||
-    current === (event.shiftKey ? first : last)
-  ) {
-    event.preventDefault()
-    const next = event.shiftKey ? last : first
-    next.focus()
-  }
-}
-
 function Account01Dialog({
   open,
   onOpenChange,
@@ -227,7 +197,6 @@ function Account01Dialog({
       <DialogContent
         data-slot="account-01-dialog"
         className={dialogClass}
-        onKeyDown={cycleDialogFocus}
         showCloseButton={false}
       >
         <div className="grid gap-2">
@@ -290,7 +259,6 @@ function Account01Confirm({
       <AlertDialogContent
         data-slot="account-01-confirm"
         className={cn(dialogClass, "w-[calc(100%-2rem)]")}
-        onKeyDown={cycleDialogFocus}
       >
         <div className="grid gap-2">
           <AlertDialogTitle>{title}</AlertDialogTitle>
@@ -329,6 +297,5 @@ export {
   Account01Group,
   Account01Row,
   Account01Submit,
-  cycleDialogFocus,
   footerClass,
 }
