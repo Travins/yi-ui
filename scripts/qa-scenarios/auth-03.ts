@@ -2,6 +2,12 @@ import type { Page } from "playwright-core"
 
 import type { Scenario, ScenarioContext } from "./types"
 
+declare global {
+  interface Window {
+    auth03Opacity: Record<string, number>
+  }
+}
+
 const PHONE = "13800138000"
 
 const phoneField = (page: Page) =>
@@ -45,6 +51,46 @@ export default {
   name: "验证码登录",
   viewports: ["desktop"],
   steps: [
+    ...(["no-preference", "reduce"] as const).map((reducedMotion) => ({
+      name: `首屏静止，切步遵循动效偏好（${reducedMotion}）`,
+      async run(ctx: ScenarioContext) {
+        const { page, assert } = ctx
+        await page.emulateMedia({ reducedMotion })
+        const sampler = await page.addInitScript(async () => {
+          const minima: Record<string, number> = {}
+          window.auth03Opacity = minima
+          while (true) {
+            await new Promise(requestAnimationFrame)
+            const panel = document.querySelector('[data-slot="auth-03-step"]')
+            const step = panel
+              ?.closest("[data-step]")
+              ?.getAttribute("data-step")
+            if (step && panel) {
+              minima[step] = Math.min(
+                minima[step] ?? 1,
+                Number(getComputedStyle(panel).opacity),
+              )
+            }
+          }
+        })
+        try {
+          await page.reload({ waitUntil: "networkidle" })
+        } finally {
+          await sampler.dispose()
+        }
+        await enterCodeStep(ctx)
+        await page.waitForTimeout(300)
+        const minima = await page.evaluate(() => window.auth03Opacity)
+        await page.emulateMedia({ reducedMotion: "no-preference" })
+        assert(minima.phone === 1, `首屏应静止，最低透明度 ${minima.phone}`)
+        assert(
+          reducedMotion === "reduce"
+            ? minima.code === 1
+            : (minima.code ?? 1) < 0.99,
+          `第二步最低透明度 ${minima.code}，动效偏好 ${reducedMotion}`,
+        )
+      },
+    })),
     {
       name: "未同意协议时拦截并聚焦复选框",
       async run({ page, role, assert, visible }) {

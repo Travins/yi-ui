@@ -52,6 +52,63 @@ export default {
   viewports: ["desktop", "mobile"],
   steps: [
     {
+      name: "资料页显示错误时选中块随控件移动，换项时横向滑动",
+      async run({ page, role, assert, settle }) {
+        await toProfile(page)
+        await settle()
+        const group = role("radiogroup").filter({
+          has: role("radio", { name: "仅自己" }),
+        })
+        const sample = (axis: "x" | "y") =>
+          group.evaluateHandle((el, direction) => {
+            const initial = el.getBoundingClientRect()
+            const baseline = el
+              .querySelector('[data-slot="segmented-control-indicator"]')!
+              .getBoundingClientRect()
+            const inset =
+              baseline[direction] -
+              el
+                .querySelector('[aria-checked="true"]')!
+                .getBoundingClientRect()[direction]
+            return {
+              result: (async () => {
+                let max = 0
+                const start = performance.now()
+                do {
+                  await new Promise(requestAnimationFrame)
+                  const item = el.querySelector('[aria-checked="true"]')!
+                  const indicator = el.querySelector(
+                    '[data-slot="segmented-control-indicator"]',
+                  )!
+                  max = Math.max(
+                    max,
+                    Math.abs(
+                      indicator.getBoundingClientRect()[direction] -
+                        item.getBoundingClientRect()[direction] -
+                        inset,
+                    ),
+                  )
+                } while (performance.now() - start < 600)
+                return direction === "y" &&
+                  el.getBoundingClientRect().y === initial.y
+                  ? Infinity
+                  : max
+              })(),
+            }
+          }, axis)
+        const shift = await sample("y")
+        await role("button", { name: "下一步", exact: true }).click()
+        const drift = await shift.evaluate((sample) => sample.result)
+        assert(drift < 1, `选中块相对选项的垂直偏移为 ${drift}px`)
+        const slide = await sample("x")
+        await role("radio", { name: "2–10 人" }).click()
+        assert(
+          (await slide.evaluate((sample) => sample.result)) > 1,
+          "切换选项应滑动",
+        )
+      },
+    },
+    {
       name: "空表单下一步：三项错误，焦点落到邮箱",
       async run({ page, role, assert, visible, shot }) {
         await role("button", { name: "下一步", exact: true }).click()

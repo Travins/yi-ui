@@ -1,5 +1,6 @@
 import type { Page } from "playwright-core"
 
+import { mobileDemoBarStep } from "./shared"
 import type { Scenario, ScenarioContext } from "./types"
 
 const codeField = (page: Page) =>
@@ -88,6 +89,7 @@ export default {
   name: "多因素验证",
   viewports: ["desktop", "mobile"],
   steps: [
+    mobileDemoBarStep,
     {
       name: "账号摘要显示脱敏邮箱，切换账号触发回调",
       viewport: "desktop",
@@ -656,6 +658,9 @@ export default {
       viewport: "mobile",
       async run({ page, assert, visible }) {
         await visible(demoBar(page), "手机上也应有演示控制条")
+        await demoBar(page)
+          .getByRole("button", { name: /演示设置/ })
+          .click()
         const clipped = await demoBar(page)
           .locator('[data-slot="segmented-control-item"] span.truncate')
           .evaluateAll((items) =>
@@ -813,6 +818,9 @@ export default {
       name: "嵌入模式手机宽度：不横向溢出",
       viewport: "mobile",
       async run({ page, box, assert, visible }) {
+        await demoBar(page)
+          .getByRole("button", { name: /演示设置/ })
+          .click()
         await pickEmbedded(page)
         const root = page.locator('[data-slot="auth-05-content"]')
         await visible(root, "手机上也应显示嵌入面板")

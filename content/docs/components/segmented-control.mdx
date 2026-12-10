@@ -41,7 +41,7 @@ export function ViewSwitch() {
 
 ### 结构与语义
 
-外框是方条：细边框（`border-edge`）、小圆角、`bg-muted/60` 的淡底，和数值滑块同一副外观。每个选项是一个 `Radio.Root`，整块可点；选中时选项背后滑入一块 `segmented-control-indicator`，用 Motion 的共享布局动画在选项之间滑动，不会闪一下再出现。
+外框是方条：细边框（`border-edge`）、小圆角、`bg-muted/60` 的淡底，和数值滑块同一副外观。每个选项是一个 `Radio.Root`，整块可点。切换选项时，`segmented-control-indicator` 通过 Motion 共享布局动画滑到新选项背后。控件整体移动时，选中块跟随当前选项。
 
 `label` 是方条左侧的纯文字（与数值滑块、开关的标签同一种写法），中间一道整高竖线把它和选项隔开（与方条输入、方条下拉同一种写法），选中项是外框里凸起的一块，层级只有外框和选中块两层。`label` 同时作为整个单选组的可访问名称（`aria-labelledby`），写了它就不必再写 `aria-label`；不写 `label` 时整条都是选项。在工具栏这类上下文已经说明含义的地方，可以省掉 `label`，改传 `aria-label`，方条更短。
 

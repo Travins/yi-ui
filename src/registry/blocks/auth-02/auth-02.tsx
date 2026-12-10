@@ -23,6 +23,7 @@ import { resolveLabels, type Auth02Labels } from "./config"
 import { CodeSignIn, PasswordSignIn, type SignInValues } from "./sign-in-form"
 import { Auth02QrCode } from "./qr-code"
 
+type Auth02View = "qr" | "code" | "password"
 type Auth02Status = "pending" | "scanned" | "expired" | "confirmed" | "error"
 type Auth02Provider = {
   id: string
@@ -42,6 +43,9 @@ const unavailable = async () => {
 function Auth02({
   brand = { name: "工作空间" },
   providers = DEFAULT_PROVIDERS,
+  view: viewProp,
+  defaultView = "qr",
+  onViewChange,
   status: statusProp,
   defaultStatus = "pending",
   onStatusChange,
@@ -59,6 +63,12 @@ function Auth02({
   brand?: { name: string; logo?: ReactNode }
   /** 可配置扫码提供方，至少一项 */
   providers?: readonly Auth02Provider[]
+  /** 受控的登录方式：扫码、短信验证码或密码 */
+  view?: Auth02View
+  /** 非受控时的初始登录方式 @default "qr" */
+  defaultView?: Auth02View
+  /** 用户切换登录方式时调用 */
+  onViewChange?: (view: Auth02View) => void
   /** 受控扫码状态 */
   status?: Auth02Status
   /** 初始扫码状态 @default "pending" */
@@ -83,7 +93,11 @@ function Auth02({
   const [providerId, setProviderId] = useState(providers[0]?.id ?? "")
   const provider =
     providers.find((item) => item.id === providerId) ?? providers[0]
-  const [view, setView] = useState<"qr" | "code" | "password">("qr")
+  const [view, setView] = useControllableState({
+    prop: viewProp,
+    defaultProp: defaultView,
+    onChange: onViewChange,
+  })
   const [code, setCode] = useState<Auth02Code>()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
@@ -120,22 +134,26 @@ function Auth02({
     },
     [setStatus],
   )
-  const invalidate = useCallback(() => {
-    sequence.current++
-  }, [])
-  const activeProviderId = provider?.id
+  const activeProviderId = view === "qr" ? provider?.id : undefined
   useEffect(() => {
+    if (!activeProviderId) return
     const timer = setTimeout(() => {
-      if (activeProviderId) void request(activeProviderId, false)
+      void request(activeProviderId, false)
     }, 0)
     return () => {
       clearTimeout(timer)
-      // 清理时使正在等待的异步结果失效。
-      invalidate()
+      // 离开扫码或更换提供方时，迟到的结果和旧码的到期时间一起失效。
+      sequence.current += 1
+      setCode(undefined)
     }
-  }, [activeProviderId, request, invalidate]) // 提供方变化使旧请求失效
+  }, [activeProviderId, request])
   useEffect(() => {
-    if (!code?.expiresAt || !["pending", "scanned"].includes(status)) return
+    if (
+      view !== "qr" ||
+      !code?.expiresAt ||
+      !["pending", "scanned"].includes(status)
+    )
+      return
     const tick = () => {
       const remaining = Math.max(
         0,
@@ -147,7 +165,7 @@ function Auth02({
     tick()
     const timer = setInterval(tick, 1000)
     return () => clearInterval(timer)
-  }, [code, status, setStatus])
+  }, [view, code, status, setStatus])
   const confirmedRef = useRef(onConfirmed)
   useEffect(() => {
     confirmedRef.current = onConfirmed
@@ -368,6 +386,7 @@ function Auth02({
 }
 export { Auth02 }
 export type {
+  Auth02View,
   Auth02Status,
   Auth02Provider,
   Auth02Code,

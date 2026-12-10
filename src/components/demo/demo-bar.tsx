@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
+import { ChevronDown } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { SegmentedControl } from "@/registry/ui/segmented-control/segmented-control"
 
@@ -15,7 +17,7 @@ import { SegmentedControl } from "@/registry/ui/segmented-control/segmented-cont
  * 结构固定，所有区块一致：
  *   ┌ 演示 │ 标签 [选项…]  标签 [选项…] …            [操作] [重置] ┐
  *   └ 提示：当前组合下的演示规则（验证码等）· 进度/结果播报        ┘
- * 宽屏一行排下；放不下时「演示」标识和操作按钮占第一行，每个选项组各占一行，提示行始终在最下方。
+ * 提供 summary 时，手机默认只显示摘要和提示行（演示验证码等要一直看得到），展开后可调整选项。宽屏一行排下；放不下时「演示」标识和操作按钮占第一行，每个选项组各占一行，提示行始终在最下方。
  * 控件统一 sm 档（28px，触屏 36px）：它是工具栏，不能比区块里的控件更抢眼。
  * 只有提示、没有选项和操作时（如「演示验证码：123456」），`<DemoBar hint="…" />` 缩成一行：标识 + 提示。
  *
@@ -29,6 +31,7 @@ import { SegmentedControl } from "@/registry/ui/segmented-control/segmented-cont
 const DemoBarHintContext = React.createContext<string | undefined>(undefined)
 
 function DemoBar({
+  summary,
   hint,
   status,
   actions,
@@ -36,6 +39,8 @@ function DemoBar({
   className,
   ...props
 }: Omit<React.ComponentProps<"section">, "children"> & {
+  /** 手机收起时显示的配置摘要；传入后启用折叠 */
+  summary?: string
   /** 提示行：当前组合下的演示规则，越短越好 */
   hint?: React.ReactNode
   /** 播报行：播放进度、回调结果等，放在 role="status" 里，变化时读屏会念出但不抢焦点 */
@@ -47,6 +52,10 @@ function DemoBar({
 }) {
   const hasControls = React.Children.count(children) > 0 || !!actions
   const hintId = React.useId()
+  const controlsId = React.useId()
+  const [expanded, setExpanded] = React.useState(false)
+  const collapsible = hasControls && !!summary
+  const collapsed = collapsible && !expanded
   return (
     <DemoBarHintContext.Provider value={hint ? hintId : undefined}>
       <section
@@ -59,9 +68,40 @@ function DemoBar({
         {...props}
       >
         <div className="rounded-lg border border-dashed border-edge bg-background">
+          {collapsible && (
+            <div className="px-2 py-1 sm:hidden">
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                className="w-full justify-start"
+                aria-expanded={expanded}
+                aria-controls={controlsId}
+                onClick={() => setExpanded((open) => !open)}
+              >
+                <DemoBarBadge />
+                <span className="sr-only">演示设置</span>
+                <span className="min-w-0 flex-1 truncate text-start text-xs text-muted-foreground">
+                  {status || summary}
+                </span>
+                <ChevronDown
+                  aria-hidden
+                  className={cn("size-4", expanded && "rotate-180")}
+                />
+              </Button>
+            </div>
+          )}
           {hasControls && (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2">
-              <DemoBarBadge />
+            <div
+              id={controlsId}
+              className={cn(
+                "flex flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2",
+                collapsed && "max-sm:hidden",
+              )}
+            >
+              <DemoBarBadge
+                className={collapsible ? "max-sm:hidden" : undefined}
+              />
               {actions && (
                 <div className="ml-auto flex items-center gap-2 md:order-last">
                   {actions}
@@ -98,11 +138,14 @@ function DemoBar({
 }
 
 /** 「演示」标识：等宽小字配斜纹底，一眼看出这一条不属于区块 */
-function DemoBarBadge() {
+function DemoBarBadge({ className }: { className?: string }) {
   return (
     <span
       aria-hidden
-      className="shrink-0 rounded-sm border border-edge bg-hatch px-1.5 py-0.5 font-mono text-[11px] leading-4 tracking-wider text-muted-foreground"
+      className={cn(
+        "shrink-0 rounded-sm border border-edge bg-hatch px-1.5 py-0.5 font-mono text-[11px] leading-4 tracking-wider text-muted-foreground",
+        className,
+      )}
     >
       演示
     </span>

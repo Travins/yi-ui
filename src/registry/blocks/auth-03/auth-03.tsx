@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from "@/lib/utils"
@@ -171,215 +171,215 @@ function Auth03({
           ))}
         </GridSection>
         <GridSection className="px-4 py-8 sm:px-6">
-          <motion.div
-            key={success ? "success" : step}
-            data-slot="auth-03-step"
-            initial={false}
-            animate={
-              reduced ? { opacity: 1, y: 0 } : { opacity: [0.7, 1], y: [4, 0] }
-            }
-            transition={{ duration: reduced ? 0 : 0.18 }}
-          >
-            <h2
-              ref={titleRef}
-              tabIndex={-1}
-              className="mb-5 text-lg font-medium outline-none focus-visible:underline"
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={success ? "success" : step}
+              data-slot="auth-03-step"
+              initial={reduced ? false : { opacity: 0.7, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduced ? 0 : 0.18 }}
             >
-              {success
-                ? labels.success
-                : step === "phone"
-                  ? labels.phoneTitle
-                  : labels.codeTitle}
-            </h2>
-            {success ? (
-              <p role="status" className="text-sm text-muted-foreground">
-                {labels.successDescription}
-              </p>
-            ) : step === "phone" ? (
-              <form
-                noValidate
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  void send()
-                }}
-                className="space-y-5"
+              <h2
+                ref={titleRef}
+                tabIndex={-1}
+                className="mb-5 text-lg font-medium outline-none focus-visible:underline"
               >
-                <PhoneInput
-                  label={labels.phone}
-                  value={phone}
-                  onValueChange={(value) => {
-                    setPhone(value)
-                    setPhoneError("")
-                    sending.setError("")
+                {success
+                  ? labels.success
+                  : step === "phone"
+                    ? labels.phoneTitle
+                    : labels.codeTitle}
+              </h2>
+              {success ? (
+                <p role="status" className="text-sm text-muted-foreground">
+                  {labels.successDescription}
+                </p>
+              ) : step === "phone" ? (
+                <form
+                  noValidate
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    void send()
                   }}
-                  size="lg"
-                  error={phoneError || sending.error}
-                  disabled={pending}
-                  required
-                  labels={{
-                    invalid: labels.phoneError,
-                    required: labels.phoneError,
-                  }}
-                />
-                <div className="space-y-2">
-                  <div className="flex items-start gap-3 text-xs leading-6">
-                    <Checkbox
-                      ref={agreementRef}
-                      id={`${id}-agreement`}
-                      checked={agreed}
-                      onCheckedChange={(value) => {
-                        setAgreed(value)
-                        setAgreementError(false)
-                      }}
-                      aria-invalid={agreementError || undefined}
-                      aria-describedby={
-                        agreementError ? `${id}-agreement-error` : undefined
-                      }
-                      className="mt-1"
-                    />
-                    <div>
-                      <label htmlFor={`${id}-agreement`}>
-                        {labels.agreement}
-                      </label>
-                      {agreementLinks?.terms ? (
-                        <a
-                          href={agreementLinks.terms}
-                          className="underline underline-offset-4"
-                        >
-                          {labels.terms}
-                        </a>
-                      ) : (
-                        labels.terms
-                      )}
-                      {labels.and}
-                      {agreementLinks?.privacy ? (
-                        <a
-                          href={agreementLinks.privacy}
-                          className="underline underline-offset-4"
-                        >
-                          {labels.privacy}
-                        </a>
-                      ) : (
-                        labels.privacy
-                      )}
-                    </div>
-                  </div>
-                  {agreementError && (
-                    <p
-                      role="alert"
-                      id={`${id}-agreement-error`}
-                      className="text-xs text-destructive"
-                    >
-                      {labels.agreementError}
-                    </p>
-                  )}
-                </div>
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full"
-                  disabled={pending || (remaining > 0 && phone === sentPhone)}
+                  className="space-y-5"
                 >
-                  {sending.pending
-                    ? labels.sending
-                    : remaining > 0 && phone === sentPhone
-                      ? formatLabel(labels.countdown, { seconds: remaining })
-                      : labels.send}
-                </Button>
-              </form>
-            ) : (
-              <form
-                noValidate
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  void verify(code)
-                }}
-                className="space-y-5"
-              >
-                {/* 脱敏号码和「修改号码」放在同一行，窄屏放不下时自然换行 */}
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
-                  <p className="font-mono text-muted-foreground">
-                    {formatLabel(labels.sent, {
-                      phone: maskPhone(sentPhone || phone),
-                    })}
-                  </p>
-                  {/* 例外：行内文字链接，高度跟随文字，不占按钮的三档高度 */}
-                  <Button
-                    type="button"
-                    variant="link"
-                    size="sm"
-                    disabled={pending}
-                    className="h-auto px-0 pointer-coarse:h-auto"
-                    onClick={() => {
-                      setStep("phone")
-                      setCode("")
-                      verifying.setError("")
+                  <PhoneInput
+                    label={labels.phone}
+                    value={phone}
+                    onValueChange={(value) => {
+                      setPhone(value)
+                      setPhoneError("")
                       sending.setError("")
                     }}
-                  >
-                    {labels.edit}
-                  </Button>
-                </div>
-                <div className="space-y-2">
-                  <Auth03CodeInput
-                    length={length}
-                    value={code}
-                    label={formatLabel(labels.code, { length })}
+                    size="lg"
+                    error={phoneError || sending.error}
                     disabled={pending}
-                    error={!!verifying.error}
-                    describedBy={
-                      verifying.error ? `${id}-code-error` : undefined
-                    }
-                    onChange={(value) => {
-                      setCode(value)
-                      verifying.setError("")
+                    required
+                    labels={{
+                      invalid: labels.phoneError,
+                      required: labels.phoneError,
                     }}
-                    onComplete={(value) => void verify(value)}
                   />
-                  {verifying.error && (
-                    <p
-                      role="alert"
-                      id={`${id}-code-error`}
-                      className="text-xs text-destructive"
-                    >
-                      {verifying.error}
-                    </p>
-                  )}
-                </div>
-                <Button
-                  size="lg"
-                  type="submit"
-                  className="w-full"
-                  disabled={pending || code.length !== length}
-                >
-                  {verifying.pending ? labels.verifying : labels.verify}
-                </Button>
-                <Button
-                  size="lg"
-                  type="button"
-                  variant="link"
-                  className="w-full"
-                  disabled={pending || remaining > 0}
-                  onClick={() => void send()}
-                >
-                  {sending.pending
-                    ? labels.sending
-                    : remaining > 0
-                      ? formatLabel(labels.countdown, { seconds: remaining })
-                      : labels.resend}
-                </Button>
-                {sending.error && (
-                  <div
-                    role="alert"
-                    className="space-y-2 text-xs text-destructive"
-                  >
-                    <p>{sending.error}</p>
-                    <p>{labels.limit}</p>
+                  <div className="space-y-2">
+                    <div className="flex items-start gap-3 text-xs leading-6">
+                      <Checkbox
+                        ref={agreementRef}
+                        id={`${id}-agreement`}
+                        checked={agreed}
+                        onCheckedChange={(value) => {
+                          setAgreed(value)
+                          setAgreementError(false)
+                        }}
+                        aria-invalid={agreementError || undefined}
+                        aria-describedby={
+                          agreementError ? `${id}-agreement-error` : undefined
+                        }
+                        className="mt-1"
+                      />
+                      <div>
+                        <label htmlFor={`${id}-agreement`}>
+                          {labels.agreement}
+                        </label>
+                        {agreementLinks?.terms ? (
+                          <a
+                            href={agreementLinks.terms}
+                            className="underline underline-offset-4"
+                          >
+                            {labels.terms}
+                          </a>
+                        ) : (
+                          labels.terms
+                        )}
+                        {labels.and}
+                        {agreementLinks?.privacy ? (
+                          <a
+                            href={agreementLinks.privacy}
+                            className="underline underline-offset-4"
+                          >
+                            {labels.privacy}
+                          </a>
+                        ) : (
+                          labels.privacy
+                        )}
+                      </div>
+                    </div>
+                    {agreementError && (
+                      <p
+                        role="alert"
+                        id={`${id}-agreement-error`}
+                        className="text-xs text-destructive"
+                      >
+                        {labels.agreementError}
+                      </p>
+                    )}
                   </div>
-                )}
-              </form>
-            )}
-          </motion.div>
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="w-full"
+                    disabled={pending || (remaining > 0 && phone === sentPhone)}
+                  >
+                    {sending.pending
+                      ? labels.sending
+                      : remaining > 0 && phone === sentPhone
+                        ? formatLabel(labels.countdown, { seconds: remaining })
+                        : labels.send}
+                  </Button>
+                </form>
+              ) : (
+                <form
+                  noValidate
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    void verify(code)
+                  }}
+                  className="space-y-5"
+                >
+                  {/* 脱敏号码和「修改号码」放在同一行，窄屏放不下时自然换行 */}
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+                    <p className="font-mono text-muted-foreground">
+                      {formatLabel(labels.sent, {
+                        phone: maskPhone(sentPhone || phone),
+                      })}
+                    </p>
+                    {/* 例外：行内文字链接，高度跟随文字，不占按钮的三档高度 */}
+                    <Button
+                      type="button"
+                      variant="link"
+                      size="sm"
+                      disabled={pending}
+                      className="h-auto px-0 pointer-coarse:h-auto"
+                      onClick={() => {
+                        setStep("phone")
+                        setCode("")
+                        verifying.setError("")
+                        sending.setError("")
+                      }}
+                    >
+                      {labels.edit}
+                    </Button>
+                  </div>
+                  <div className="space-y-2">
+                    <Auth03CodeInput
+                      length={length}
+                      value={code}
+                      label={formatLabel(labels.code, { length })}
+                      disabled={pending}
+                      error={!!verifying.error}
+                      describedBy={
+                        verifying.error ? `${id}-code-error` : undefined
+                      }
+                      onChange={(value) => {
+                        setCode(value)
+                        verifying.setError("")
+                      }}
+                      onComplete={(value) => void verify(value)}
+                    />
+                    {verifying.error && (
+                      <p
+                        role="alert"
+                        id={`${id}-code-error`}
+                        className="text-xs text-destructive"
+                      >
+                        {verifying.error}
+                      </p>
+                    )}
+                  </div>
+                  <Button
+                    size="lg"
+                    type="submit"
+                    className="w-full"
+                    disabled={pending || code.length !== length}
+                  >
+                    {verifying.pending ? labels.verifying : labels.verify}
+                  </Button>
+                  <Button
+                    size="lg"
+                    type="button"
+                    variant="link"
+                    className="w-full"
+                    disabled={pending || remaining > 0}
+                    onClick={() => void send()}
+                  >
+                    {sending.pending
+                      ? labels.sending
+                      : remaining > 0
+                        ? formatLabel(labels.countdown, { seconds: remaining })
+                        : labels.resend}
+                  </Button>
+                  {sending.error && (
+                    <div
+                      role="alert"
+                      className="space-y-2 text-xs text-destructive"
+                    >
+                      <p>{sending.error}</p>
+                      <p>{labels.limit}</p>
+                    </div>
+                  )}
+                </form>
+              )}
+            </motion.div>
+          </AnimatePresence>
         </GridSection>
         <GridSeparator />
         <GridSection className="px-4 py-5 text-center sm:px-6">

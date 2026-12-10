@@ -38,6 +38,12 @@ export default function LoginPage() {
 }
 ```
 
+### 登录方式
+
+`view` 是受控的登录方式，取值为 `"qr"`（扫码）、`"code"`（短信验证码）或 `"password"`（密码）。传入 `view` 时，用 `onViewChange` 接收用户选择并更新它。非受控时可通过 `defaultView` 指定初始方式，默认是 `"qr"`。
+
+离开扫码时，组件忽略尚未完成的二维码请求，并停止旧码倒计时。返回扫码后会重新请求二维码。由调用方启动的轮询或订阅，可随受控的 `view` 在副作用里启动和清理。
+
 ### 状态机
 
 状态为 `pending`（待扫码）、`scanned`（手机确认中）、`expired`（过期）、`confirmed`（成功）、`error`（失败）。刷新或切换提供方回到待扫码。请求失败进入失败态；到达 `expiresAt`（毫秒时间戳）时，待扫码与确认中状态自动过期。
@@ -66,7 +72,7 @@ export default function LoginPage() {
 
 提供方通过 `providers` 传入，每项为 `{ id, label, icon?, description? }`。默认是通用「App 扫码」，不绑定第三方品牌。品牌通过 `brand` 传入，文案通过 `labels?: Partial<Auth02Labels>` 覆盖，默认值见 config.ts。
 
-导出类型：`Auth02Status`、`Auth02Provider`、`Auth02Code`、`Auth02Labels`、`SignInValues`。
+导出类型：`Auth02View`、`Auth02Status`、`Auth02Provider`、`Auth02Code`、`Auth02Labels`、`SignInValues`。
 
 | data-slot                | 用途                        |
 | ------------------------ | --------------------------- |

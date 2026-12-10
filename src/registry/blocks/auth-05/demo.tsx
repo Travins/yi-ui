@@ -129,6 +129,14 @@ export default function Auth05Demo() {
       className="flex min-h-screen flex-col bg-background text-foreground"
     >
       <DemoBar
+        summary={[
+          layouts.find((item) => item.value === layout)?.label,
+          `恢复码${formats.find((item) => item.value === format)?.label}`,
+          !embedded &&
+            `通行密钥${results.find((item) => item.value === result)?.label}`,
+        ]
+          .filter(Boolean)
+          .join(" · ")}
         hint={hint}
         status={
           waiting

@@ -217,7 +217,8 @@ function SegmentedControl({
             >
               {selected ? (
                 <motion.span
-                  layoutId={layoutId}
+                  layoutId={reduced ? undefined : layoutId}
+                  layoutDependency={value}
                   aria-hidden="true"
                   data-slot="segmented-control-indicator"
                   className={cn(
@@ -229,11 +230,11 @@ function SegmentedControl({
                     // 放进网格工具栏：选中块铺满整格，没有圆角、阴影和描边
                     "in-data-[slot=grid-toolbar]:inset-0 in-data-[slot=grid-toolbar]:rounded-none in-data-[slot=grid-toolbar]:bg-muted! in-data-[slot=grid-toolbar]:shadow-none! in-data-[slot=grid-toolbar]:ring-0!",
                   )}
-                  transition={
-                    reduced
-                      ? { duration: 0 }
-                      : { type: "spring", bounce: 0.18, visualDuration: 0.25 }
-                  }
+                  transition={{
+                    type: "spring",
+                    bounce: 0.18,
+                    visualDuration: 0.25,
+                  }}
                 />
               ) : null}
               {option.icon ? (

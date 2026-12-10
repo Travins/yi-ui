@@ -1,5 +1,6 @@
 import type { Page } from "playwright-core"
 
+import { mobileDemoBarStep } from "./shared"
 import type { Scenario } from "./types"
 
 /** 演示控制条（src/components/demo/demo-bar.tsx，只属于演示外壳 demo.tsx） */
@@ -68,6 +69,34 @@ export default {
   name: "扫码登录",
   viewports: ["desktop", "mobile"],
   steps: [
+    mobileDemoBarStep,
+    {
+      name: "切离扫码停止旧码倒计时，返回后生成新码",
+      viewport: "desktop",
+      async run({ page, assert, visible, role }) {
+        await page.clock.install()
+        await page.reload({ waitUntil: "networkidle" })
+        await visible(
+          role("img", { name: "登录二维码，请用手机扫描" }),
+          "应先生成二维码",
+        )
+        await (await visibleButton(page, "短信验证码登录")).click()
+        await page.clock.fastForward(65_000)
+        assert(
+          (await dataState(page)) === "pending",
+          "短信页不应收到旧码的过期通知",
+        )
+        await (await visibleButton(page, "返回扫码")).click()
+        await visible(
+          role("img", { name: "登录二维码，请用手机扫描" }),
+          "返回扫码后应生成新码",
+        )
+        await visible(
+          page.getByText(/^剩余 (?:5[89]|60) 秒$/),
+          "新码应有完整的有效期",
+        )
+      },
+    },
     {
       name: "二维码有可访问名称",
       viewport: "desktop",
@@ -306,6 +335,9 @@ export default {
       viewport: "mobile",
       async run({ page, assert, visible }) {
         await visible(demoBar(page), "手机上也应有演示控制条")
+        await demoBar(page)
+          .getByRole("button", { name: /演示设置/ })
+          .click()
         const overflow = await page.evaluate(
           () =>
             document.documentElement.scrollWidth -

@@ -5,7 +5,7 @@ import { Building2, Play, RotateCcw, Smartphone, Square } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { DemoBar, DemoBarChoice } from "@/components/demo/demo-bar"
-import { Auth02, type Auth02Status } from "./auth-02"
+import { Auth02, type Auth02Status, type Auth02View } from "./auth-02"
 
 const providers = [
   {
@@ -57,30 +57,18 @@ export default function Auth02Demo() {
   const [step, setStep] = React.useState<number | null>(null)
   const [played, setPlayed] = React.useState(false)
   const [message, setMessage] = React.useState("")
-  // 组件没有公开当前页签，这里看扫码区域在不在：切到短信 / 密码登录时它会被卸载
-  const [onQr, setOnQr] = React.useState(true)
-  const rootRef = React.useRef<HTMLElement>(null)
+  const [view, setView] = React.useState<Auth02View>("qr")
+  const onQr = view === "qr"
   const expiresAt = React.useRef(0)
-  /** 是否在播放：给下面的观察回调用，它拿不到最新的 step */
-  const playing = React.useRef(false)
 
-  React.useEffect(() => {
-    const root = rootRef.current
-    if (!root) return
-    const observer = new MutationObserver(() => {
-      const present = !!root.querySelector('[data-slot="auth-02-code-region"]')
-      setOnQr(present)
-      if (present || !playing.current) return
-      // 播放中切到短信 / 密码登录：眼前已经不是扫码界面，停下来而不是继续播到「成功」
-      playing.current = false
-      setStep(null)
-      setPinned(true)
-      setPlayed(true)
-      setMessage("已切到其他登录方式，播放已停止")
-    })
-    observer.observe(root, { childList: true, subtree: true })
-    return () => observer.disconnect()
-  }, [])
+  function changeView(next: Auth02View) {
+    setView(next)
+    if (next === "qr" || step === null) return
+    setStep(null)
+    setPinned(true)
+    setPlayed(true)
+    setMessage("已切到其他登录方式，播放已停止")
+  }
 
   React.useEffect(() => {
     if (step === null) return
@@ -92,7 +80,6 @@ export default function Auth02Demo() {
         return
       }
       // 到最后一步就结束，停在「成功」，之后同手动选定
-      playing.current = false
       setStep(null)
       setPinned(true)
       setPlayed(true)
@@ -102,6 +89,7 @@ export default function Auth02Demo() {
   }, [step])
 
   function restart() {
+    setView("qr")
     setRound((value) => value + 1)
     setStatus("pending")
     setPinned(false)
@@ -110,12 +98,10 @@ export default function Auth02Demo() {
   function play() {
     restart()
     setMessage("")
-    playing.current = true
     setStep(0)
   }
 
   function stop() {
-    playing.current = false
     setStep(null)
     setPinned(true)
     setPlayed(true)
@@ -124,14 +110,12 @@ export default function Auth02Demo() {
 
   function reset() {
     restart()
-    playing.current = false
     setStep(null)
     setPlayed(false)
     setMessage("")
   }
 
   function choose(value: Auth02Status) {
-    playing.current = false
     setStep(null)
     setMessage("")
     if (value === "pending") {
@@ -153,6 +137,13 @@ export default function Auth02Demo() {
       className="flex min-h-screen flex-col bg-background text-foreground"
     >
       <DemoBar
+        summary={
+          onQr
+            ? stateLabel(status)
+            : view === "code"
+              ? "短信验证码登录"
+              : "账号密码登录"
+        }
         hint={
           onQr
             ? "二维码 60 秒后过期；手动选定的状态不会被过期打断。不做真实认证。"
@@ -191,15 +182,16 @@ export default function Auth02Demo() {
           onValueChange={(value) => choose(value as Auth02Status)}
         />
       </DemoBar>
-      <main ref={rootRef} className="flex flex-1 flex-col justify-center">
+      <main className="flex flex-1 flex-col justify-center">
         <Auth02
           key={round}
+          view={view}
+          onViewChange={changeView}
           status={status}
           onStatusChange={(next) => {
             // 手动选定或播放中，不让真实倒计时把状态改成过期
             if (next === "expired" && (pinned || step !== null)) return
             // 其余变化都来自区块内的操作：接管为实时状态，播放随之停止
-            playing.current = false
             setStep(null)
             setPinned(false)
             setMessage("")
