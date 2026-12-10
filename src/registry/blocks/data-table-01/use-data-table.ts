@@ -6,6 +6,7 @@ import {
   getSortedRowModel,
   getPaginationRowModel,
   useReactTable,
+  type Row,
   type VisibilityState,
 } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
@@ -114,7 +115,10 @@ function useDataTable<T>({
   const [density, setDensity] = React.useState("52")
   // 虚拟滚动模式下，窄屏卡片列表分批显示：一次铺开上万行会让页面（含预渲染的 HTML）过大
   const [listLimit, setListLimit] = React.useState(MOBILE_LIST_BATCH)
-  const [detailId, setDetailId] = React.useState<string | null>(null)
+  const [opened, setOpened] = React.useState<{
+    id: string
+    row?: Row<T>
+  } | null>(null)
   const [scrolled, setScrolled] = React.useState(false)
   const [patches, setPatches] = React.useState<
     Record<string, Record<string, unknown>>
@@ -267,7 +271,12 @@ function useDataTable<T>({
       throw reason
     }
   }
-  const detail = rows.find((row) => row.id === detailId)
+  function setDetailId(id: string | null) {
+    setOpened(
+      id === null ? null : { id, row: table.getCoreRowModel().rowsById[id] },
+    )
+  }
+  const detail = rows.find((row) => row.id === opened?.id)
   // 外部筛选（工具栏插槽里的、页面持有的）表格看不到，由 filtered 告知
   const hasFilter = !!(globalFilter || columnFilters.length || filtered)
   const listLabel = ariaLabel ?? labels.dataset
@@ -292,6 +301,7 @@ function useDataTable<T>({
     span,
     pinned,
     detail,
+    openedRow: opened?.row,
     hasFilter,
     listLabel,
     density,

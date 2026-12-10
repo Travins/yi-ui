@@ -114,6 +114,7 @@
 | [agent-chat-01](https://yiui.dev/md/blocks/agent-chat-01.md) | AI 助手面板 | 从企业监控平台提炼的 AI 助手：嵌入与浮动布局切换，紧凑的 Trace 展示分析摘要、工具调用（带耗时、多工具折叠、失败自动展开与重试）与来源，回答里可带迷你图、进度环与改动摘要，内置流式演示。 |
 | [checkout-01](https://yiui.dev/md/blocks/checkout-01.md) | 订单结算 | 地址、配送、发票与支付方式组成的订单结算区块。 |
 | [data-table-01](https://yiui.dev/md/blocks/data-table-01.md) | 数据表格 | 支持排序、筛选、选择、编辑与虚拟滚动的原生数据表格。 |
+| [orders-01](https://yiui.dev/md/blocks/orders-01.md) | 订单查询 | 按日期、状态和支付方式查询订单，核对收退款汇总，并在详情中发货、退款或取消订单。 |
 | [theme-customizer-01](https://yiui.dev/md/blocks/theme-customizer-01.md) | 主题定制面板 | 即时调整主题色、圆角、内容宽度与亮暗，支持首帧恢复。 |
 
 ## 页面

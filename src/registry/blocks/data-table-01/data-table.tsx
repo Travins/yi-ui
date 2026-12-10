@@ -40,6 +40,7 @@ function DataTable<T>({
   onSelectAll,
   bulkActions,
   rowActions,
+  renderDetail,
   onCellCommit,
   searchLabel,
   virtualization = false,
@@ -151,7 +152,7 @@ function DataTable<T>({
         error={error}
         onRetry={onRetry}
       />
-      <DataTableDetail state={state} />
+      <DataTableDetail state={state} renderDetail={renderDetail} />
       <DataTableBulkBar
         state={state}
         data={data}

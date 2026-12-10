@@ -38,7 +38,7 @@ const DEFAULT_LABELS = {
   compactRange: ({ from, to }: BarDateRangeValue) =>
     from === to
       ? from
-      : `${from}–${from.slice(0, 4) === to.slice(0, 4) ? to.slice(5) : to}`,
+      : `${from} – ${from.slice(0, 4) === to.slice(0, 4) ? to.slice(5) : to}`,
   range: ({ from, to }: BarDateRangeValue) =>
     from === to ? from : `${from} — ${to}`,
 }

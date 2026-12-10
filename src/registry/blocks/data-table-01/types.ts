@@ -125,6 +125,8 @@ type DataTableProps<T> = Omit<React.ComponentProps<"div">, "onChange"> & {
   onRowSelectionChange?: (value: RowSelectionState) => void
   onSelectAll?: () => void
   bulkActions?: (selected: T[]) => React.ReactNode
+  /** 自定义详情正文，沿用表格的标题、响应式 Sheet 和键盘交互。 */
+  renderDetail?: (row: T) => React.ReactNode
   rowActions?: (row: T) => React.ReactNode
   /** 搜索框条内标签，默认不显示；传入如「搜索」时显示在图标前 */
   searchLabel?: React.ReactNode

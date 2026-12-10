@@ -157,22 +157,21 @@ function DataTableGrid<T>({
                   minWidth: header.index === 0 ? undefined : header.getSize(),
                 }}
               >
-                <Button
-                  variant="ghost"
-                  className={cn(
-                    "w-full justify-start px-0",
-                    (header.column.columnDef.meta as DataTableMeta<T>)
-                      ?.align === "right" && "justify-end",
-                  )}
-                  disabled={!header.column.getCanSort()}
-                  onClick={header.column.getToggleSortingHandler()}
-                >
-                  {flexRender(
-                    header.column.columnDef.header,
-                    header.getContext(),
-                  )}{" "}
-                  {header.column.getCanSort() &&
-                    (header.column.getIsSorted() === "asc" ? (
+                {header.column.getCanSort() ? (
+                  <Button
+                    variant="ghost"
+                    className={cn(
+                      "w-full justify-start px-0",
+                      (header.column.columnDef.meta as DataTableMeta<T>)
+                        ?.align === "right" && "justify-end",
+                    )}
+                    onClick={header.column.getToggleSortingHandler()}
+                  >
+                    {flexRender(
+                      header.column.columnDef.header,
+                      header.getContext(),
+                    )}
+                    {header.column.getIsSorted() === "asc" ? (
                       <ArrowUp aria-hidden="true" className="size-3.5" />
                     ) : header.column.getIsSorted() === "desc" ? (
                       <ArrowDown aria-hidden="true" className="size-3.5" />
@@ -181,8 +180,22 @@ function DataTableGrid<T>({
                         aria-hidden="true"
                         className="size-3.5 text-muted-foreground"
                       />
-                    ))}
-                </Button>
+                    )}
+                  </Button>
+                ) : (
+                  <span
+                    className={cn(
+                      "block py-1.5 text-sm font-medium text-muted-foreground",
+                      (header.column.columnDef.meta as DataTableMeta<T>)
+                        ?.align === "right" && "text-right",
+                    )}
+                  >
+                    {flexRender(
+                      header.column.columnDef.header,
+                      header.getContext(),
+                    )}
+                  </span>
+                )}
                 <div
                   role="separator"
                   aria-label={columnTitle(header.column)}

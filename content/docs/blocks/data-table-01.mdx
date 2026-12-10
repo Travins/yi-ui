@@ -83,6 +83,8 @@ import { DataTableRowActions } from "@/components/data-table-01/data-table-row-a
 
 窄于 40rem 时搜索格独占一行，状态筛选在下一行与列设置、排序同排，隐藏色点和数量以保留完整状态文字；隐藏密度选择，给搜索与筛选留出空间。虚拟滚动仅显示总行数。
 
+`renderDetail(row)` 可替换详情正文，保留首列标题和响应式 Sheet。适合分组详情和行内业务表单。使用该插槽时，即使更新后的记录移出当前筛选，抽屉也会保留至手动关闭。
+
 ### 负责人筛选
 
 示例通过 `toolbar={(table) => ...}` 插槽接入方条多选：插槽里的控件包一层 `GridToolbarItem` 成为工具栏的一格，用 owner 列的 `filterFn` 匹配选中负责人，更新筛选后回到第一页。每位负责人的计数来自完整数据集；窄容器隐藏此筛选。
@@ -171,6 +173,8 @@ const [owner, setOwner] = React.useState<string | null>(null)
 `columns`、`data`、`getRowId` 必填。排序、分页、全局筛选、列筛选、行选择均支持受控值、对应 `default*` 初值与 `on*Change` 回调。分页默认每页 10 条。
 
 `filtered` 与 `onClearFilters` 见「外部筛选与清除筛选」，`ariaLabel` 见「列表的读屏名称」。搜索框默认只显示图标，读屏名称取 `labels.searchField`；传 `searchLabel="搜索"` 可在图标前显示条内标签。`statusFilter={{ columnId, options }}` 在搜索框右侧显示状态下拉（方条下拉，选项带色点和数量，清除即全部），空字符串表示全部，它的 `label` 作为未选时的占位（如「全部状态」，不传时取 `labels.all`），`tone` 设置色点颜色（如 `"var(--flow-green)"`）。`toolbar`、`bulkActions(selected)`、`rowActions(row)` 提供操作插槽；`bulkActions` 里的按钮文字包在 `<span data-label>` 中，窄容器只显示图标，`header` 可传入头部内容。manual 模式使用 `counts` 传入状态计数。`onSelectAll` 由使用方处理跨页全选，表头只选择当前页。`labels` 覆盖文案，其中 `dataset` 是列表名称、`rowActions` 是行操作按钮的名称模板、`jumpInput` 与 `jumpTrigger` 是跳页的读屏名称。
+
+不可排序的列使用静态表头，只有可排序列显示排序按钮。
 
 列 meta 支持 `align`、`editable`、`validate`、`hideOnMobile`、`pinned`、`bar`（数字比例条）、`max`（服务端模式的列最大值），列宽使用原生 `size`。`detailCell(value, row)` 定制详情字段的展示，例如完整时间。首个标记 pinned 的可见数据列固定。
 

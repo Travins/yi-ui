@@ -1,0 +1,120 @@
+---
+title: 订单查询
+titleEn: Orders
+description: 按日期、状态和支付方式查询订单，核对收退款汇总，并在详情中发货、退款或取消订单。
+group: app
+status: new
+---
+
+<BlockViewer name="orders-01" />
+
+## 功能说明
+
+默认显示近 30 天的订单。输入订单号、收货人姓名或手机号后四位即可搜索。订单状态和支付方式均可多选，同一字段取并集，不同字段取交集。筛选变化后回到第一页，空结果里的「清除筛选」恢复最近 30 天和全部状态、支付方式。
+
+订单数、实付合计和退款合计覆盖**全部匹配订单**。实付保留原收款，退款单独累计。点下单时间或实付金额可排序，点订单号查看明细，旁边的复制按钮可复制编号。手机上点整行查看详情。
+
+详情列出商品单价、数量、小计、运费、优惠、实付及人民币大写，并展示打码的收货信息、发票抬头和处理记录。所有订单可备注，待付款订单可取消，待发货订单可填物流公司和运单号发货。已付款且有余额可退的订单可部分或全额退款，确认框会再次列出订单号和金额。
+
+### 用到的组件
+
+| 组件 | 用途 |
+| --- | --- |
+| data-table-01 | 受控查询、分页、排序、手机列表和响应式详情 Sheet |
+| grid-layout / grid-toolbar | 线条网格和筛选格 |
+| bar-field / bar-date-range / bar-select | 关键词、日期、订单状态和支付方式 |
+| stat-card / skeleton | 汇总、状态徽标和加载占位 |
+| amount-input / chinese-number | 退款金额输入、实付人民币大写 |
+| timeline / alert-dialog | 处理记录和退款确认 |
+
+## 安装
+
+<InstallCommand name="orders-01" />
+
+页面入口为 `app/orders/page.tsx`。依赖区块还会安装它自己的 `app/data-table/page.tsx`。
+
+## 用法
+
+```tsx
+import { Orders01 } from "@/components/orders-01/orders-01"
+
+export default function Page() {
+  return <Orders01 />
+}
+```
+
+### 接入订单接口
+
+在客户端组件中传入回调。示例使用 POST 提交查询条件和操作，接口路径可按项目调整。
+
+```tsx
+"use client"
+
+import { Orders01, type Order, type OrderAction, type OrderQuery, type OrderResult } from "@/components/orders-01/orders-01"
+
+async function onQuery(params: OrderQuery): Promise<OrderResult> {
+  const response = await fetch("/api/orders/query", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(params),
+  })
+  if (!response.ok) throw new Error("订单查询失败，请重试")
+  return response.json()
+}
+
+async function onAction(action: OrderAction): Promise<Order> {
+  const response = await fetch("/api/orders/action", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(action),
+  })
+  if (!response.ok) throw new Error("订单处理失败，请刷新后重试")
+  return response.json()
+}
+
+export default function OrdersPage() {
+  return <Orders01 onQuery={onQuery} onAction={onAction} />
+}
+```
+
+服务端先筛选，再计算 `total` 与 `summary`，最后排序并切页。按排序字段相同的订单应有稳定的次序。日期是业务所在地的 `YYYY-MM-DD`，含首尾。按时间戳查询时，用业务时区的起始日零点和结束日次日零点构造左闭右开区间。
+
+**所有金额字段使用安全整数分**。例如 12.34 元传 `1234`。退款金额输入的十进制字符串按位转换为分后传给回调，汇总与明细都在整数域计算。接口只需返回手机号后四位和打码地址。
+
+## API
+
+| 属性 | 类型 | 行为 |
+| --- | --- | --- |
+| today | string | 日期快捷项和示例数据的基准日期。省略时挂载后取本地日期，演示固定为 2026-11-06 |
+| onQuery | (params: OrderQuery) => Promise&lt;OrderResult&gt; | 默认查询 200 条确定性示例订单，延迟 300–600ms。旧请求迟到时忽略其结果和错误 |
+| onAction | (action: OrderAction) => Promise&lt;Order&gt; | 返回已持久化的完整订单及更新后的事件列表，组件随后重查当前筛选。只传真实查询时为只读 |
+| labels | Orders01Props["labels"] | 覆盖业务文案、状态、支付方式和事件名。`table`、`select`、`date`、`amount` 分别透传给基础组件 |
+
+`OrderQuery` 包含 `keyword`、`dateRange`（`{ from, to } | null`）、`statuses`、`payMethods`、`sort`（`{ field: "createdAt" | "paidCents", direction: "asc" | "desc" } | null`）、从 1 开始的 `page` 和 `pageSize`。返回 `{ rows, total, summary: { count, paidCents, refundedCents } }`。
+
+操作通过 `type` 区分，每项均带订单 `id`。
+
+| type | 其他字段 | 成功结果 |
+| --- | --- | --- |
+| note | note | 追加备注记录 |
+| ship | carrier、tracking | 校验物流公司和 6–32 位字母数字运单号，转为已发货 |
+| refund | amountCents、reason | 部分退款后为退款中，退清后为已退款 |
+| cancel | 无 | 待付款转为已取消 |
+
+服务端应按订单最新状态校验操作并原子地更新金额、状态、记录。抛出的 `Error.message` 会显示在当前表单，失败时保留输入和原订单。演示中搜索 `error` 首次会失败，重试后按该关键词返回空结果。运单号 `000000` 或含「失败」的退款原因可验证操作失败。
+
+## 可访问性
+
+按 `/` 聚焦搜索。订单号和手机列表项支持键盘打开详情，Esc 关闭并把焦点还给入口。关闭详情保留筛选、页码、排序和滚动位置。订单状态有文字，退款需要二次确认。错误和操作反馈通过提示区域播报。
+
+## 文件结构
+
+| 文件 | 职责 |
+| --- | --- |
+| page.tsx / orders-01.tsx | 安装页、汇总和表格 |
+| use-order-query.ts | 筛选、分页、并发查询和异步操作 |
+| types.ts / config.ts | 对外类型、默认文案和状态色 |
+| sample.ts / money.ts | 示例数据服务、整数分与展示格式转换 |
+| columns.tsx / filters.tsx | 表格列、复制订单号、日期和多选筛选 |
+| detail.tsx / actions.tsx | 详情分组、处理记录与异步操作 |
+| demo.tsx | 站内固定日期和失败示例 |

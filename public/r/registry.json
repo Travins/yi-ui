@@ -3598,6 +3598,102 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "orders-01",
+      "title": "订单查询",
+      "description": "按日期、状态和支付方式查询订单，核对收退款汇总，并在详情中发货、退款或取消订单。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "skeleton",
+        "alert-dialog",
+        "https://yiui.dev/r/data-table-01.json",
+        "https://yiui.dev/r/grid-layout.json",
+        "https://yiui.dev/r/grid-toolbar.json",
+        "https://yiui.dev/r/bar-field.json",
+        "https://yiui.dev/r/bar-select.json",
+        "https://yiui.dev/r/bar-date-range.json",
+        "https://yiui.dev/r/stat-card.json",
+        "https://yiui.dev/r/timeline.json",
+        "https://yiui.dev/r/amount-input.json",
+        "https://yiui.dev/r/chinese-number.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/blocks/orders-01/actions.tsx",
+          "type": "registry:component",
+          "target": "@components/orders-01/actions.tsx"
+        },
+        {
+          "path": "src/registry/blocks/orders-01/columns.tsx",
+          "type": "registry:component",
+          "target": "@components/orders-01/columns.tsx"
+        },
+        {
+          "path": "src/registry/blocks/orders-01/config.ts",
+          "type": "registry:component",
+          "target": "@components/orders-01/config.ts"
+        },
+        {
+          "path": "src/registry/blocks/orders-01/detail.tsx",
+          "type": "registry:component",
+          "target": "@components/orders-01/detail.tsx"
+        },
+        {
+          "path": "src/registry/blocks/orders-01/filters.tsx",
+          "type": "registry:component",
+          "target": "@components/orders-01/filters.tsx"
+        },
+        {
+          "path": "src/registry/blocks/orders-01/money.ts",
+          "type": "registry:component",
+          "target": "@components/orders-01/money.ts"
+        },
+        {
+          "path": "src/registry/blocks/orders-01/orders-01.tsx",
+          "type": "registry:component",
+          "target": "@components/orders-01/orders-01.tsx"
+        },
+        {
+          "path": "src/registry/blocks/orders-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/orders/page.tsx"
+        },
+        {
+          "path": "src/registry/blocks/orders-01/sample.ts",
+          "type": "registry:component",
+          "target": "@components/orders-01/sample.ts"
+        },
+        {
+          "path": "src/registry/blocks/orders-01/types.ts",
+          "type": "registry:component",
+          "target": "@components/orders-01/types.ts"
+        },
+        {
+          "path": "src/registry/blocks/orders-01/use-order-query.ts",
+          "type": "registry:component",
+          "target": "@components/orders-01/use-order-query.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-edge": "var(--edge)"
+        },
+        "light": {
+          "edge": "color-mix(in oklch, var(--foreground) 12%, transparent)"
+        },
+        "dark": {
+          "edge": "color-mix(in oklch, var(--foreground) 18%, transparent)"
+        }
+      },
+      "meta": {
+        "iframeHeight": "880px"
+      },
+      "type": "registry:block"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "bar-field",
       "title": "方条文本框",
       "description": "方条系列基础文本框，支持标签、图标、后缀和错误提示。",
