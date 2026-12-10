@@ -112,6 +112,7 @@ pnpm dlx shadcn@latest add https://yiui.dev/r/value-slider.json
 | 表单与流程 | [设置页 `settings-01`](https://yiui.dev/blocks/settings-01/) | 用方条控件拼成的完整设置页：分区导航、实时预览、已修改计数、恢复默认与异步保存。 |
 | 表单与流程 | [订单结算 `checkout-01`](https://yiui.dev/blocks/checkout-01/) | 地址、配送、发票、支付与订单完成页，附门店下单手机示例。 |
 | 页面 | [企业控制台布局 `app-shell-01`](https://yiui.dev/pages/app-shell-01/) | 固定顶栏、可折叠导航、工作区侧栏与 AI 助手，带统计卡与图表的示例页面；列表页直接复用数据表格区块。 |
+| 页面 | [订单工作台 `orders-console-01`](https://yiui.dev/pages/orders-console-01/) | 在控制台内筛选订单、核对收退款并处理订单，查询和操作接口集中在独立服务文件。 |
 
 ## 颜色主题
 

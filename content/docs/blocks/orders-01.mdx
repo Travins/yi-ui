@@ -31,7 +31,7 @@ status: new
 
 <InstallCommand name="orders-01" />
 
-页面入口为 `app/orders/page.tsx`。依赖区块还会安装它自己的 `app/data-table/page.tsx`。
+页面入口为 `app/(app)/orders/page.tsx`，访问地址为 `/orders`。旧版的 `app/orders/page.tsx` 与它指向同一地址，升级时请合并本地改动，只保留一个入口。需要控制台外壳和数据服务入口时可直接安装[订单工作台](/pages/orders-console-01/)。依赖区块还会安装它自己的 `app/data-table/page.tsx`。
 
 ## 用法
 
@@ -100,6 +100,8 @@ export default function OrdersPage() {
 | ship | carrier、tracking | 校验物流公司和 6–32 位字母数字运单号，转为已发货 |
 | refund | amountCents、reason | 部分退款后为退款中，退清后为已退款 |
 | cancel | 无 | 待付款转为已取消 |
+
+需要独立的示例服务时，可从同目录的 `sample.ts` 导入 `createSampleService(today?)`。省略日期时取调用时的本地日期；首次客户端查询时创建该实例即可。
 
 服务端应按订单最新状态校验操作并原子地更新金额、状态、记录。抛出的 `Error.message` 会显示在当前表单，失败时保留输入和原订单。演示中搜索 `error` 首次会失败，重试后按该关键词返回空结果。运单号 `000000` 或含「失败」的退款原因可验证操作失败。
 

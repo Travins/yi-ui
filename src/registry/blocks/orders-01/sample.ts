@@ -1,4 +1,4 @@
-import { addDays } from "@/registry/ui/bar-date-range/dates"
+import { addDays, localDate } from "@/registry/ui/bar-date-range/dates"
 import { STATUS_NAMES, PAY_NAMES } from "./config"
 import { money } from "./money"
 import type {
@@ -82,7 +82,7 @@ function sampleOrder(today: string, index: number): Order {
     events,
   }
 }
-function createSampleService(today: string) {
+function createSampleService(today = localDate(Date.now())) {
   const orders = Array.from({ length: 200 }, (_, index) =>
     sampleOrder(today, index),
   )

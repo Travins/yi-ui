@@ -1806,6 +1806,11 @@
           "path": "src/registry/hooks/use-controllable-state.ts",
           "type": "registry:hook",
           "target": "hooks/use-controllable-state.ts"
+        },
+        {
+          "path": "src/registry/pages/app-shell-01/navigation.ts",
+          "type": "registry:component",
+          "target": "app/(app)/navigation.ts"
         }
       ],
       "cssVars": {
@@ -3658,7 +3663,7 @@
         {
           "path": "src/registry/blocks/orders-01/page.tsx",
           "type": "registry:page",
-          "target": "app/orders/page.tsx"
+          "target": "app/(app)/orders/page.tsx"
         },
         {
           "path": "src/registry/blocks/orders-01/sample.ts",
@@ -3691,6 +3696,44 @@
         "iframeHeight": "880px"
       },
       "type": "registry:block"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "orders-console-01",
+      "title": "订单工作台",
+      "description": "在控制台中查询订单、核对收退款汇总，并处理发货、退款、取消和备注。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://yiui.dev/r/app-shell-01.json",
+        "https://yiui.dev/r/orders-01.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/pages/orders-console-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/(app)/orders/page.tsx"
+        },
+        {
+          "path": "src/registry/pages/orders-console-01/orders-service.ts",
+          "type": "registry:component",
+          "target": "app/(app)/orders/orders-service.ts"
+        },
+        {
+          "path": "src/registry/pages/orders-console-01/navigation.ts",
+          "type": "registry:component",
+          "target": "app/(app)/navigation.ts"
+        }
+      ],
+      "meta": {
+        "iframeHeight": "880px",
+        "overrides": {
+          "app/(app)/navigation.ts": "app-shell-01",
+          "app/(app)/orders/page.tsx": "orders-01"
+        }
+      },
+      "type": "registry:page"
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",

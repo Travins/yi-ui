@@ -26,7 +26,7 @@
   "files": [
     {
       "path": "src/registry/pages/app-shell-01/layout.tsx",
-      "content": "\"use client\"\n\nimport type { ReactNode } from \"react\"\n\nimport { AppShell } from \"@/components/app-shell/app-shell\"\nimport { HeaderStatus } from \"@/components/app-shell/header-status\"\nimport { navConfig } from \"@/components/app-shell/nav-config\"\nimport { services } from \"@/components/app-shell/sample-data\"\n\n/**\n * 控制台布局：app/(app) 路由组下的所有页面都会套上这层壳。\n * 导航数据里的图标是函数，不能从服务端组件传给客户端组件，所以这个布局是客户端组件。\n * 把 brand、user、onSignOut 换成你自己的数据与登录逻辑。\n * 侧栏折叠状态的首帧脚本由 AppShell 自动注入，这里和根布局都不需要额外接线。\n */\nexport default function AppLayout({ children }: { children: ReactNode }) {\n  return (\n    <AppShell\n      nav={navConfig}\n      brand={{ name: \"Acme 控制台\", tagline: \"企业级监控与运维\", href: \"/dashboard\" }}\n      user={{ name: \"管理员\", email: \"admin@example.com\" }}\n      onSignOut={() => {\n        // TODO: 调用你的认证服务退出登录，然后跳转到 /login\n      }}\n      headerActions={<HeaderStatus services={services} />}\n    >\n      {children}\n    </AppShell>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport type { ReactNode } from \"react\"\n\nimport { AppShell } from \"@/components/app-shell/app-shell\"\nimport { HeaderStatus } from \"@/components/app-shell/header-status\"\nimport { navConfig } from \"./navigation\"\nimport { services } from \"@/components/app-shell/sample-data\"\n\n/**\n * 控制台布局：app/(app) 路由组下的所有页面都会套上这层壳。\n * 导航数据里的图标是函数，不能从服务端组件传给客户端组件，所以这个布局是客户端组件。\n * 把 brand、user、onSignOut 换成你自己的数据与登录逻辑。\n * 侧栏折叠状态的首帧脚本由 AppShell 自动注入，这里和根布局都不需要额外接线。\n */\nexport default function AppLayout({ children }: { children: ReactNode }) {\n  return (\n    <AppShell\n      nav={navConfig}\n      brand={{ name: \"Acme 控制台\", tagline: \"企业级监控与运维\", href: \"/dashboard\" }}\n      user={{ name: \"管理员\", email: \"admin@example.com\" }}\n      onSignOut={() => {\n        // TODO: 调用你的认证服务退出登录，然后跳转到 /login\n      }}\n      headerActions={<HeaderStatus services={services} />}\n    >\n      {children}\n    </AppShell>\n  )\n}\n",
       "type": "registry:page",
       "target": "app/(app)/layout.tsx"
     },
@@ -167,6 +167,12 @@
       "content": "\"use client\"\n\nimport * as React from \"react\"\n\ntype UseControllableStateParams<T> = {\n  /** 受控值；传入后组件不再维护内部状态 */\n  prop?: T\n  /** 非受控时的初始值 */\n  defaultProp: T\n  /** 值变化时回调（受控与非受控都会触发） */\n  onChange?: (value: T) => void\n}\n\n/**\n * 同时支持受控与非受控的状态 hook。\n * 约定见 component-conventions 技能第 4 节：open/defaultOpen/onOpenChange 等成对 props 都用它实现。\n */\nfunction useControllableState<T>({\n  prop,\n  defaultProp,\n  onChange,\n}: UseControllableStateParams<T>) {\n  const [uncontrolled, setUncontrolled] = React.useState(defaultProp)\n  const isControlled = prop !== undefined\n  const value = isControlled ? prop : uncontrolled\n\n  // 用 ref 保存最新的回调和值，保证 setValue 引用稳定\n  const onChangeRef = React.useRef(onChange)\n  const valueRef = React.useRef(value)\n  React.useEffect(() => {\n    onChangeRef.current = onChange\n    valueRef.current = value\n  })\n\n  const setValue = React.useCallback(\n    (next: React.SetStateAction<T>) => {\n      const resolved =\n        typeof next === \"function\"\n          ? (next as (prev: T) => T)(valueRef.current)\n          : next\n      if (Object.is(resolved, valueRef.current)) return\n      valueRef.current = resolved\n      if (!isControlled) setUncontrolled(resolved)\n      onChangeRef.current?.(resolved)\n    },\n    [isControlled],\n  )\n\n  return [value, setValue] as const\n}\n\nexport { useControllableState }\n",
       "type": "registry:hook",
       "target": "hooks/use-controllable-state.ts"
+    },
+    {
+      "path": "src/registry/pages/app-shell-01/navigation.ts",
+      "content": "// 路由组的导航入口。组合页面可以替换此文件，保留外壳和完整的基础导航。\nexport { navConfig } from \"@/components/app-shell/nav-config\"\n",
+      "type": "registry:component",
+      "target": "app/(app)/navigation.ts"
     }
   ],
   "cssVars": {

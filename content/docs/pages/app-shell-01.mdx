@@ -37,6 +37,7 @@ description: 提炼自企业监控平台的控制台外壳：固定顶栏、可�
 ```text
 app/(app)/
 ├── layout.tsx                 # 控制台布局：把导航数据交给 AppShell
+├── navigation.ts              # 路由组的导航入口，默认转出 nav-config.ts 的配置
 └── dashboard/
     ├── page.tsx               # 示例页面：概览仪表盘
     └── [...slug]/page.tsx     # 导航中其余页面的占位：通用列表页 + 该页数据摘要
@@ -74,7 +75,7 @@ components/app-shell/
 "use client"
 
 import { AppShell } from "@/components/app-shell/app-shell"
-import { navConfig } from "@/components/app-shell/nav-config"
+import { navConfig } from "./navigation"
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -96,7 +97,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
 ### 配置导航
 
-导航数据都在 `nav-config.ts`，类型定义在 `nav-types.ts`：
+布局从同目录的 `./navigation` 读取配置。[订单工作台](/pages/orders-console-01/) 替换这个入口，在基础导航前增加订单分组。基础导航数据都在 `nav-config.ts`，类型定义在 `nav-types.ts`：
 
 ```ts title="nav-config.ts"
 import { LayoutDashboard, Settings, Users } from "lucide-react"

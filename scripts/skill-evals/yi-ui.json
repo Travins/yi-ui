@@ -40,6 +40,18 @@
         "使用 shadcn 官方的 alert-dialog 或 dialog，没有去 Yi UI 里找或重新实现",
         "自定义触发器用 render，不用 asChild"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "用 Yi UI 做一个带导航的订单管理后台，接我自己的 /api/orders 接口。项目已经装过 app-shell-01。",
+      "expectations": [
+        "选择 orders-console-01 并预览安装差异，保留自定义布局和导航，访问 /orders",
+        "在 app/(app)/orders/orders-service.ts 中从客户端接入 onQuery 和 onAction；monorepo 在应用目录操作",
+        "查询返回当页 rows、所有匹配订单的 total 和 summary；操作返回已保存的完整订单",
+        "金额传安全整数分，业务本地日期为 YYYY-MM-DD，起止日均包含",
+        "失败抛出含中文原因的 Error，支持原条件重试与保留操作草稿",
+        "确认应用构建通过，关闭详情后保留筛选与页码"
+      ]
     }
   ]
 }

@@ -112,6 +112,7 @@ Blocks are split into three groups, the same as on the website.
 | Forms & Flows | [Settings `settings-01`](https://yiui.dev/blocks/settings-01/) | A full settings page built from the bar controls: section nav, live preview, modified count, reset and async save. |
 | Forms & Flows | [Checkout `checkout-01`](https://yiui.dev/blocks/checkout-01/) | Address, shipping, invoice, payment and order completion, with a mobile store ordering demo. |
 | Page | [Console shell `app-shell-01`](https://yiui.dev/pages/app-shell-01/) | Fixed header, collapsible nav, workspace sidebar and AI assistant, with example pages full of stat cards and charts; the list page reuses the data table block. |
+| Page | [Orders Console `orders-console-01`](https://yiui.dev/pages/orders-console-01/) | Look up and manage orders inside the console shell, with a dedicated service for queries and actions. |
 
 ## Color themes
 

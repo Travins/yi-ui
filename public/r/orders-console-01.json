@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orders-console-01",
+  "title": "订单工作台",
+  "description": "在控制台中查询订单、核对收退款汇总，并处理发货、退款、取消和备注。",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://yiui.dev/r/app-shell-01.json",
+    "https://yiui.dev/r/orders-01.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/pages/orders-console-01/page.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Orders01 } from \"@/components/orders-01/orders-01\"\nimport { createOrdersService } from \"./orders-service\"\n\nexport default function OrdersPage() {\n  const [service] = useState(createOrdersService)\n  return <Orders01 {...service} />\n}\n",
+      "type": "registry:page",
+      "target": "app/(app)/orders/page.tsx"
+    },
+    {
+      "path": "src/registry/pages/orders-console-01/orders-service.ts",
+      "content": "import { createSampleService } from \"@/components/orders-01/sample\"\nimport type {\n  Order,\n  OrderAction,\n  OrderQuery,\n  OrderResult,\n} from \"@/components/orders-01/types\"\n\n/** 每次进入页面创建一个服务。示例订单在首次客户端查询时才按本地日期生成。 */\nfunction createOrdersService() {\n  let sample: ReturnType<typeof createSampleService> | undefined\n  function sampleService() {\n    return (sample ??= createSampleService())\n  }\n  return {\n    /** 将 params 发给查询接口。dateRange 为本地 YYYY-MM-DD，含首尾。\n     * 返回当页 rows、匹配总数 total 和分页前的 summary，所有金额用安全整数分。\n     * 查询失败时 throw new Error(\"订单查询失败，请重试\")。\n     */\n    onQuery(params: OrderQuery): Promise<OrderResult> {\n      return sampleService().query(params)\n    },\n    /** 将带 id、type 的操作交给接口持久化，返回包含最新处理记录的完整订单。\n     * 退款 amountCents 也用分。失败时 throw new Error(\"订单处理失败，请重试\")。\n     */\n    onAction(action: OrderAction): Promise<Order> {\n      return sampleService().act(action)\n    },\n  }\n}\nexport { createOrdersService }\n",
+      "type": "registry:component",
+      "target": "app/(app)/orders/orders-service.ts"
+    },
+    {
+      "path": "src/registry/pages/orders-console-01/navigation.ts",
+      "content": "import { ReceiptText } from \"lucide-react\"\n\nimport { navConfig as baseNav } from \"@/components/app-shell/nav-config\"\nimport type { NavConfig } from \"@/components/app-shell/nav-types\"\n\nconst navConfig: NavConfig = {\n  ...baseNav,\n  sections: [\n    {\n      id: \"operations\",\n      label: \"运营\",\n      entries: [\n        { id: \"orders\", label: \"订单\", href: \"/orders\", icon: ReceiptText },\n      ],\n    },\n    ...baseNav.sections,\n  ],\n}\n\nexport { navConfig }\n",
+      "type": "registry:component",
+      "target": "app/(app)/navigation.ts"
+    }
+  ],
+  "meta": {
+    "iframeHeight": "880px",
+    "overrides": {
+      "app/(app)/navigation.ts": "app-shell-01",
+      "app/(app)/orders/page.tsx": "orders-01"
+    }
+  },
+  "type": "registry:page"
+}

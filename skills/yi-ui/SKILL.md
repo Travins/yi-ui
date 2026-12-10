@@ -60,6 +60,12 @@ https://yiui.dev/md/pages/<条目>.md
 
 订单查询 `orders-01` 的金额（含退款回调）均为安全整数分。日期筛选用业务所在地的 `YYYY-MM-DD`，起止日均包含，避免用 UTC 时间戳截取本地日期。
 
+## 订单工作台
+
+需要带导航的订单后台时安装 `orders-console-01`。它带上 `app-shell-01` 和 `orders-01`。从应用目录先看 `--dry-run` / `--diff`，保留自定义布局，通过 `app/(app)/navigation.ts` 合并订单入口。旧版 `app/orders/page.tsx` 要迁入路由组，两个入口对应同一 URL。单应用从 `app/(app)/orders/page.tsx` 访问 `/orders`；monorepo 在 `apps/web` 下找同样的路径。
+
+将同目录 `orders-service.ts` 中的 `onQuery(params)`、`onAction(action)` 接到自己的接口。查询返回当页 `rows`、全部匹配数 `total` 和分页前的 `summary`，操作返回已保存的完整 `Order`。所有金额用安全整数分；业务本地日期用 `YYYY-MM-DD`，含首尾。失败抛出带中文原因的 Error：查询可按原条件重试，操作保留输入供修改和重试。请求从客户端挂载后开始。完整接口示例见 https://yiui.dev/md/pages/orders-console-01.md 。
+
 ## 布局和主题
 
 - **线条网格：** 用 `grid-layout` 的原语搭页面骨架，不要每页手写边框。

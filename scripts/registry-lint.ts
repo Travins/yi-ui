@@ -30,8 +30,10 @@ type Diagnostic = {
 }
 type RegistryItem = {
   name: string
+  type?: string
   files?: { path: string; type?: string; target?: string }[]
   dependencies?: string[]
+  meta?: { overrides?: Record<string, string> }
   registryDependencies?: string[]
 }
 type Ignored = { rule: string; file: string; line: number }
@@ -514,7 +516,17 @@ function lintRegistry(root: string): Diagnostic[] {
       message: `[${item.name}] ${message}`,
     })
   }
-  const targets = new Map<string, { name: string; path: string }>()
+  // 组合页面可以显式替换直接依赖的路由文件。按条目关系判断，与清单顺序无关。
+  const overrides = (item: RegistryItem, owner: RegistryItem, target: string) =>
+    item.type === "registry:page" &&
+    target.startsWith("app/") &&
+    item.meta?.overrides?.[target] === owner.name &&
+    item.registryDependencies?.some(
+      (dep) =>
+        siteDependency(dep, registry.homepage ?? "https://yiui.dev") ===
+        owner.name,
+    )
+  const targets = new Map<string, { item: RegistryItem; path: string }[]>()
   for (const item of items) {
     for (const entry of item.files ?? []) {
       if (entry.type === "registry:ui" && !entry.target)
@@ -527,14 +539,21 @@ function lintRegistry(root: string): Diagnostic[] {
         )
       if (!entry.target) continue
       const target = path.posix.normalize(entry.target)
-      const previous = targets.get(target)
-      if (previous && previous.path !== entry.path)
-        add(
-          item,
-          "error",
-          `target 冲突 ${target}：${previous.name} 的 ${previous.path} 与 ${entry.path}`,
+      const previous = targets.get(target) ?? []
+      for (const other of previous) {
+        if (
+          other.path !== entry.path &&
+          !overrides(item, other.item, target) &&
+          !overrides(other.item, item, target)
         )
-      targets.set(target, { name: item.name, path: entry.path })
+          add(
+            item,
+            "error",
+            `target 冲突 ${target}：${other.item.name} 的 ${other.path} 与 ${entry.path}`,
+          )
+      }
+      previous.push({ item, path: entry.path })
+      targets.set(target, previous)
     }
   }
   for (const item of items) {

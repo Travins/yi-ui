@@ -1,0 +1,85 @@
+---
+title: 订单工作台
+titleEn: Orders Console
+description: 在控制台中查询订单、核对收退款汇总，并处理发货、退款、取消和备注。
+status: new
+---
+
+<BlockViewer name="orders-console-01" />
+
+## 功能说明
+
+从侧栏的「运营 → 订单」进入工作台。按订单号、收货人、手机尾号、日期、状态或支付方式筛选后，可以核对全部匹配订单的实付和退款合计。打开一笔订单可查看商品和处理记录，并按订单状态备注、发货、退款或取消。关闭详情后回到原来的筛选、排序和页码。
+
+桌面在表格中点订单号，手机从左上角打开导航，点「订单」后使用紧凑列表。按 Enter 打开详情，Esc 返回并把焦点还给入口。
+
+## 安装
+
+<InstallCommand name="orders-console-01" />
+
+在已初始化的 Base UI 项目中运行一次安装命令，启动应用后打开 `/orders`。条目会连同[企业控制台布局](/pages/app-shell-01/)和[订单查询](/blocks/orders-01/)一起安装。`/dashboard` 及其下的监控示例仍可从侧栏访问。
+
+### 文件结构
+
+| 单应用安装路径 | 用途 |
+| --- | --- |
+| `app/(app)/layout.tsx` | 共享外壳，读取同目录的导航入口 |
+| `app/(app)/navigation.ts` | 工作台的导航配置，在原有分组前增加「运营 → 订单」 |
+| `app/(app)/orders/page.tsx` | 将服务回调交给订单区块的客户端页面 |
+| `app/(app)/orders/orders-service.ts` | 查询和操作回调，接真实接口时改这里 |
+| `app/(app)/dashboard/` | 外壳自带的概览与列表页 |
+| `components/app-shell/`、`components/orders-01/` | 外壳、基础导航、订单区块与订单类型 |
+| `app/data-table/page.tsx` | 数据表格依赖自带的示例页 |
+
+使用 `src/` 的应用在上述路径前加 `src/`。在 shadcn monorepo 中，从 `apps/web` 执行安装，页面、服务和两个业务组件目录都在应用内，基础 UI 组件在 `packages/ui/src/components/`。安装前将应用 `components.json` 的 `aliases.hooks` 和 `aliases.lib` 指向共享包（如 `@workspace/ui/hooks` 和 `@workspace/ui/lib`）。安装后在应用内运行 `pnpm exec tsc --noEmit`，把缺少的 npm 包加到应用依赖，再运行 `pnpm build`。本次在官方模板中需给 `apps/web` 补装 `@tanstack/react-table`、`@tanstack/react-virtual` 和 `motion`。
+
+### 已经装过控制台外壳
+
+工作台使用外壳的布局。安装时，`navigation.ts` 使用工作台版本，`orders/page.tsx` 使用绑定服务的版本；基础导航仍在 `components/app-shell/nav-config.ts`。使用带 `navigation.ts` 的外壳时，CLI 会提示覆盖这个导航入口，布局文件会被跳过。旧版外壳在布局里直接导入基础导航，升级时会提示更新 `layout.tsx`。先用 `shadcn add` 的 `--dry-run` 和 `--diff` 查看差异。若改过布局或导航，保留本地定制，让布局从同目录的 `./navigation` 导入 `navConfig`，再把订单分组合并进本地导航。
+
+旧版订单区块把入口装在 `app/orders/page.tsx`。安装前将该入口中的业务修改迁入 `app/(app)/orders/page.tsx`，最后只保留路由组内的入口；两个文件会同时声明同一个 `/orders` 地址。
+
+## 接入自己的订单接口
+
+打开 `orders-service.ts`，把 `createOrdersService` 的实现换成下面的请求。示例约定 `POST /api/orders` 查询订单，`POST /api/orders/action` 处理操作。保留页面里的服务实例，订单区块会在客户端挂载后发起首次查询。
+
+```ts title="app/(app)/orders/orders-service.ts"
+import type { Order, OrderAction, OrderQuery, OrderResult } from "@/components/orders-01/types"
+
+async function post<T>(url: string, body: OrderQuery | OrderAction, message: string): Promise<T> {
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    })
+    if (response.ok) return await response.json()
+  } catch {
+    // 网络中断或返回体无效时，也向当前查询或操作表单显示中文原因。
+  }
+  throw new Error(message)
+}
+
+export function createOrdersService() {
+  return {
+    onQuery(params: OrderQuery) {
+      return post<OrderResult>("/api/orders", params, "订单查询失败，请重试")
+    },
+    onAction(action: OrderAction) {
+      return post<Order>("/api/orders/action", action, "订单处理失败，请重试")
+    },
+  }
+}
+```
+
+1. **查询。** 接收 `keyword`、`dateRange`、`statuses`、`payMethods`、`sort`、从 1 开始的 `page` 和 `pageSize`。先筛选并汇总，再排序、分页。返回 `{ rows, total, summary: { count, paidCents, refundedCents } }`。`rows` 为当页完整订单，`total` 和 `summary` 覆盖全部匹配记录。
+2. **金额与日期。** 单价、实付、退款、汇总均用安全整数分，例如 12.34 元传 `1234`。日期取业务所在地的 `YYYY-MM-DD`，`{ from, to }` 含首尾，`null` 表示不限日期。数据库用时间戳时按业务时区查询起始日零点到结束日次日零点之前的记录。
+3. **处理操作。** 用 `action.id` 找到订单，按 `type` 区分 `note`、`ship`、`refund`、`cancel`。服务端核验权限和当前状态，持久化后返回含最新金额、状态和处理记录的完整 `Order`。工作台会重新查询当前筛选并刷新汇总。各操作字段见[订单查询 API](/blocks/orders-01/#api)。
+
+## 常见问题
+
+**查询或操作失败后如何继续？** 回调可抛出 `new Error("中文原因")`。查询失败时点「重试」沿用当前条件；操作失败时详情保留原状态和输入，可以修改后再提交。仅提供查询接口时，在服务里只返回 `onQuery` 即可使用只读模式。
+
+**为什么刷新后刚加的备注消失了？** 默认服务把示例数据保存在当前页面实例中。需要保留操作结果时，把查询和写入都接到同一个后端。
+
+**项目只需要订单列表，该装哪个条目？** 已有自己的导航和布局时，单装 [orders-01](/blocks/orders-01/)，在目标页面渲染 `Orders01` 即可。需要整套外壳、订单路由和数据接入入口时，安装本页条目。

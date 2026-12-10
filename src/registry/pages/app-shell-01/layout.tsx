@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 
 import { AppShell } from "@/registry/pages/app-shell-01/app-shell"
 import { HeaderStatus } from "@/registry/pages/app-shell-01/header-status"
-import { navConfig } from "@/registry/pages/app-shell-01/nav-config"
+import { navConfig } from "./navigation"
 import { services } from "@/registry/pages/app-shell-01/sample-data"
 
 /**

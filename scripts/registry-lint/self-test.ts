@@ -238,6 +238,36 @@ export function runSelfTests(api: Api) {
     )
     write("src/registry/ui/a/local.ts", "export {};")
     write("src/registry/ui/b/index.ts", "export {};")
+    // 只有组合页面显式声明直接依赖的路由文件，才允许两个来源写同一落点。
+    const target = "app/(app)/navigation.ts"
+    const base = {
+      name: "base",
+      files: [{ path: "src/registry/ui/b/index.ts", target }],
+    }
+    const page = {
+      name: "console",
+      type: "registry:page",
+      files: [{ path: "src/registry/ui/a/local.ts", target }],
+      registryDependencies: ["https://yiui.dev/r/base.json"],
+      meta: { overrides: { [target]: "base" } },
+    }
+    for (const items of [
+      [base, page],
+      [page, base],
+    ]) {
+      write("registry.json", JSON.stringify({ items }))
+      assert.deepEqual(api.lintRegistry(root), [])
+    }
+    for (const invalid of [
+      { ...page, meta: {} },
+      { ...page, registryDependencies: [] },
+      { ...page, type: "registry:block" },
+    ]) {
+      write("registry.json", JSON.stringify({ items: [base, invalid] }))
+      assert(
+        api.lintRegistry(root).some((d) => d.message.includes("target 冲突")),
+      )
+    }
     const items = [
       {
         name: "a",
