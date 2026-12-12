@@ -26,7 +26,11 @@ https://yiui.dev/md/pages/<条目>.md
 1. **看底座。** 读 `components.json`，`style` 以 `base-` 开头才算匹配。没有项目时运行 `pnpm dlx shadcn@latest init -t next -b base -p nova -n my-app`。是 Radix 底座时先告诉用户：大部分条目能用，但不推荐，`app-shell-01` 需要手改；不要自行迁移底座。
 2. **选条目。** 查 catalog。基础原语（按钮、对话框、下拉菜单等）用 shadcn 官方组件，不要用 Yi UI 硬凑，也不要重新实现 catalog 里已有的东西。
 3. **读文档。** 读该条目的 `/md/` 文档，特别是「注意事项」。
-4. **预览再装。** 先看会写什么。`--dry-run` 只列出文件和操作；标记为 `overwrite` 的文件要看具体改动。`--diff` 一次只显示前 5 个文件，提示 `Showing 5 of N files` 时，其余的逐个用 `--diff <路径>` 看，不要漏。依赖项也可能被标记，比如项目改过的 `button`，不只是所装的条目。内容相同的文件 CLI 会自动跳过；只有格式不同的文件仍标 `overwrite`，`--diff` 会提示 `Formatting-only changes`。内容不同的文件不要覆盖，先把差异告诉用户。`-y` 不会跳过覆盖确认，`--overwrite` 会覆盖全部，只在用户同意后使用。拒绝覆盖后，CLI 仍可能写入 npm 依赖和全局样式变量，安装后看一眼 `package.json` 和全局样式的改动。第一次安装时 CLI 会往 `components.json` 写入 `registries.@yiui`，这是正常的。
+4. **预览再装。** 先用 `--dry-run` 看会写哪些文件，有 `overwrite` 时用 `--diff` 看具体改动。
+   - `--diff` 一次只显示前 5 个文件，提示 `Showing 5 of N files` 时，其余的逐个用 `--diff <路径>` 看。
+   - 依赖项也可能被标 `overwrite`，比如项目改过的 `button`。内容不同的文件不要覆盖，先把差异告诉用户；只提示 `Formatting-only changes` 的可以忽略。
+   - `-y` 不会跳过覆盖确认；`--overwrite` 会覆盖全部，只在用户同意后使用。
+   - 拒绝覆盖后 CLI 仍可能写入 npm 依赖和全局样式，装完看一眼 `package.json` 和全局样式。首次安装会往 `components.json` 写入 `registries.@yiui`，属正常。
 
    ```bash
    pnpm dlx shadcn@latest add @yiui/<条目> --dry-run
@@ -34,8 +38,8 @@ https://yiui.dev/md/pages/<条目>.md
    pnpm dlx shadcn@latest add @yiui/<条目>
    ```
 
-   按项目实际的包管理器换命令。CLI 不认识 `@yiui` 时改用 `https://yiui.dev/r/<条目>.json`。依赖的条目和 npm 包会一起装上。Monorepo 先看下面的「Monorepo」一节。
-5. **写代码并验证。** 跑项目的类型检查和构建，然后在真实浏览器里操作一遍，构建通过不代表运行没问题。桌面和手机都要看，包括亮暗模式。手机上的底部面板和加高由 `pointer: coarse` 触发，只缩窄视口看不到，要用触屏模拟。
+   按项目实际的包管理器换命令。CLI 不认识 `@yiui` 时改用 `https://yiui.dev/r/<条目>.json`。依赖的条目和 npm 包会一起装上。项目是 monorepo 时，安装前先读 [references/monorepo.md](references/monorepo.md)，导入路径和安装步骤都不同。
+5. **写代码并验证。** 跑项目的类型检查和构建，然后在真实浏览器里操作一遍，构建通过不代表运行没问题。桌面和手机都要看，包括亮暗模式。手机上的控件加高由 `pointer: coarse` 触发，只缩窄视口看不到，要用触屏模拟；底部面板在触屏下出现，方条下拉、日期范围、省市区在视口窄于 640px 时也会出现。
 
 ## 容易写错的地方
 
@@ -58,13 +62,14 @@ https://yiui.dev/md/pages/<条目>.md
 - **随表单提交用 `name`。** 提交的是不带格式的原始值，支持 `form` 和表单重置。
 - **排成工具栏用 `grid-toolbar`。** 方条文本框、方条下拉、分段选择、颜色选择、数量选择、金额、手机号、证件号放进 `GridToolbarItem` 后，会自动去掉外框铺满整格，不要手动改边框。格子默认按内容定宽，要占满剩余宽度时传 `grow`，并给 `min-w-*`。行高由 `GridToolbar` 的 `size` 决定，控件自己的 `size` 在格子里不起作用。其他控件放进去之前先实测。
 
-订单查询 `orders-01` 的金额（含退款回调）均为安全整数分。日期筛选用业务所在地的 `YYYY-MM-DD`，起止日均包含，避免用 UTC 时间戳截取本地日期。
+## 订单后台
 
-## 订单工作台
+带导航的订单后台用 `orders-console-01`，它会带上 `app-shell-01` 和 `orders-01`；已有外壳、只要列表时单装 `orders-01`。安装和接入步骤见 https://yiui.dev/md/pages/orders-console-01.md ，动手前先读。要点：
 
-需要带导航的订单后台时安装 `orders-console-01`。它带上 `app-shell-01` 和 `orders-01`。从应用目录先看 `--dry-run` / `--diff`，保留自定义布局，通过 `app/(app)/navigation.ts` 合并订单入口。旧版 `app/orders/page.tsx` 要迁入路由组，两个入口对应同一 URL。单应用从 `app/(app)/orders/page.tsx` 访问 `/orders`；monorepo 在 `apps/web` 下找同样的路径。
-
-将同目录 `orders-service.ts` 中的 `onQuery(params)`、`onAction(action)` 接到自己的接口。查询返回当页 `rows`、全部匹配数 `total` 和分页前的 `summary`，操作返回已保存的完整 `Order`。所有金额用安全整数分；业务本地日期用 `YYYY-MM-DD`，含首尾。失败抛出带中文原因的 Error：查询可按原条件重试，操作保留输入供修改和重试。请求从客户端挂载后开始。完整接口示例见 https://yiui.dev/md/pages/orders-console-01.md 。
+- 项目已有 `app-shell-01` 时先看 `--diff`，保留自定义布局，在 `app/(app)/navigation.ts` 合并订单入口。旧的 `app/orders/page.tsx` 迁入 `app/(app)/orders/`，否则两个文件争用 `/orders`。
+- 只在 `app/(app)/orders/orders-service.ts` 里接接口。`onQuery` 返回当页 `rows`、全部匹配数 `total` 和分页前的 `summary`；`onAction` 返回已保存的完整 `Order`。
+- 金额用安全整数分；日期用业务本地 `YYYY-MM-DD`，含首尾两天。
+- 失败时抛出带中文原因的 `Error`，界面会保留条件和输入供重试。
 
 ## 布局和主题
 
@@ -72,18 +77,6 @@ https://yiui.dev/md/pages/<条目>.md
 - **左侧导航 + 右侧详情面板：** 右侧用 `context-panel`，不要再放一个官方 `Sidebar`（包括 `sidebar-04`）。官方 `SidebarProvider` 只有一份开合状态，两栏会被 ⌘B 一起收起。`ContextPanelProvider` 包住 `SidebarInset` 和 `ContextPanel`，页面用 `ContextPanelContent` 声明内容；没有内容的页面不会出现开合按钮。
 - **颜色主题：** `pnpm dlx shadcn@latest add https://yiui.dev/r/theme-<id>.json`，详见 https://yiui.dev/docs/theming/ 。
 - **区块和页面：** 其中的页面文件按 Next.js App Router 写，会写入 `app/` 下的固定路径，安装前务必 `--dry-run`。
-
-## Monorepo
-
-以下在 shadcn 官方 monorepo 模板（`init --monorepo`）上实测，其他结构按 `components.json` 的 `aliases` 对应调整。
-
-- **组件在应用目录或 UI 包目录安装都可以。** 组件和它用到的 `hooks`、`lib` 都会写进 UI 包，npm 包也装在 UI 包。
-- **组件要在 UI 包目录预览。** 应用目录的 `--dry-run` 不准：`hooks`、`lib` 显示写进应用，导入路径也是 `@/...`，实际安装时都在 UI 包。
-- **从 UI 包的路径导入。** 比如 `@workspace/ui/components/number-stepper/number-stepper`，包名以项目为准，不要照抄 `@/components/ui/...`。
-- **UI 包要用 `Bundler` 解析。** 组件内部有相对导入，模板的 `NodeNext` 会让 UI 包的 `tsc` 报 TS2835，应用构建不受影响。在 UI 包的 `tsconfig.json` 里设 `"module": "ESNext"`、`"moduleResolution": "Bundler"`，不要逐个给导入加扩展名。
-- **区块和页面要多做两步。** 它们的代码写进应用，但 CLI 仍把 npm 包装进 UI 包。
-  1. 安装前，把应用 `components.json` 里的 `aliases.hooks` 和 `aliases.lib` 改成 UI 包的路径（如 `@workspace/ui/hooks`、`@workspace/ui/lib`），否则区块会从应用里导入这些文件而找不到。这是对项目配置的修改，先告诉用户。
-  2. 安装后，跑一次类型检查，把报 `Cannot find module` 的包加到应用的依赖里。
 
 ## 环境问题
 
