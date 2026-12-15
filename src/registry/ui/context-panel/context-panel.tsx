@@ -5,7 +5,6 @@ import { createPortal } from "react-dom"
 import { PanelRightCloseIcon, PanelRightOpenIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { useIsMobile } from "@/hooks/use-mobile"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -24,6 +23,28 @@ const DEFAULT_LABELS = {
   toggle: "切换右侧面板",
   /** 面板内关闭按钮的名称 */
   close: "关闭面板",
+}
+
+/** 窄屏断点，与官方 `Sidebar` 一致 */
+const MOBILE_QUERY = "(max-width: 767px)"
+
+function subscribeMobile(onChange: () => void) {
+  const mql = window.matchMedia(MOBILE_QUERY)
+  mql.addEventListener("change", onChange)
+  return () => mql.removeEventListener("change", onChange)
+}
+
+/**
+ * 视口是否窄于 768px。不用官方的 `use-mobile`：在 monorepo 里它会被装进应用，
+ * 而组件装进 UI 包，导入路径对不上。
+ */
+function useIsMobile() {
+  return React.useSyncExternalStore(
+    subscribeMobile,
+    () => window.matchMedia(MOBILE_QUERY).matches,
+    // 预渲染与水合阶段按桌面处理，挂载后再切到真实值
+    () => false,
+  )
 }
 
 type ContextPanelLabels = typeof DEFAULT_LABELS

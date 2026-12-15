@@ -3905,8 +3905,7 @@
       ],
       "registryDependencies": [
         "button",
-        "sheet",
-        "use-mobile"
+        "sheet"
       ],
       "files": [
         {

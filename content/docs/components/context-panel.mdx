@@ -21,7 +21,7 @@ status: new
 
 <InstallCommand name="context-panel" />
 
-会安装 shadcn 的 `button`、`sheet`、`use-mobile`，本站的 `use-controllable-state` 钩子，以及 npm 包 `lucide-react`。
+会安装 shadcn 的 `button`、`sheet`，本站的 `use-controllable-state` 钩子，以及 npm 包 `lucide-react`。
 
 ## 用法
 
@@ -227,7 +227,7 @@ type ContextPanelLabels = {
 - **窄屏关闭后内容会卸载**：抽屉关闭时不在 DOM 里，面板内容里的本地 state（输入到一半的表单）会丢。需要保留时把 state 放在页面里，不要放在面板内容的子组件里。桌面端收起只是宽度变 0，内容不卸载。
 - **多块内容**：同一时间挂载多个 `ContextPanelContent` 时，内容按声明顺序依次排在面板里，标题取最后声明的那个。
 - **布局要求**：`ContextPanel` 要和主内容并排放在横向 flex 容器里，主内容加 `min-w-0 flex-1`，否则面板打开时主内容不会让出宽度。
-- **断点**：窄屏判断用的是视口宽度（`use-mobile`，768px），不是容器宽度，和官方 `Sidebar` 保持一致。
+- **断点**：窄屏判断用的是视口宽度（768px），不是容器宽度，和官方 `Sidebar` 保持一致。
 
 ## 源码
 
