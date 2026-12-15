@@ -1,0 +1,144 @@
+---
+title: 焦点画廊
+titleEn: Focus Gallery
+description: 横向浏览封面、作品卡片和页面预览，当前项居中，两侧可翻转、缩放或堆叠。
+group: content
+status: new
+---
+
+<ComponentPreview name="focus-gallery-demo" />
+
+## 安装
+
+<InstallCommand name="focus-gallery" />
+
+## 用法
+
+当读者需要逐一挑选作品，同时想看到前后还有什么时，可以用焦点画廊。只需在一张卡片的空间里轮换内容，可用[卡片堆叠](/components/card-stack/)。想让一串标志连续滚过，可用[跑马灯](/components/marquee/)。
+
+把 `FocusGalleryItem` 和可选的 `FocusGalleryControls` 直接放进 `FocusGallery`，每项给一个稳定且唯一的 `value`。画廊会把控制器排在滚动视口下方。
+
+```tsx title="components/gallery-example.tsx"
+"use client"
+
+import {
+  FocusGallery,
+  FocusGalleryControls,
+  FocusGalleryItem,
+} from "@/components/ui/focus-gallery/focus-gallery"
+
+export function GalleryExample() {
+  return (
+    <FocusGallery defaultValue="海风" labels={{ gallery: "插画选集" }}>
+      {["晨雾", "海风", "沙丘"].map((title) => (
+        <FocusGalleryItem key={title} value={title} className="rounded-xl">
+          <div className="grid size-full place-items-center rounded-xl bg-card shadow-md">
+            {title}
+          </div>
+        </FocusGalleryItem>
+      ))}
+      <FocusGalleryControls />
+    </FocusGallery>
+  )
+}
+```
+
+## 示例
+
+首个示例用默认的 `flow` 翻转封面。把静态封面再传给 `reflection` 就能显示倒影。单独传入是为了避免重复挂载链接、表单或视频，也方便用小图代替原图。点开「调整」可试不同的角度和深度，或切换到脚本兜底。
+
+### 作品卡片
+
+`variant="scale"` 只缩放、淡化两侧的卡片。点侧边卡片先将它移到中心，再点标题可跳到说明，点心形按钮可收藏。拖动卡片不会触发链接或按钮。
+
+<ComponentPreview name="focus-gallery-scale-demo" />
+
+### 页面模板
+
+`variant="stack"` 让相邻模板在两侧露出一部分。调大 `settings.first` 可以多露出紧邻的一张，调大 `settings.gap` 可以拉开后面的几张。
+
+<ComponentPreview name="focus-gallery-stack-demo" />
+
+### 受控选择
+
+把 `value` 和 `onValueChange` 连接到同一份状态，外部按钮和画廊就能双向同步。在这个示例的调整面板里可以切换三种外观。
+
+<ComponentPreview name="focus-gallery-controlled-demo" />
+
+## API
+
+### FocusGallery
+
+<PropsTable name="focus-gallery" component="FocusGallery" />
+
+`variant` 的类型是 `FocusGalleryVariant`。不传 `defaultValue` 或标识不存在时显示第一项。受控时由调用方更新 `value`。连续滚动经过多项时，每次最靠近中心的项发生变化都会触发 `onValueChange`。
+
+`settings` 接受 `FocusGallerySettings`，只需传要改的字段，例如 `settings={{ width: 280, angle: 40 }}`。默认值也可从 `focusGalleryDefaults` 读取。表中横线表示该外观不使用此项。
+
+| 字段      | 翻转 flow | 缩放 scale | 堆叠 stack | 含义                                             |
+| --------- | --------- | ---------- | ---------- | ------------------------------------------------ |
+| `width`   | 300       | 320        | 340        | 项宽上限，单位 px，窄容器中自动缩小              |
+| `ratio`   | 1         | 1.25       | 1.25       | 宽除以高，取正数                                 |
+| `angle`   | 54        | —          | —          | 侧边项绕纵轴旋转的角度，单位度                   |
+| `depth`   | 145       | —          | —          | 相邻项后退的距离，单位 px                        |
+| `first`   | 0.84      | —          | 0.44       | 中心项到相邻项的中心间距，以项宽为单位           |
+| `gap`     | 0.38      | —          | 0.24       | 后续中心间距的起始值，以项宽为单位，向外逐步收紧 |
+| `scale`   | 0.96      | 0.82       | 0.86       | 相邻项相对中心项的缩放比例                       |
+| `opacity` | 0.94      | 0.72       | 0.98       | 侧边浓度，0 到 1，越小越淡                       |
+
+`labels` 可部分覆盖 `FocusGalleryLabels`。默认的 `gallery` 是「焦点画廊」，`carousel` 是「轮播」，`previous` 和 `next` 分别是「上一项」和「下一项」。`item(position, count)` 默认返回「第 n 项，共 m 项」，序号从 1 开始。
+
+### FocusGalleryItem
+
+<PropsTable name="focus-gallery" component="FocusGalleryItem" />
+
+单项的 `aria-label` 优先于 `labels.item`。翻转和堆叠用背景色薄罩淡化两侧，以免重叠时透出后一张。请给内容铺实色底，并在项上写相同的圆角类，如 `rounded-xl`，让薄罩贴合内容。
+
+### FocusGalleryControls
+
+支持原生 `div` 属性，`children` 显示在按钮行上方，适合放当前项标题和说明。首项禁用上一项，末项禁用下一项。最多 9 项时可点指示点跳转，超过 9 项或控制器宽度不足 26rem 时显示数字页码。
+
+### CSS 变量
+
+在根元素或祖先上设置，例如 `className="[--focus-gallery-width:16rem] [--focus-gallery-ratio:1.5]"`。
+
+| 变量                    | 默认值               | 作用                               |
+| ----------------------- | -------------------- | ---------------------------------- |
+| `--focus-gallery-width` | 随外观和容器宽度计算 | 覆盖自动项宽，最多占视口宽度的 80% |
+| `--focus-gallery-ratio` | `settings.ratio`     | 覆盖宽高比，使用正数               |
+
+### 样式与调整面板
+
+`focusGalleryVariants({ variant })` 生成根元素的样式类。文档与测试用 `FocusGalleryTuningContext` 提供 `FocusGalleryTuning`，可覆盖 `variant`、`settings`、`reflection` 和 `forceScript`。倒影开关只对已提供倒影的项生效。`onReport(report: FocusGalleryReport)` 回报覆盖前的外观、参数和倒影状态。正常使用无需提供 Context。
+
+### data-slot
+
+| 标记                         | 元素                                                         |
+| ---------------------------- | ------------------------------------------------------------ |
+| `focus-gallery`              | 画廊区域，`data-variant` 标记外观                            |
+| `focus-gallery-viewport`     | 滚动视口，原生时间轴生效时有 `data-native`                   |
+| `focus-gallery-item`         | 吸附位置，带 `data-value` 和 `data-state="active"` 或 `idle` |
+| `focus-gallery-face`         | 变形层                                                       |
+| `focus-gallery-content`      | 项内容和淡化薄罩                                             |
+| `focus-gallery-reflection`   | 静态倒影                                                     |
+| `focus-gallery-controls`     | 控制器                                                       |
+| `focus-gallery-indicator`    | 指示点                                                       |
+| `focus-gallery-page`         | 数字页码                                                     |
+| `focus-gallery-announcement` | 读屏播报区                                                   |
+
+## 可访问性
+
+- 聚焦画廊或控制器后，用左右方向键逐项移动，Home 和 End 到达首尾。输入框和滑块保留自己的方向键操作。
+- 当前项有 `aria-current`。滚动停止后，`aria-live="polite"` 播报最终选中的项。切换到边界时，禁用的按钮保留焦点。
+- Tab 可以进入当前项和可见相邻项中的控件，焦点进入侧边项时该项立即居中。倒影不接收焦点，也不参与读屏。
+- 开启减少动态效果时，键盘和按钮切换立即到位，鼠标松手后就近吸附，翻转改为缩放。
+
+## 注意事项
+
+- 滚动驱动动画从 Chrome 115、Safari 26、Firefox 159 起可用。更早版本由脚本根据滚动位置更新同一组关键帧。
+- 支持鼠标横拖、触屏横滑和触控板横向滚动。竖向滚轮仍用于滚动页面。画廊不循环、不自动播放，暂不支持从右到左的布局（RTL）。
+- 不要在项或控制器外再包一层元素或 Fragment。所有项共用尺寸，请让内容适应指定的宽高比。
+
+## 源码
+
+<ComponentSource name="focus-gallery" />

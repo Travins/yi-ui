@@ -39,6 +39,8 @@ const fitClasses: Record<string, string> = {
   "chart-card": "max-lg:scale-[0.55]",
   timeline: "max-lg:scale-[0.85]",
   "card-stack": "max-lg:scale-90",
+  "focus-gallery":
+    "[--focus-gallery-width:145px] lg:[--focus-gallery-width:clamp(95px,calc(50cqw-75px),240px)]",
   orbit: "max-lg:scale-[0.85]",
   // 门面示例窄屏时预览与面板堆成两段，缩到画框里才看得全
   "control-panel": "max-lg:scale-[0.72]",

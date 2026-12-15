@@ -66,6 +66,7 @@
 | 条目 | 中文名 | 导入路径 | 说明 |
 | --- | --- | --- | --- |
 | [timeline](https://yiui.dev/md/components/timeline.md) | 时间线 | `@/components/ui/timeline/timeline` | 可组合的时间线原语，支持经历、活动流、项目进度、水平路线图与交替更新日志。 |
+| [focus-gallery](https://yiui.dev/md/components/focus-gallery.md) | 焦点画廊 | `@/components/ui/focus-gallery/focus-gallery` | 横向浏览封面、作品卡片和页面预览，当前项居中，两侧可翻转、缩放或堆叠。 |
 | [card-stack](https://yiui.dev/md/components/card-stack.md) | 卡片堆叠 | `@/components/ui/card-stack/card-stack` | 细边框卡片的层叠轮播，支持自动轮换、拖拽、键盘切换与减少动态效果。 |
 | [checklist](https://yiui.dev/md/components/checklist.md) | 手写清单 | `@/components/ui/checklist/checklist` | 勾选时文字被手写感划线划掉的清单，支持受控与非受控、进度汇总、自动播放与紧凑尺寸。 |
 

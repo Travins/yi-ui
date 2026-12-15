@@ -3004,6 +3004,57 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "focus-gallery",
+      "title": "焦点画廊",
+      "description": "横向浏览封面、作品卡片和页面预览，当前项居中，两侧可翻转、缩放或堆叠。",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/focus-gallery/focus-gallery.tsx",
+          "type": "registry:ui",
+          "target": "@ui/focus-gallery/focus-gallery.tsx"
+        },
+        {
+          "path": "src/registry/ui/focus-gallery/config.ts",
+          "type": "registry:ui",
+          "target": "@ui/focus-gallery/config.ts"
+        },
+        {
+          "path": "src/registry/ui/focus-gallery/controls.tsx",
+          "type": "registry:ui",
+          "target": "@ui/focus-gallery/controls.tsx"
+        },
+        {
+          "path": "src/registry/ui/focus-gallery/scroll.ts",
+          "type": "registry:ui",
+          "target": "@ui/focus-gallery/scroll.ts"
+        },
+        {
+          "path": "src/registry/ui/focus-gallery/drag.ts",
+          "type": "registry:ui",
+          "target": "@ui/focus-gallery/drag.ts"
+        },
+        {
+          "path": "src/registry/ui/focus-gallery/styles.ts",
+          "type": "registry:ui",
+          "target": "@ui/focus-gallery/styles.ts"
+        },
+        {
+          "path": "src/registry/hooks/use-controllable-state.ts",
+          "type": "registry:ui",
+          "target": "hooks/use-controllable-state.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "card-stack",
       "title": "卡片堆叠",
       "description": "细边框卡片的层叠轮播，支持自动轮换、拖拽、键盘切换与减少动态效果。",

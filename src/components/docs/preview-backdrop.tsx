@@ -22,6 +22,7 @@ const BACKDROPS: Record<string, "dots" | "grid"> = {
   "chart-card": "dots",
   timeline: "grid",
   "card-stack": "dots",
+  "focus-gallery": "dots",
   checklist: "grid",
   "code-stack": "dots",
   "value-slider": "dots",

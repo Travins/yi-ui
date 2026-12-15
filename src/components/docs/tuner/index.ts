@@ -1,6 +1,7 @@
 import { cardStackTuner } from "./card-stack"
 import { codeStackTuner } from "./code-stack"
 import { flowDiagramTuner } from "./flow-diagram"
+import { focusGalleryTuner } from "./focus-gallery"
 import { globeTuner } from "./globe"
 import { glyphFieldTuner } from "./glyph-field"
 import { isometricMarkTuner } from "./isometric-mark"
@@ -24,6 +25,7 @@ export const tuners: Record<string, AnyTunerConfig | undefined> = {
   "glyph-field": glyphFieldTuner,
   "shuffle-grid": shuffleGridTuner,
   "flow-diagram": flowDiagramTuner,
+  "focus-gallery": focusGalleryTuner,
   marquee: marqueeTuner,
   "text-animate": textAnimateTuner,
   "card-stack": cardStackTuner,
