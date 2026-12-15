@@ -3041,6 +3041,11 @@
           "target": "@ui/focus-gallery/drag.ts"
         },
         {
+          "path": "src/registry/ui/focus-gallery/autoplay.ts",
+          "type": "registry:ui",
+          "target": "@ui/focus-gallery/autoplay.ts"
+        },
+        {
           "path": "src/registry/ui/focus-gallery/styles.ts",
           "type": "registry:ui",
           "target": "@ui/focus-gallery/styles.ts"

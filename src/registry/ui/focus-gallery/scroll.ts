@@ -1,4 +1,6 @@
-import { bindDrag, releaseTarget } from "./drag"
+import { bindAutoplay } from "./autoplay"
+import { shortest, wrap } from "./config"
+import { bindDrag, createLoop, releaseTarget, watchRest } from "./drag"
 import { frameDelay } from "./styles"
 
 /** 弹性滚动可能短暂越过首尾，不能提交越界索引。 */
@@ -11,14 +13,24 @@ function bindGallery(
   root: HTMLElement,
   initial: string,
   change: (value: string) => void,
-  forceScript: boolean,
+  {
+    forceScript,
+    buffer,
+    delay,
+    controlled,
+  }: {
+    forceScript: boolean
+    buffer: number
+    delay: number
+    controlled: boolean
+  },
 ) {
   const region = root.parentElement!
   const controller = new AbortController()
   const { signal } = controller
   const items = Array.from(
     root.querySelectorAll<HTMLElement>(
-      ':scope > [data-slot="focus-gallery-item"]',
+      ':scope > [data-slot="focus-gallery-track"] > [data-slot="focus-gallery-item"]',
     ),
   )
   const contents = items.map((item) =>
@@ -37,6 +49,37 @@ function bindGallery(
   let width = 0
   let viewport = 0
   let frame = 0
+  let requested: string | undefined
+  const rest = buffer || delay ? watchRest(root, signal, settle) : undefined
+  const loop = buffer
+    ? createLoop(root, items, buffer, rest!, sync, reduced)
+    : undefined
+  const autoplay = delay
+    ? bindAutoplay(root, signal, reduced, delay, canAdvance, advance)
+    : undefined
+
+  function canAdvance() {
+    return (
+      width > 0 &&
+      !rest?.busy() &&
+      requested === undefined &&
+      (loop ? loop.ready() : index < items.length - 1)
+    )
+  }
+  function advance() {
+    if (!controlled) return step(1)
+    // 受控时先请求下一项，等调用方确认后再滚动。
+    requested = values[(index + 1) % items.length]!
+    change(requested)
+  }
+  function settle() {
+    loop?.settle()
+    autoplay?.schedule()
+  }
+  function step(direction: -1 | 1) {
+    if (loop) return loop.step(direction)
+    move((heading ?? target ?? index) + direction)
+  }
 
   const switching = root.hasAttribute("data-native") && !native
   if (native)
@@ -59,30 +102,52 @@ function bindGallery(
   // 只有中心和露出的相邻项允许 Tab 进入。更远的叠层仍可用鼠标点选。
   function updateFocus() {
     const bounds = root.getBoundingClientRect()
-    const adjacent = [index - 1, index + 1].filter((i) => {
-      const rect = items[i]?.firstElementChild?.getBoundingClientRect()
-      return rect && rect.left < bounds.right && rect.right > bounds.left
-    })
+    const adjacent = loop
+      ? []
+      : [index - 1, index + 1].filter((i) => {
+          const rect = items[i]?.firstElementChild?.getBoundingClientRect()
+          return rect && rect.left < bounds.right && rect.right > bounds.left
+        })
     contents.forEach((content, i) => {
-      const inert = i !== index && !adjacent.includes(i)
+      // 循环中 Tab 只进入当前卡片，防止接缝处按 DOM 顺序跳转或无限循环。
+      const inert =
+        i !== index &&
+        !adjacent.includes(i) &&
+        !(loop && content.contains(document.activeElement))
       if (inert && content.contains(document.activeElement))
         region.focus({ preventScroll: true })
       content.inert = inert
     })
   }
+  if (loop)
+    root.addEventListener(
+      "focusout",
+      () => {
+        queueMicrotask(() => {
+          if (!signal.aborted) updateFocus()
+        })
+      },
+      { signal },
+    )
   function sync() {
     if (!width || !root.clientWidth) return
     const position = root.scrollLeft / width
     if (!native)
       items.forEach((item, i) => {
-        item.style.animationDelay = frameDelay(i - position)
+        item.style.animationDelay = frameDelay((loop?.slot(i) ?? i) - position)
       })
-    const next = nearestIndex(position, items.length)
+    const next = loop ? loop.logical() : nearestIndex(position, items.length)
+    if (next === undefined) return
     if (target !== undefined && Math.abs(target * width - root.scrollLeft) <= 1)
       target = undefined
     if (next === index || target !== undefined) return
     // CSS 改宽时浏览器可能先重吸附、后派发尺寸通知，不能用旧宽度提交新索引。
     if (resize()) return
+    if (loop) {
+      const steps = shortest(next - index, items.length)
+      for (let step = 1; step < Math.abs(steps); step++)
+        change(values[wrap(index + Math.sign(steps) * step, items.length)]!)
+    }
     index = next
     updateFocus()
     change(values[index]!)
@@ -91,11 +156,14 @@ function bindGallery(
     cancelAnimationFrame(frame)
     delete root.dataset.dragging
     target = heading = undefined
+    loop?.stop()
   }
   function move(next: number, instant = false) {
     if (!items[next] || !width) return
+    if (loop) return loop.move(next)
     stop()
     heading = next
+    rest?.defer()
     root.scrollTo({
       left: next * width,
       behavior: instant || reduced.matches ? "instant" : "smooth",
@@ -111,8 +179,9 @@ function bindGallery(
     if (size === width && viewport === root.clientWidth) return false
     width = size
     viewport = root.clientWidth
+    loop?.resize(index, size)
     if (size) {
-      move(index, true)
+      if (!loop) move(index, true)
       updateFocus()
     }
     return true
@@ -128,7 +197,7 @@ function bindGallery(
       start / width,
       reduced.matches ? 0 : speed,
       width,
-      items.length,
+      loop ? loop.last + 1 : items.length,
     )
     const end = next * width + (next ? -1 : 1)
     const duration = reduced.matches
@@ -140,7 +209,10 @@ function bindGallery(
       root.scrollLeft = end + (start - end) * (1 - t) ** 3
       sync()
       if (t < 1) frame = requestAnimationFrame(coast)
-      else move(next, true)
+      else if (loop) {
+        delete root.dataset.dragging
+        loop.release(next)
+      } else move(next, true)
     }
     coast(time)
   })
@@ -190,18 +262,14 @@ function bindGallery(
         )
       )
         return
-      const from = heading ?? target ?? index
-      const next = new Map([
-        ["Home", 0],
-        ["End", items.length - 1],
-        ["ArrowLeft", from - 1],
-        ["ArrowRight", from + 1],
-      ]).get(event.key)
-      if (next === undefined) return
+      const key = event.key
+      if (!["Home", "End", "ArrowLeft", "ArrowRight"].includes(key)) return
       event.preventDefault()
       if (root.contains(event.target as Node))
         region.focus({ preventScroll: true })
-      move(next)
+      if (key === "Home" || key === "End")
+        move(key === "Home" ? 0 : items.length - 1)
+      else step(key === "ArrowLeft" ? -1 : 1)
     },
     { signal },
   )
@@ -219,7 +287,7 @@ function bindGallery(
     "resize",
     () => {
       resize()
-      if (!root.scrollLeft && index > 0) move(index, true)
+      if (!loop && !root.scrollLeft && index > 0) move(index, true)
     },
     { signal },
   )
@@ -230,17 +298,25 @@ function bindGallery(
 
   return {
     move,
-    step(direction: -1 | 1) {
-      move((heading ?? target ?? index) + direction)
-    },
+    step,
+    autoplay,
     /** 外部换值时只同步画面，略过途中经过的选项。 */
     select(value: string) {
       const next = values.indexOf(value)
-      if (next < 0 || next === index) return
+      if (next < 0) return
+      if (next !== index && value !== requested) autoplay?.manual()
+      requested = undefined
+      if (next === index) return
       stop()
       index = next
       if (!width) return
+      if (loop) {
+        loop.move(next, true)
+        updateFocus()
+        return
+      }
       target = next
+      rest?.defer()
       root.scrollTo({
         left: next * width,
         behavior: reduced.matches ? "instant" : "smooth",
@@ -252,6 +328,11 @@ function bindGallery(
       stop()
       controller.abort()
       observer.disconnect()
+      if (loop)
+        for (const item of items) {
+          item.style.removeProperty("order")
+          item.style.removeProperty("scroll-snap-align")
+        }
     },
   }
 }

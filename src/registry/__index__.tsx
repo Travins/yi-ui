@@ -92,6 +92,7 @@ export const registryExamples: Record<string, LazyExoticComponent<ComponentType>
   "flow-diagram-showcase-demo": lazy(() => import("./examples/flow-diagram-showcase-demo")),
   "flow-diagram-tones-demo": lazy(() => import("./examples/flow-diagram-tones-demo")),
   "flow-tone-demo": lazy(() => import("./examples/flow-tone-demo")),
+  "focus-gallery-autoplay-demo": lazy(() => import("./examples/focus-gallery-autoplay-demo")),
   "focus-gallery-controlled-demo": lazy(() => import("./examples/focus-gallery-controlled-demo")),
   "focus-gallery-demo": lazy(() => import("./examples/focus-gallery-demo")),
   "focus-gallery-scale-demo": lazy(() => import("./examples/focus-gallery-scale-demo")),

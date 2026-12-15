@@ -7,6 +7,10 @@ import { cn } from "@/lib/utils"
 import { useControllableState } from "@/registry/hooks/use-controllable-state"
 import {
   DEFAULT_LABELS,
+  autoplayDelay,
+  loopBuffer,
+  shortest,
+  wrap,
   focusGalleryDefaults,
   type FocusGalleryLabels,
   type FocusGallerySettings,
@@ -14,6 +18,7 @@ import {
 } from "./config"
 import {
   GalleryContext,
+  PlaybackButton,
   useGallery,
   FocusGalleryControls,
   FocusGalleryTuningContext,
@@ -28,13 +33,26 @@ type FocusGalleryProps = Omit<React.ComponentProps<"div">, "defaultValue"> & {
   value?: string
   /** 初始项的标识，默认选中第一项。 */
   defaultValue?: string
-  /** 距中心最近的项改变时触发。 */
+  /** 距中心最近的项改变或受控自动播放请求下一项时触发。 */
   onValueChange?: (value: string) => void
-  /** 两侧项的排列方式。@default "flow" */
+  /**
+   * 首尾循环，至少需要 5 项。
+   * @default false
+   */
+  loop?: boolean
+  /**
+   * 停稳后自动前进。true 等待 4000 毫秒，也可传入正数指定毫秒数。
+   * @default false
+   */
+  autoplay?: boolean | number
+  /**
+   * 两侧项的排列方式。
+   * @default "flow"
+   */
   variant?: FocusGalleryVariant
   /** 覆盖当前外观的默认参数。width、depth 用像素，ratio 为宽高比，angle 用度，first、gap 为项宽倍数，scale、opacity 为侧边缩放和浓度。 */
   settings?: FocusGallerySettings
-  /** 区域、角色、前后按钮和项序号的文案。 */
+  /** 区域、角色、导航和播放按钮、项序号的文案。 */
   labels?: Partial<FocusGalleryLabels>
 }
 
@@ -64,6 +82,8 @@ function FocusGallery({
   value,
   defaultValue,
   onValueChange,
+  loop = false,
+  autoplay = false,
   variant: original = "flow",
   settings,
   labels,
@@ -86,6 +106,14 @@ function FocusGallery({
       React.isValidElement(child) && child.type === FocusGalleryItem,
   )
   const values = items.map((child) => child.props.value)
+  const buffer = loop ? loopBuffer(variant, items.length) : 0
+  const middle = Math.floor(items.length / 2)
+  const delay = items.length > 1 ? autoplayDelay(autoplay) : 0
+  const controlled = value !== undefined
+  const [paused, setPaused] = React.useState(false)
+  const playback = delay ? (
+    <PlaybackButton paused={paused} onClick={() => setPaused(!paused)} />
+  ) : null
   const hasReflection = items.some((child) => !!child.props.reflection)
   const reflection =
     variant === "flow" && hasReflection && tuning.reflection !== false
@@ -136,11 +164,14 @@ function FocusGallery({
       viewport.current!,
       latest.current,
       setSelected,
-      forceScript,
+      { forceScript, buffer, delay, controlled },
     )
     gallery.current = instance
     return instance.destroy
-  }, [order, setSelected, forceScript])
+  }, [order, setSelected, forceScript, buffer, delay, controlled])
+  React.useLayoutEffect(() => {
+    gallery.current?.autoplay?.setPaused(paused)
+  })
   React.useLayoutEffect(() => {
     gallery.current?.select(current)
   }, [current])
@@ -153,14 +184,18 @@ function FocusGallery({
     ...settings,
     ...tuning.settings,
   }
+  const width = `min(var(--focus-gallery-width, min(${params.width}px, max(152px, ${(params.width * 100) / breakpoint}cqw))), 80cqw)`
   return (
     <GalleryContext.Provider
       value={{
         variant,
         values,
         index,
+        buffer,
+        start,
         reflection,
         labels: text,
+        playback,
         go: (next) => gallery.current?.move(next),
         move: (direction) => gallery.current?.step(direction),
       }}
@@ -168,6 +203,7 @@ function FocusGallery({
       <div
         data-slot="focus-gallery"
         data-variant={variant}
+        data-loop={buffer ? "" : undefined}
         role="region"
         aria-roledescription={text.carousel}
         aria-label={text.gallery}
@@ -190,8 +226,9 @@ function FocusGallery({
           )}
           style={
             {
-              "--fg-start": start,
-              "--fg-width": `min(var(--focus-gallery-width, min(${params.width}px, max(152px, ${(params.width * 100) / breakpoint}cqw))), 80cqw)`,
+              "--fg-start": buffer ? middle - buffer : start,
+              ...(buffer && { "--fg-cut": buffer + 1 }),
+              [buffer ? "--fg-base-width" : "--fg-width"]: width,
               "--fg-ratio": params.ratio,
               "--fg-angle": `${params.angle}deg`,
               "--fg-first": params.first,
@@ -202,7 +239,18 @@ function FocusGallery({
             } as React.CSSProperties
           }
         >
-          {items}
+          <div
+            data-slot="focus-gallery-track"
+            data-loop={buffer ? "" : undefined}
+            style={
+              {
+                "--fg-buffer": buffer,
+                "--fg-steps": items.length - 1 - buffer * 2,
+              } as React.CSSProperties
+            }
+          >
+            {items}
+          </div>
         </div>
         <span
           data-slot="focus-gallery-announcement"
@@ -212,7 +260,13 @@ function FocusGallery({
         >
           {message}
         </span>
-        {controls}
+        {controls.length
+          ? controls
+          : playback && (
+              <div className="flex justify-center motion-reduce:hidden">
+                {playback}
+              </div>
+            )}
       </div>
     </GalleryContext.Provider>
   )
@@ -231,16 +285,22 @@ function FocusGalleryItem({
     variant,
     values,
     index,
+    buffer,
+    start,
     labels,
     reflection: showReflection,
   } = useGallery()
-  const distance = values.indexOf(value) - index
-  const [initial] = React.useState(distance)
+  const logical = values.indexOf(value)
+  const distance = buffer
+    ? shortest(logical - index, values.length)
+    : logical - index
+  const middle = Math.floor(values.length / 2)
+  const slot = wrap(logical - start + middle, values.length)
   return (
     <div
       data-slot="focus-gallery-item"
       role="group"
-      aria-label={labels.item(index + distance + 1, values.length)}
+      aria-label={labels.item(logical + 1, values.length)}
       aria-current={distance === 0 || undefined}
       data-value={value}
       data-state={distance === 0 ? "active" : "idle"}
@@ -248,7 +308,13 @@ function FocusGalleryItem({
         "pointer-events-none relative shrink-0 snap-center",
         className,
       )}
-      style={{ "--fg-initial": initial, ...style } as React.CSSProperties}
+      style={
+        {
+          "--fg-initial": buffer ? slot - middle : logical - start,
+          ...(buffer && { "--fg-slot": slot }),
+          ...style,
+        } as React.CSSProperties
+      }
       {...props}
     >
       <div
@@ -256,7 +322,7 @@ function FocusGalleryItem({
         className={cn(
           "pointer-events-auto relative size-full",
           distance !== 0 && "cursor-pointer",
-          Math.abs(distance) >= (variant === "stack" ? 5 : 10) &&
+          Math.abs(distance) > (buffer || (variant === "stack" ? 4 : 9)) &&
             "pointer-events-none",
         )}
       >

@@ -50,7 +50,7 @@ https://yiui.dev/md/pages/<条目>.md
 - **不要穿透内部结构改样式。** 优先用组件的属性和 `className`；确实要定位内部元素时用文档列出的 `data-slot`。
 - **文案走 `labels`。** 组件内置中文文案，要改就传 `labels`，不要改 JSX。
 - **受控和非受控二选一。** `value` 搭 `onValueChange`，或者只用 `defaultValue`。
-- **焦点画廊只识别直接子级。** 把 `FocusGalleryItem` 和 `FocusGalleryControls` 并列放进 `FocusGallery`，圆角类写在项上，倒影只传静态封面。
+- **焦点画廊只识别直接子级。** 把 `FocusGalleryItem` 和 `FocusGalleryControls` 并列放进 `FocusGallery`，圆角类写在项上，倒影只传静态封面。`loop` 至少需要 5 项，`autoplay` 单独开启时播到末项就停。受控自动播放要在 `onValueChange` 中更新 `value`。
 - **不要写死错误。** 把 `error` 按当前值计算，值改对后错误要消失。
 - **持久化和时间相关的内容防 hydration 不匹配。** 渲染期间不读 `Date.now()`、`Math.random()`、`window`。主题类条目要求在 `<html>` 上加 `suppressHydrationWarning`，以该条目文档为准。
 

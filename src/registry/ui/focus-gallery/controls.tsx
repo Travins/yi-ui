@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -27,9 +27,12 @@ const FocusGalleryTuningContext = React.createContext<FocusGalleryTuning>({})
 const GalleryContext = React.createContext<{
   values: string[]
   index: number
+  buffer: number
+  start: number
   variant: FocusGalleryVariant
   reflection: boolean
   labels: FocusGalleryLabels
+  playback: React.ReactNode
   move: (direction: -1 | 1) => void
   go: (index: number) => void
 } | null>(null)
@@ -40,13 +43,36 @@ function useGallery() {
   return context
 }
 
+function PlaybackButton({
+  paused,
+  onClick,
+}: {
+  paused: boolean
+  onClick: () => void
+}) {
+  const { labels } = useGallery()
+  return (
+    <Button
+      data-slot="focus-gallery-autoplay"
+      size="icon-sm"
+      variant="ghost"
+      className="motion-reduce:hidden"
+      aria-label={paused ? labels.play : labels.pause}
+      onClick={onClick}
+    >
+      {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+    </Button>
+  )
+}
+
 function FocusGalleryControls({
   className,
   children,
   ...props
 }: React.ComponentProps<"div">) {
-  const { values, index, labels, move, go } = useGallery()
+  const { values, index, buffer, labels, playback, move, go } = useGallery()
   const count = values.length
+  const wide = playback && count === 9
   return (
     <div
       data-slot="focus-gallery-controls"
@@ -55,11 +81,12 @@ function FocusGalleryControls({
     >
       {children}
       <div className="flex flex-wrap items-center justify-center gap-1">
+        {playback}
         <Button
           size="icon-sm"
           variant="ghost"
           aria-label={labels.previous}
-          disabled={index === 0}
+          disabled={!buffer && index === 0}
           focusableWhenDisabled
           className="aria-disabled:opacity-40"
           onClick={() => move(-1)}
@@ -67,7 +94,12 @@ function FocusGalleryControls({
           <ArrowLeft aria-hidden="true" />
         </Button>
         {count <= 9 && (
-          <div className="hidden @min-[26rem]:flex">
+          <div
+            className={cn(
+              "hidden",
+              wide ? "@min-[28rem]:flex" : "@min-[26rem]:flex",
+            )}
+          >
             {values.map((value, i) => (
               <Button
                 key={value}
@@ -93,7 +125,8 @@ function FocusGalleryControls({
           data-slot="focus-gallery-page"
           className={cn(
             "min-w-16 text-sm whitespace-nowrap tabular-nums",
-            count <= 9 && "@min-[26rem]:hidden",
+            count <= 9 &&
+              (wide ? "@min-[28rem]:hidden" : "@min-[26rem]:hidden"),
           )}
         >
           {count ? index + 1 : 0} / {count}
@@ -102,7 +135,7 @@ function FocusGalleryControls({
           size="icon-sm"
           variant="ghost"
           aria-label={labels.next}
-          disabled={index >= count - 1}
+          disabled={!buffer && index >= count - 1}
           focusableWhenDisabled
           className="aria-disabled:opacity-40"
           onClick={() => move(1)}
@@ -116,6 +149,7 @@ function FocusGalleryControls({
 
 export {
   GalleryContext,
+  PlaybackButton,
   useGallery,
   FocusGalleryControls,
   FocusGalleryTuningContext,

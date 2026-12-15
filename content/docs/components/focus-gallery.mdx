@@ -59,6 +59,12 @@ export function GalleryExample() {
 
 <ComponentPreview name="focus-gallery-stack-demo" />
 
+### 循环与自动播放
+
+这组手稿用 `loop` 把首尾接起来。`autoplay={3000}` 让每张图停稳 3 秒再切到下一张。把鼠标移到画廊上可以细看，点暂停按钮可以一直停在这张图上。
+
+<ComponentPreview name="focus-gallery-autoplay-demo" />
+
 ### 受控选择
 
 把 `value` 和 `onValueChange` 连接到同一份状态，外部按钮和画廊就能双向同步。在这个示例的调整面板里可以切换三种外观。
@@ -73,6 +79,12 @@ export function GalleryExample() {
 
 `variant` 的类型是 `FocusGalleryVariant`。不传 `defaultValue` 或标识不存在时显示第一项。受控时由调用方更新 `value`。连续滚动经过多项时，每次最靠近中心的项发生变化都会触发 `onValueChange`。
 
+`loop` 和 `autoplay` 默认都关闭，可以单独使用。
+
+- `loop` 至少需要 5 项。项数不足时，画廊保留首尾边界。
+- `autoplay` 传 `true` 时每项停留 4 秒，传正数时按毫秒计时。每次停稳后重新计时。没有循环时播到末项就停，手动退回前面的项后可继续播放。
+- 受控自动播放先通过 `onValueChange` 请求下一项，等调用方更新 `value` 后才移动。
+
 `settings` 接受 `FocusGallerySettings`，只需传要改的字段，例如 `settings={{ width: 280, angle: 40 }}`。默认值也可从 `focusGalleryDefaults` 读取。表中横线表示该外观不使用此项。
 
 | 字段      | 翻转 flow | 缩放 scale | 堆叠 stack | 含义                                             |
@@ -86,7 +98,7 @@ export function GalleryExample() {
 | `scale`   | 0.96      | 0.82       | 0.86       | 相邻项相对中心项的缩放比例                       |
 | `opacity` | 0.94      | 0.72       | 0.98       | 侧边浓度，0 到 1，越小越淡                       |
 
-`labels` 可部分覆盖 `FocusGalleryLabels`。默认的 `gallery` 是「焦点画廊」，`carousel` 是「轮播」，`previous` 和 `next` 分别是「上一项」和「下一项」。`item(position, count)` 默认返回「第 n 项，共 m 项」，序号从 1 开始。
+`labels` 可部分覆盖 `FocusGalleryLabels`。默认的 `gallery` 是「焦点画廊」，`carousel` 是「轮播」，`previous` 和 `next` 分别是「上一项」和「下一项」，`play` 和 `pause` 分别是「开始自动播放」和「暂停自动播放」。`item(position, count)` 默认返回「第 n 项，共 m 项」，序号从 1 开始。
 
 ### FocusGalleryItem
 
@@ -96,7 +108,9 @@ export function GalleryExample() {
 
 ### FocusGalleryControls
 
-支持原生 `div` 属性，`children` 显示在按钮行上方，适合放当前项标题和说明。首项禁用上一项，末项禁用下一项。最多 9 项时可点指示点跳转，超过 9 项或控制器宽度不足 26rem 时显示数字页码。
+支持原生 `div` 属性，`children` 显示在按钮行上方，适合放当前项标题和说明。循环生效时前后按钮始终可用，否则到首项禁用上一项，到末项禁用下一项。最多 9 项时可点指示点跳转，超过 9 项或控制器宽度不足 26rem 时显示数字页码。9 项且开启自动播放时，指示点需要 28rem。
+
+开启自动播放且至少有两项时，按钮行开头会出现暂停或播放按钮。省略 `FocusGalleryControls` 时，画廊会在下方单独显示这个按钮。
 
 ### CSS 变量
 
@@ -115,13 +129,15 @@ export function GalleryExample() {
 
 | 标记                         | 元素                                                         |
 | ---------------------------- | ------------------------------------------------------------ |
-| `focus-gallery`              | 画廊区域，`data-variant` 标记外观                            |
+| `focus-gallery`              | 画廊区域，`data-variant` 标记外观，循环生效时有 `data-loop`  |
 | `focus-gallery-viewport`     | 滚动视口，原生时间轴生效时有 `data-native`                   |
+| `focus-gallery-track`        | 排列画廊项的轨道，循环生效时有 `data-loop`                   |
 | `focus-gallery-item`         | 吸附位置，带 `data-value` 和 `data-state="active"` 或 `idle` |
 | `focus-gallery-face`         | 变形层                                                       |
 | `focus-gallery-content`      | 项内容和淡化薄罩                                             |
 | `focus-gallery-reflection`   | 静态倒影                                                     |
 | `focus-gallery-controls`     | 控制器                                                       |
+| `focus-gallery-autoplay`     | 暂停或播放按钮                                               |
 | `focus-gallery-indicator`    | 指示点                                                       |
 | `focus-gallery-page`         | 数字页码                                                     |
 | `focus-gallery-announcement` | 读屏播报区                                                   |
@@ -129,14 +145,17 @@ export function GalleryExample() {
 ## 可访问性
 
 - 聚焦画廊或控制器后，用左右方向键逐项移动，Home 和 End 到达首尾。输入框和滑块保留自己的方向键操作。
-- 当前项有 `aria-current`。滚动停止后，`aria-live="polite"` 播报最终选中的项。切换到边界时，禁用的按钮保留焦点。
-- Tab 可以进入当前项和可见相邻项中的控件，焦点进入侧边项时该项立即居中。倒影不接收焦点，也不参与读屏。
-- 开启减少动态效果时，键盘和按钮切换立即到位，鼠标松手后就近吸附，翻转改为缩放。
+- 当前项有 `aria-current`。手动滚动停止后，`aria-live="polite"` 播报最终选中的项。自动切换时关闭播报。切换到边界时，禁用的按钮保留焦点。
+- 普通模式下，Tab 可以进入当前项和可见相邻项中的控件，焦点进入侧边项时该项立即居中。循环时，Tab 只进入当前项中的控件，避免在首尾之间跳转。倒影不接收焦点，也不参与读屏。
+- 鼠标悬停、键盘焦点在画廊内、按住或拖动、页面切到后台、画廊离开视口时，自动播放暂停。所有条件解除后重新计满一个间隔。
+- 用 Enter 或空格键操作暂停和播放按钮。手动暂停后，只有再次按播放才会恢复。此时焦点可留在播放按钮上，鼠标悬停仍会暂停。
+- 开启减少动态效果时，停止自动播放并隐藏播放按钮，键盘和按钮切换立即到位，鼠标松手后就近吸附，翻转改为缩放。
 
 ## 注意事项
 
 - 滚动驱动动画从 Chrome 115、Safari 26、Firefox 159 起可用。更早版本由脚本根据滚动位置更新同一组关键帧。
-- 支持鼠标横拖、触屏横滑和触控板横向滚动。竖向滚轮仍用于滚动页面。画廊不循环、不自动播放，暂不支持从右到左的布局（RTL）。
+- 支持鼠标横拖、触屏横滑和触控板横向滚动。竖向滚轮仍用于滚动页面。暂不支持从右到左的布局（RTL）。
+- 循环时每侧最多露出总项数的四分之一，向下取整。堆叠最多露出 4 项，翻转和缩放最多 9 项。画廊等滚动停稳后再调整排列，不复制卡片。项数少时，一次滑动只能走 1 到 2 项，松手停稳后可继续滑动。
 - 不要在项或控制器外再包一层元素或 Fragment。所有项共用尺寸，请让内容适应指定的宽高比。
 
 ## 源码

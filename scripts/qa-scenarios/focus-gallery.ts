@@ -15,16 +15,42 @@ async function open(page: Page, example = "") {
 // 断言变形层的实际中心，避免仅更新了标题或 aria-current 也算通过。
 async function centered(gallery: Locator, title: string) {
   const item = gallery.locator(`${active}[data-value="${title}"]`)
-  await item.waitFor()
+  await item.waitFor({ timeout: 7000 })
   await item.evaluate(async (el) => {
-    const end = performance.now() + 1800
+    const end = performance.now() + 5000
     while (performance.now() < end) {
       const face = el.firstElementChild!.getBoundingClientRect()
-      const view = el.parentElement!.getBoundingClientRect()
-      if (Math.abs(face.left + face.right - view.left - view.right) < 3) return
+      const view = el
+        .closest('[data-slot="focus-gallery-viewport"]')!
+        .getBoundingClientRect()
+      const track = el.parentElement!
+      if (
+        (!track.hasAttribute("data-loop") ||
+          Number(el.style.order) === Math.floor(track.childElementCount / 2)) &&
+        Math.abs(face.left + face.right - view.left - view.right) < 3
+      )
+        return
       await new Promise(requestAnimationFrame)
     }
     throw new Error(`${el.getAttribute("data-value")} 没有居中`)
+  })
+}
+
+// 覆盖整个播放间隔和吸附时间，检查期间发生过的任何换项。
+async function staysStill(gallery: Locator) {
+  await gallery.evaluate(async (el) => {
+    let changed = false
+    const observer = new MutationObserver(() => {
+      changed = true
+    })
+    observer.observe(el, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["aria-current"],
+    })
+    await new Promise((resolve) => setTimeout(resolve, 3600))
+    observer.disconnect()
+    if (changed) throw new Error("暂停期间仍自动换项")
   })
 }
 
@@ -34,6 +60,151 @@ export default {
   path: "/md/components/focus-gallery.md",
   viewports: ["desktop", "mobile"],
   steps: [
+    {
+      name: "循环首尾可前进后退，快速连按跨圈，换位时中心不动",
+      async run({ page, press, assert }) {
+        const gallery = await open(page, "-autoplay")
+        await gallery.focus()
+        const prev = gallery.getByRole("button", { name: "上一项" })
+        const next = gallery.getByRole("button", { name: "下一项" })
+        assert(await prev.isEnabled(), "循环首项禁用了上一项")
+        // 在组件的 scrollend 回调换位之前记录同一张卡片的真实中心。
+        const last = gallery.locator('[data-slot="focus-gallery-item"]').last()
+        await last.evaluate((el) => {
+          const view = el.closest('[data-slot="focus-gallery-viewport"]')!
+          view.addEventListener(
+            "scrollend",
+            () => {
+              if (
+                Number(el.style.order) ===
+                Math.floor(el.parentElement!.childElementCount / 2)
+              )
+                return
+              const rect = el.firstElementChild!.getBoundingClientRect()
+              el.dataset.before = String((rect.left + rect.right) / 2)
+            },
+            { capture: true },
+          )
+        })
+        await press("ArrowLeft")
+        await centered(gallery, "把斜杠挤出成立体")
+        assert(await next.isEnabled(), "循环末项禁用了下一项")
+        assert(
+          await last.evaluate((el) => {
+            const rect = el.firstElementChild!.getBoundingClientRect()
+            return (
+              Math.abs(
+                (rect.left + rect.right) / 2 - Number(el.dataset.before),
+              ) < 1
+            )
+          }),
+          "换位时中心卡片发生位移",
+        )
+        await next.click()
+        await centered(gallery, "拆解「易」字")
+        await prev.click()
+        await centered(gallery, "把斜杠挤出成立体")
+        await gallery.focus()
+        for (let i = 0; i < 6; i++) await press("ArrowRight")
+        await centered(gallery, "核对斜率和间距")
+      },
+    },
+    {
+      name: "拖拽向前跨圈，第一次横向滚轮反向跨圈",
+      viewport: "desktop",
+      async run({ page, box }) {
+        const gallery = await open(page, "-autoplay")
+        await gallery.press("End")
+        await centered(gallery, "把斜杠挤出成立体")
+        const area = await box(gallery.locator(active))
+        const y = area.y + area.height / 2
+        await page.mouse.move(area.x + area.width * 0.85, y)
+        await page.mouse.down()
+        await page.mouse.move(area.x + area.width * 0.1, y, { steps: 10 })
+        // 超过松手速度的采样窗口，模拟停住后再松手。
+        await page.waitForTimeout(150)
+        await page.mouse.up()
+        await centered(gallery, "拆解「易」字")
+        await page.mouse.wheel(-area.width * 0.85, 0)
+        await centered(gallery, "把斜杠挤出成立体")
+      },
+    },
+    {
+      name: "悬停、聚焦和手动暂停均停播，键盘恢复后自动切换不播报",
+      viewport: "desktop",
+      async run({ page, assert }) {
+        const gallery = await open(page, "-autoplay")
+        await gallery.hover()
+        await staysStill(gallery)
+        await gallery.focus()
+        await page.mouse.move(2, 2)
+        await staysStill(gallery)
+        const toggle = gallery.locator('[data-slot="focus-gallery-autoplay"]')
+        await toggle.press("Space")
+        await gallery.getByRole("button", { name: "开始自动播放" }).waitFor()
+        await toggle.blur()
+        await staysStill(gallery)
+        await toggle.press("Enter")
+        await centered(gallery, "用铅笔试画四种「日」")
+        const live = gallery.locator('[data-slot="focus-gallery-announcement"]')
+        await live
+          .filter({ hasText: "用铅笔试画四种「日」" })
+          .waitFor({ state: "attached" })
+        assert(
+          (await live.getAttribute("aria-live")) === "off",
+          "自动切换仍在播报",
+        )
+        await gallery.press("ArrowLeft")
+        await centered(gallery, "拆解「易」字")
+        await live
+          .filter({ hasText: "拆解「易」字" })
+          .waitFor({ state: "attached" })
+        assert(
+          (await live.getAttribute("aria-live")) === "polite",
+          "手动切换未恢复播报",
+        )
+      },
+    },
+    {
+      name: "鼠标点按钮、拖动后移开，自动播放会恢复",
+      viewport: "desktop",
+      async run({ page, box }) {
+        const gallery = await open(page, "-autoplay")
+        await gallery.getByRole("button", { name: "下一项" }).click()
+        await centered(gallery, "用铅笔试画四种「日」")
+        await page.mouse.move(2, 2)
+        await centered(gallery, "从旧标志减到六根斜杠")
+        const area = await box(gallery.locator(active))
+        const y = area.y + area.height / 2
+        await page.mouse.move(area.x + area.width * 0.85, y)
+        await page.mouse.down()
+        await page.mouse.move(area.x + area.width * 0.1, y, { steps: 10 })
+        await page.waitForTimeout(150)
+        await page.mouse.up()
+        await centered(gallery, "调整上杠的厚度和位置")
+        await page.mouse.move(2, 2)
+        await centered(gallery, "沿辅助线手工制图")
+      },
+    },
+    {
+      name: "运行中切换减少动态效果会停播、隐藏按钮，关闭后恢复",
+      viewport: "desktop",
+      async run({ page }) {
+        const gallery = await open(page, "-autoplay")
+        await page.mouse.move(2, 2)
+        const toggle = gallery.locator('[data-slot="focus-gallery-autoplay"]')
+        await toggle.waitFor()
+        await page.emulateMedia({ reducedMotion: "reduce" })
+        try {
+          await toggle.waitFor({ state: "hidden" })
+          await staysStill(gallery)
+        } finally {
+          await page.emulateMedia({ reducedMotion: "no-preference" })
+        }
+        await toggle.waitFor()
+        await centered(gallery, "用铅笔试画四种「日」")
+      },
+    },
     {
       name: "前后按钮、Home / End 与边界焦点",
       async run({ page, press, assert }) {
@@ -267,7 +438,10 @@ export default {
             .evaluate(
               (el) =>
                 el.scrollLeft >
-                4.5 * el.children[0]!.getBoundingClientRect().width,
+                4.5 *
+                  el
+                    .querySelector("[data-slot=focus-gallery-item]")!
+                    .getBoundingClientRect().width,
             ),
           "触屏没有横滑",
         )
