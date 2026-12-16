@@ -1,15 +1,14 @@
 ---
 name: yi-ui
-description: 在使用者自己的项目里选择、安装、组合 Yi UI（yiui.dev，@yiui）的组件、区块和页面。用户提到 Yi UI、@yiui、方条控件、线条网格、网格工具栏、中文表单控件（金额、手机号、证件号、省市区）时使用；项目已装 components/ui/ 下带子目录的 Yi UI 组件时也使用。不用于维护 Yi UI 仓库本身。
+description: 在使用者项目中选择、安装、升级或组合 Yi UI（yiui.dev、@yiui）的组件、区块和页面。用户明确指定 Yi UI，或项目已有 Yi UI 导入或安装记录时使用。仅涉及通用 shadcn 且无 Yi UI 上下文，或维护 Yi UI 仓库自身时跳过。
 license: MIT
-compatibility: 需要 React 19、Tailwind CSS v4，以及底座为 Base UI 的 shadcn 项目。
 metadata:
   author: Travins
 ---
 
 # Yi UI
 
-中文优先的 shadcn registry 组件库。组件以源码形式装进项目，装完就是项目自己的代码，可以直接改。
+中文优先的 shadcn registry 组件库，面向 React 19、Tailwind CSS v4 和 Base UI 底座的 shadcn 项目。组件以源码形式装进项目，装完就是项目自己的代码，可以直接改。
 
 不确定的 API 不要猜，先读文档。每个条目都有给 Agent 读的 Markdown，含示例代码和属性表：
 
@@ -23,7 +22,9 @@ https://yiui.dev/md/pages/<条目>.md
 
 ## 工作流程
 
-1. **看底座。** 读 `components.json`，`style` 以 `base-` 开头才算匹配。没有项目时运行 `pnpm dlx shadcn@latest init -t next -b base -p nova -n my-app`。是 Radix 底座时先告诉用户：大部分条目能用，但不推荐，`app-shell-01` 需要手改；不要自行迁移底座。
+按请求选择步骤。只咨询选型时查目录和文档。已有组件优先读本地源码和调用方，线上文档可能对应更新版本。需要安装或升级时先确认项目目录、包管理器和已有定制。monorepo 先读 [references/monorepo.md](references/monorepo.md)，再决定从哪里预览和安装。
+
+1. **看底座。** 读 `components.json`，`style` 以 `base-` 开头才算匹配。用户要求新建项目时运行 `pnpm dlx shadcn@latest init -t next -b base -p nova -n my-app`。是 Radix 底座时先告诉用户：大部分条目能用，但不推荐，`app-shell-01` 需要手改；不要自行迁移底座。
 2. **选条目。** 查 catalog。基础原语（按钮、对话框、下拉菜单等）用 shadcn 官方组件，不要用 Yi UI 硬凑，也不要重新实现 catalog 里已有的东西。
 3. **读文档。** 读该条目的 `/md/` 文档，特别是「注意事项」。
 4. **预览再装。** 先用 `--dry-run` 看会写哪些文件，有 `overwrite` 时用 `--diff` 看具体改动。
@@ -38,7 +39,7 @@ https://yiui.dev/md/pages/<条目>.md
    pnpm dlx shadcn@latest add @yiui/<条目>
    ```
 
-   按项目实际的包管理器换命令。CLI 不认识 `@yiui` 时改用 `https://yiui.dev/r/<条目>.json`。依赖的条目和 npm 包会一起装上。项目是 monorepo 时，安装前先读 [references/monorepo.md](references/monorepo.md)，导入路径和安装步骤都不同。
+   按项目实际的包管理器换命令。CLI 不认识 `@yiui` 时改用 `https://yiui.dev/r/<条目>.json`。依赖的条目和 npm 包会一起装上。
 5. **写代码并验证。** 跑项目的类型检查和构建，然后在真实浏览器里操作一遍，构建通过不代表运行没问题。桌面和手机都要看，包括亮暗模式。手机上的控件加高由 `pointer: coarse` 触发，只缩窄视口看不到，要用触屏模拟；底部面板在触屏下出现，方条下拉、日期范围、省市区在视口窄于 640px 时也会出现。
 
 ## 容易写错的地方
@@ -58,19 +59,14 @@ https://yiui.dev/md/pages/<条目>.md
 
 方条文本框、方条下拉、颜色选择、数值滑块、分段选择、开关、金额、手机号、证件号、数量等共用一套高度和外观，可以放在同一张表单里，`size` 也是同一张表。
 
-- **传 `label`。** 容器窄于 20rem 时标签自动挪到条上方，不要自己写一份。
+- **传 `label`。** 窄容器下由控件按各自断点把标签挪到条上方，不要自己写一份。
 - **方条日期范围用本地日期。** `bar-date-range` 的 `from` 和 `to` 是 `YYYY-MM-DD`，包含首尾两天。未选传 `null`，提交字段为 `${name}_from` 和 `${name}_to`。将业务时区的日期直接传入，避免转成 UTC 时间戳后截取日期。
 - **随表单提交用 `name`。** 提交的是不带格式的原始值，支持 `form` 和表单重置。
 - **排成工具栏用 `grid-toolbar`。** 方条文本框、方条下拉、分段选择、颜色选择、数量选择、金额、手机号、证件号放进 `GridToolbarItem` 后，会自动去掉外框铺满整格，不要手动改边框。格子默认按内容定宽，要占满剩余宽度时传 `grow`，并给 `min-w-*`。行高由 `GridToolbar` 的 `size` 决定，控件自己的 `size` 在格子里不起作用。其他控件放进去之前先实测。
 
 ## 订单后台
 
-带导航的订单后台用 `orders-console-01`，它会带上 `app-shell-01` 和 `orders-01`；已有外壳、只要列表时单装 `orders-01`。安装和接入步骤见 https://yiui.dev/md/pages/orders-console-01.md ，动手前先读。要点：
-
-- 项目已有 `app-shell-01` 时先看 `--diff`，保留自定义布局，在 `app/(app)/navigation.ts` 合并订单入口。旧的 `app/orders/page.tsx` 迁入 `app/(app)/orders/`，否则两个文件争用 `/orders`。
-- 只在 `app/(app)/orders/orders-service.ts` 里接接口。`onQuery` 返回当页 `rows`、全部匹配数 `total` 和分页前的 `summary`；`onAction` 返回已保存的完整 `Order`。
-- 金额用安全整数分；日期用业务本地 `YYYY-MM-DD`，含首尾两天。
-- 失败时抛出带中文原因的 `Error`，界面会保留条件和输入供重试。
+订单后台接入、已有导航合并和订单接口约定见 [references/orders-console.md](references/orders-console.md)，需要导航时选 `orders-console-01`，只需列表时选 `orders-01`，接入前先读。
 
 ## 布局和主题
 

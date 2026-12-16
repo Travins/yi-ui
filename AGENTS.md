@@ -10,9 +10,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Yi UI（yiui.dev）— 项目 Agent 指南
 
-中文优先的 shadcn 风格组件库（Registry），兼作者作品集。本文件每次都会加载，只写全局规则；写组件、排页面、验收的细则在 `.agents/skills/`，用到时再读。
+中文优先的 shadcn 风格组件库（Registry），兼作者作品集。开始时一并读取仓库根目录的 `AGENTS.local.md`（如存在）。按第 5 节选择本仓库的技能，同名时以 `.agents/skills/` 下的版本为准。
 
-## 1. 技术栈
+## 1. 工作方式与技术栈
+
+- 先确认任务范围和完成条件。排查时先找复现证据，改动前看最接近的现有实现、调用方和测试。仅咨询或审查时直接给结论。
+- 跨模块改动先列出受影响的入口和要验证的行为。修复后用原复现路径复测，区分实测、推断和未覆盖项。
 
 - Next.js 16（App Router、Turbopack）、React 19、Node 24（`.nvmrc`）、pnpm 10
 - Tailwind CSS v4 + shadcn/ui `base-nova`，底座是 **Base UI**（`@base-ui/react`），不是 Radix
@@ -21,11 +24,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 2. 常用命令
 
-Node 版本不对时先 `source ~/.nvm/nvm.sh && nvm use`。git 钩子由 `pnpm install` 启用：提交前查禁提词和 `public/r` 同步，推送前跑 `registry:lint` 和 `pnpm test`。其余按改动手动跑：
+Node 版本不对时先 `source ~/.nvm/nvm.sh && nvm use`。git 钩子由 `pnpm install` 启用：提交前查禁提词和 `public/r` 同步，推送前还查生成物、技能条目清单、registry 规范和单测。按改动合并以下检查，同一份代码只需构建一次。
 
 | 改动 | 运行 |
 |---|---|
-| 组件、区块、页面的源码或 `registry.json` | `pnpm registry:build`（产物一起提交）、`pnpm lint`、`pnpm build`，再加下面对应的行 |
+| 组件、区块、页面的源码或 `registry.json` | `pnpm lint`、`pnpm build`（含 registry 生成，产物一起提交），再加下面对应的行 |
 | 可交互的组件或示例 | `pnpm qa:interaction <name> --build` |
 | 外观或示例 | `pnpm qa:shots <name>`，截图逐张看过 |
 | 依赖、`files` 或 `registryDependencies` | `pnpm qa:install <name>`；改了 hook、lib 的安装方式再加 `--monorepo` |
@@ -35,7 +38,8 @@ Node 版本不对时先 `source ~/.nvm/nvm.sh && nvm use`。git 钩子由 `pnpm 
 | `scripts/` 或颜色、数字等纯函数 | `pnpm test` |
 | 分享卡片（`/og/*.png`）出现方块字 | `python3 scripts/build-og-font.py`，提交新的字体子集 |
 
-- `--build` 和 `qa:shots` 用的是构建产物，先跑 `pnpm build`。
+- `pnpm build` 的 `prebuild` 会运行严格的 `registry:lint` 和 `registry:build`。需要提前刷新产物时可单跑 `pnpm registry:build`。交互检查的 `--build`、截图和加载检查都要使用最新构建。
+- 只改指令或技能时，核对触发场景、引用路径和实际命令。修改使用者技能时对照 `scripts/skill-evals/yi-ui.json`，区分静态核对和实际执行评测。
 - shadcn CLI 报 `other side closed` 是 SOCKS 代理导致的，命令前加 `env -u ALL_PROXY -u all_proxy`。
 
 ## 3. 目录约定
@@ -67,7 +71,7 @@ skills/yi-ui/            给组件使用者的技能；改了组件用法或易�
 
 ### 界面
 - 颜色只用主题变量（`bg-background`、`text-muted-foreground`、`border-edge`……），禁止硬编码。亮暗（`.dark`）和颜色主题（`data-theme`）是两个独立维度，都要看。
-- 布局用线条网格原语 `@/registry/ui/grid-layout`，不手写边框；做页面布局前读 `grid-design` 技能。
+- 页面骨架用 `@/registry/ui/grid-layout/grid-layout`，分隔线由原语和 `grid.css` 绘制。
 - 按钮高度只有 `sm` / `default` / `lg` 三档，只通过 `Button` 或 `buttonVariants` 的 `size` 取得；同一行的按钮同一档（尺寸表见 `component-conventions` 第 6 节）。
 - 中文用系统字体栈，不打包中文 webfont。
 
@@ -85,18 +89,16 @@ skills/yi-ui/            给组件使用者的技能；改了组件用法或易�
 | 任务 | 先读 |
 |---|---|
 | 写或改 `src/registry/` 下的代码 | `component-conventions`（强制） |
-| 新增条目，改 `registry.json`、文档 | `registry-item` |
-| 新增组件、重做示例、发布前验收 | `component-acceptance` |
-| 页面布局 | `grid-design`；与 `frontend-design` 冲突时以它为准 |
+| 新增条目，改注册信息、安装方式或条目 MDX | `registry-item` |
+| 新增组件、重做示例、发布前验收（按任务读对应章节） | `component-acceptance` |
+| 页面或区块布局 | `grid-design`；与 `frontend-design` 冲突时以它为准 |
 | 博客成稿 | `humanizer-zh`（必须过一遍） |
 
-其余是第三方技能，需要时再查：`shadcn`、`vercel-react-best-practices`、`web-design-guidelines`、`next-dev-loop`、`frontend-design`。它们由 `skills-lock.json` 锁定来源，不手改，项目约定写进自己的技能。
+表中前四项由仓库维护。`humanizer-zh` 和其他第三方技能由 `skills-lock.json` 锁定，不手改。按需选用 `shadcn`（原语与 CLI）、`vercel-react-best-practices`（性能）、`web-design-guidelines`（审查）、`next-dev-loop`（开发态验证）、`frontend-design`（视觉设计）。给下游项目的 `skills/yi-ui/` 单独维护。
 
 ## 6. AI 协作约定
 
-`AGENTS.local.md` 是维护者本机的模型分工与环境说明（不入库），存在时一并读取。
-
 - **分支**：在 `dev` 上开发、提交、推送，不触发部署。`master` 推送即上线 yiui.dev，只有维护者确认发布时才把 `dev` 快进过去，不直接在上面提交。
-- **发布前**：核对 `README.md` 与 `README.en.md` 的条目列表、特点、命令表；跑 `pnpm qa:install` 和 `pnpm qa:install --monorepo` 验收全部条目。
-- **派发任务**：说明要自包含，写清目标、要读的文件和技能、允许改的范围、验收标准。并行任务的文件范围不能重叠，有重叠就串行或用独立 worktree。
+- **发布前**：核对 `README.md` 与 `README.en.md` 的条目列表、特点、命令表；按 `component-acceptance` 第 7 节完成两种全量安装验收、发布和线上核验。
+- **派发任务**：说明要自包含，写清目标、要读的文件和技能、允许改的范围、验收标准。并行任务的文件范围不能重叠，包括生成物、索引和构建目录。共享工作区由主控统一安排写入这些文件的检查。
 - **子 Agent**：不 commit；改完按第 2 节验证；汇报改了哪些文件、做了哪些取舍、没验证到什么。由主控审查后统一提交。

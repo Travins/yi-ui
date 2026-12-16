@@ -1,13 +1,13 @@
 ---
 name: component-conventions
-description: yiui.dev 组件书写规范（强制）。编写或修改 src/registry 下任何组件、区块、页面、演示时必读：分层依赖、命名、代码结构、Props、文案、样式、可访问性、加载占位。
+description: 在 yi-ui 仓库编写或修改 src/registry/ 下的组件、区块、页面、hooks、lib 和示例时必读。涉及表单控件时另读表单约定。
 metadata:
   internal: true
 ---
 
 # 组件书写规范
 
-以 shadcn/ui 官方源码的写法为基准，样板见 `src/components/ui/button.tsx`（原语）和 `src/registry/ui/grid-layout/`（复合组件）。旧代码与本规范冲突时以规范为准。
+以 shadcn/ui 官方源码的写法为基准，样板见 `src/components/ui/button.tsx`（原语）和 `src/registry/ui/grid-layout/`（复合组件）。旧代码与本规范冲突时以规范为准。改已有条目先检查公开导出、默认值、调用方和已安装项目的用法，保持未涉及的行为兼容。
 
 写表单控件（方条系列、输入、选择、滑块）另读 [references/form-controls.md](references/form-controls.md)。
 
@@ -70,7 +70,7 @@ metadata:
 
 - ⚙ 颜色只用主题 token（`bg-background`、`text-muted-foreground`、`bg-primary/10`、`chart-1..5`），禁止十六进制、`rgb()`、`bg-blue-500`、`text-white`。`dark:` 只在 token 表达不了时用。
 - 线条用 `border-edge`；圆角用 `rounded-md/lg/xl`；尺寸优先 `size-*`。
-- 动效用 `motion/react`，150–300ms，必须处理 `useReducedMotion()`。
+- 入场或简单过渡用 CSS，复杂交互动效用 `motion/react`；常规过渡 150–300ms。分别用 `prefers-reduced-motion` 或 `useReducedMotion()` 处理减少动态效果。
 - 内联 `style` 只用于运行时计算值。
 - 按钮高度只有三档，通过 `Button` 或 `buttonVariants({ variant, size, className })` 取得，不写 `h-*` / `py-*`：
 
@@ -94,7 +94,7 @@ metadata:
 ## 8. 可访问性
 
 - 用语义元素；纯图标按钮有 `aria-label`；切换按钮用 `aria-pressed` / `aria-expanded`；选择组用 radio 语义。
-- 动态内容区域用 `aria-live="polite"`。
+- 需要播报的状态变化用 `aria-live="polite"`，避免把整个交互区域设为实时区域或逐帧播报。
 - Tab 顺序合理、Esc 关闭浮层、焦点可见（`focus-visible:ring-3 ring-ring/50`；在 `overflow-hidden` 容器里用 `ring-inset`）。
 - 颜色不是唯一信息载体。
 
