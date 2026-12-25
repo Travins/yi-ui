@@ -1,0 +1,118 @@
+---
+title: 地址智能识别
+titleEn: Address Parser
+description: 粘贴整段文字，识别出收件人、电话、省市区和详细地址，用来填写收货表单。
+group: input
+status: new
+---
+
+<ComponentPreview name="address-parser-demo" />
+
+## 安装
+
+<InstallCommand name="address-parser" />
+
+地区数据另外传入，可以用[全国行政区划数据](/components/china-regions/)：
+
+<InstallCommand name="china-regions" />
+
+## 用法
+
+```tsx title="components/paste-address.tsx"
+"use client"
+
+import {
+  AddressParser,
+  type ParsedAddress,
+} from "@/components/ui/address-parser/address-parser"
+
+const loadRegions = () =>
+  import("@/lib/china-regions").then((module) => module.chinaRegions)
+
+export function PasteAddress({
+  onParse,
+}: {
+  onParse: (address: ParsedAddress) => void
+}) {
+  return <AddressParser regions={loadRegions} onParse={onParse} />
+}
+```
+
+粘贴后立即识别，手动输入的文字点「识别」，或按 Ctrl / ⌘ + Enter。框里没有文字时，按钮会读取剪贴板并识别。
+
+`onParse` 收到识别结果，由你填进表单。没识别到的项是空串或空数组，填写时先判断，避免清掉用户已经填好的内容：
+
+```tsx
+function fill(address: ParsedAddress) {
+  if (address.name) setName(address.name)
+  if (address.phone) setPhone(address.phone)
+  if (address.region.length) setRegionCode(address.region.at(-1)!.code)
+  if (address.detail) setDetail(address.detail)
+}
+```
+
+地区是从省到区县的路径，最后一级的 `code` 可以直接作为[省市区选择](/components/region-picker/)的值。
+
+## 示例
+
+### 各种写法
+
+字段可以换顺序，可以带「收货人：」这类标签，也可以没有分隔符。「浙江杭州西湖」会补成完整名称。只写了「朝阳区」这类同名地区时，列出全部可能让用户选，选定后再调用一次 `onParse`。
+
+<ComponentPreview name="address-parser-formats-demo" />
+
+### 批量处理
+
+`parseAddress` 是纯函数，可以单独用在批量导入或服务端。
+
+<ComponentPreview name="address-parser-batch-demo" />
+
+## API
+
+### AddressParser
+
+<PropsTable name="address-parser" component="AddressParser" />
+
+`regions` 传加载函数时，第一次识别才加载数据。加载失败会提示，再点一次「识别」就会重试。
+
+### ParsedAddress
+
+| 字段               | 类型                | 说明                                                |
+| ------------------ | ------------------- | --------------------------------------------------- |
+| `name`             | `string`            | 收件人                                              |
+| `phone`            | `string`            | 11 位手机号，或带区号的固定电话，如 `0571-88886666` |
+| `extension`        | `string`            | 分机号，或隐私号码的转接码                          |
+| `postalCode`       | `string`            | 6 位邮政编码                                        |
+| `region`           | `AddressRegion[]`   | 从省到区县的路径。没写区县时只有前面几级            |
+| `regionCandidates` | `AddressRegion[][]` | 有几个地方同名时的全部路径，这时 `region` 为空      |
+| `detail`           | `string`            | 街道、门牌号等其余文字                              |
+
+### parseAddress
+
+`parseAddress(text, regions)` 返回 `ParsedAddress`。第一次调用会为地区数据建立索引，之后传入同一个数组时直接复用。
+
+### data-slot
+
+| 标记                        | 元素           |
+| --------------------------- | -------------- |
+| `address-parser`            | 整个组件       |
+| `address-parser-input`      | 输入框         |
+| `address-parser-candidates` | 同名地区的选项 |
+| `address-parser-message`    | 识别结果说明   |
+
+## 可访问性
+
+- 识别结果、没识别到的项和错误会播报给读屏。
+- 选定同名地区后，焦点回到输入框。
+
+## 注意事项
+
+- 识别按规则进行，不联网，文字不会发到别处。姓名靠姓氏和位置判断，少见的写法可能认错，提交前请让用户核对。
+- 地区以传入的数据为准。已经撤销或改名的区县认不出来，会只识别到市，原来的区名留在详细地址里。
+- 自带的全国数据不含香港、澳门和台湾，需要时在数据里补上。
+- 一段文字里有两个电话时取第一个，另一个留在详细地址里。
+- 读取剪贴板需要 HTTPS，浏览器可能会先询问用户。被拒绝时会提示直接粘贴。
+
+## 源码
+
+<ComponentSource name="address-parser" />

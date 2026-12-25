@@ -3,6 +3,9 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from "react"
 
 export const registryExamples: Record<string, LazyExoticComponent<ComponentType>> = {
+  "address-parser-batch-demo": lazy(() => import("./examples/address-parser-batch-demo")),
+  "address-parser-demo": lazy(() => import("./examples/address-parser-demo")),
+  "address-parser-formats-demo": lazy(() => import("./examples/address-parser-formats-demo")),
   "amount-input-custom-demo": lazy(() => import("./examples/amount-input-custom-demo")),
   "amount-input-demo": lazy(() => import("./examples/amount-input-demo")),
   "amount-input-form-demo": lazy(() => import("./examples/amount-input-form-demo")),

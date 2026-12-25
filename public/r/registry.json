@@ -2869,6 +2869,54 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "address-parser",
+      "title": "地址智能识别",
+      "description": "粘贴整段文字，识别出收件人、电话、省市区和详细地址，用来填写收货表单。",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/address-parser/address-parser.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-parser/address-parser.tsx"
+        },
+        {
+          "path": "src/registry/ui/address-parser/parse.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-parser/parse.ts"
+        },
+        {
+          "path": "src/registry/ui/address-parser/regions.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-parser/regions.ts"
+        },
+        {
+          "path": "src/registry/ui/address-parser/config.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-parser/config.ts"
+        },
+        {
+          "path": "src/registry/ui/address-parser/types.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-parser/types.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-edge": "var(--edge)"
+        },
+        "light": {
+          "edge": "color-mix(in oklch, var(--foreground) 12%, transparent)"
+        },
+        "dark": {
+          "edge": "color-mix(in oklch, var(--foreground) 18%, transparent)"
+        }
+      },
+      "type": "registry:ui"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "segmented-control",
       "title": "分段选择",
       "description": "方条样式的互斥选项组，选中块在选项间滑动，可带图标或小样，与数值滑块同一套高度。",

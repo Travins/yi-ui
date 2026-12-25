@@ -30,6 +30,7 @@
 | [number-stepper](https://yiui.dev/md/components/number-stepper.md) | 数量选择 | `@/components/ui/number-stepper/number-stepper` | 方条数量选择，支持长按步进、范围约束和异步提交，保存失败自动回滚。 |
 | [steps](https://yiui.dev/md/components/steps.md) | 步骤条 | `@/components/ui/steps/steps` | 多步流程的进度与回退导航，支持横排、竖排、错误状态和随容器宽度切换的紧凑形态。 |
 | [region-picker](https://yiui.dev/md/components/region-picker.md) | 省市区选择 | `@/components/ui/region-picker/region-picker` | 分步选择省 / 市 / 区：步骤条清楚显示第几步、可点回上一步，长列表按拼音首字母分组，支持汉字、全拼、首字母搜索；手机上从底部弹出面板。值只存最末一级的代码，数据由 props 传入、可惰性加载。 |
+| [address-parser](https://yiui.dev/md/components/address-parser.md) | 地址智能识别 | `@/components/ui/address-parser/address-parser` | 粘贴整段文字，识别出收件人、电话、省市区和详细地址，用来填写收货表单。 |
 | [segmented-control](https://yiui.dev/md/components/segmented-control.md) | 分段选择 | `@/components/ui/segmented-control/segmented-control` | 方条样式的互斥选项组，选中块在选项间滑动，可带图标或小样，与数值滑块同一套高度。 |
 | [toggle-switch](https://yiui.dev/md/components/toggle-switch.md) | 方条开关 | `@/components/ui/toggle-switch/toggle-switch` | 整条可点的开关，打开时铺上淡色、圆形手柄滑到右端，与数值滑块同一套高度。 |
 | [tone-picker](https://yiui.dev/md/components/tone-picker.md) | 色调选择 | `@/components/ui/tone-picker/tone-picker` | 方条左侧标签、右侧一排色点的单选组，色点取主题变量，跟随亮暗与颜色主题。 |
