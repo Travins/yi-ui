@@ -70,7 +70,9 @@ const nodes: ApprovalNode[] = [
 ]
 ```
 
-`ApprovalFlow` 只负责显示，可以单独用在详情页。`ApprovalActions` 把操作交给 `onAction`，返回的 Promise 完成后收起表单；抛出错误时显示 `Error.message`，已填的内容保留。
+`ApprovalFlow` 只负责显示，可以单独用在详情页。左栏是节点、审批方式和进度，右栏是处理人、意见和时间，容器窄于 416px 时上下排列。它没有外框和内边距，直接放进卡片，由卡片提供边框。
+
+`ApprovalActions` 把操作交给 `onAction`，返回的 Promise 完成后收起表单；抛出错误时显示 `Error.message`，已填的内容保留。
 
 ## 示例
 
@@ -82,7 +84,7 @@ const nodes: ApprovalNode[] = [
 
 ### 退回与转交
 
-退回后，之前的经过保留在上面，要重新走的节点接在后面。转交会同时留下转出的人和接手的人。
+退回后，之前的经过保留在上面，要重新走的节点接在后面，中间用「第 2 轮」分开。转交会同时留下转出的人和接手的人。
 
 <ComponentPreview name="approval-flow-return-demo" />
 
@@ -135,7 +137,7 @@ setNodes((nodes) =>
 | `kind`   | `"start" \| "approval" \| "copy" \| "withdraw"` | 发起、审批、抄送或撤销，默认 `"approval"` |
 | `mode`   | `"all" \| "any" \| "sequence"`                  | 会签、或签或依次审批，默认 `"all"`        |
 | `people` | `ApprovalPerson[]`                              | 发起人、审批人或抄送人                    |
-| `note`   | `string`                                        | 补充说明，如「金额超过 5000 元」            |
+| `note`   | `string`                                        | 补充说明，如「金额超过 5000 元」          |
 
 ### ApprovalPerson
 
@@ -175,15 +177,17 @@ setNodes((nodes) =>
 
 ### data-slot
 
-| 标记                    | 元素           |
-| ----------------------- | -------------- |
-| `approval-flow`         | 流程列表       |
-| `approval-flow-node`    | 一个节点       |
-| `approval-flow-marker`  | 节点左侧的标记 |
-| `approval-flow-person`  | 一个处理人     |
-| `approval-flow-comment` | 审批意见       |
-| `approval-actions`      | 操作区         |
-| `approval-actions-form` | 展开的操作表单 |
+| 标记                     | 元素               |
+| ------------------------ | ------------------ |
+| `approval-flow`          | 流程列表           |
+| `approval-flow-node`     | 一个节点           |
+| `approval-flow-round`    | 退回后新一轮的分隔 |
+| `approval-flow-status`   | 节点状态           |
+| `approval-flow-progress` | 节点进度           |
+| `approval-flow-person`   | 一个处理人         |
+| `approval-flow-comment`  | 审批意见           |
+| `approval-actions`       | 操作区             |
+| `approval-actions-form`  | 展开的操作表单     |
 
 节点和处理人带 `data-status`，可以按状态改样式。
 

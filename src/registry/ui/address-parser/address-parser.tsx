@@ -11,7 +11,16 @@ import {
   type AddressParserLabels,
 } from "./config"
 import { parseAddress } from "./parse"
-import type { AddressParserProps, AddressRegion, ParsedAddress } from "./types"
+import type {
+  AddressMatch,
+  AddressParserProps,
+  AddressRegion,
+  ParsedAddress,
+} from "./types"
+
+/** 输入框和底色层的排版必须一致，折行才对得上 */
+const TEXT =
+  "col-start-1 row-start-1 min-h-20 w-full min-w-0 px-3 py-2.5 text-base leading-6 whitespace-pre-wrap wrap-break-word md:text-sm md:leading-6"
 
 /** 没识别到的项，按表单里常见的顺序排列 */
 function missingFields(address: ParsedAddress): AddressField[] {
@@ -29,11 +38,61 @@ function describe(address: ParsedAddress, labels: AddressParserLabels) {
   return labels.result(missing.map((field) => labels.fields[field]))
 }
 
+/** 各项在原文里的底色，示例里的图例用同一组颜色 */
+const HIGHLIGHTS: Record<AddressMatch["field"], string> = {
+  name: "bg-[color:var(--flow-violet)]/20",
+  phone: "bg-[color:var(--flow-blue)]/20",
+  region: "bg-[color:var(--flow-green)]/20",
+  detail: "bg-[color:var(--flow-amber)]/25",
+  postalCode: "bg-foreground/10",
+}
+
+/** 和输入框重叠的一层文字，只露出底色；同时把输入框撑到内容的高度 */
+function Highlights({
+  text,
+  matches,
+}: {
+  text: string
+  matches: AddressMatch[]
+}) {
+  const pieces: React.ReactNode[] = []
+  let at = 0
+  for (const { field, start, end } of matches) {
+    pieces.push(text.slice(at, start))
+    pieces.push(
+      <mark
+        key={start}
+        data-field={field}
+        className={cn(
+          "rounded-xs box-decoration-clone text-transparent",
+          HIGHLIGHTS[field],
+        )}
+      >
+        {text.slice(start, end)}
+      </mark>,
+    )
+    at = end
+  }
+  return (
+    <div
+      aria-hidden="true"
+      data-slot="address-parser-highlights"
+      className={cn(TEXT, "pointer-events-none text-transparent select-none")}
+    >
+      {pieces}
+      {text.slice(at)}
+      {/* 最后一个换行后面要有字，才占得住高度 */}
+      {"\u200b"}
+    </div>
+  )
+}
+
 /** 粘贴整段地址文字，识别出收件人、电话、地区和详细地址，交给 `onParse` 填表。 */
 function AddressParser({
   regions,
   onParse,
   defaultValue = "",
+  autoParse = false,
   disabled,
   labels: overrides,
   className,
@@ -46,6 +105,8 @@ function AddressParser({
   const run = React.useRef(0)
   const pasted = React.useRef(false)
   const [text, setText] = React.useState(defaultValue)
+  /** 标在原文上的识别结果，文字一改就作废 */
+  const [matches, setMatches] = React.useState<AddressMatch[]>([])
   const [busy, setBusy] = React.useState(false)
   const [message, setMessage] = React.useState("")
   const [failed, setFailed] = React.useState(false)
@@ -61,6 +122,7 @@ function AddressParser({
     run.current++
     setBusy(false)
     setChoice(null)
+    setMatches([])
     show("")
   }
 
@@ -87,12 +149,22 @@ function AddressParser({
       show(labels.empty, true)
       return
     }
+    setMatches(address.matches)
     if (regionCandidates.length) {
       setChoice(address)
       show(labels.candidates)
     } else show(describe(address, labels))
     onParse(address)
   }
+
+  const parseInitial = React.useEffectEvent(() => {
+    if (autoParse) void parse(defaultValue)
+  })
+  React.useEffect(() => {
+    // 等首屏画完再识别，数据按需加载
+    const timer = window.setTimeout(parseInitial)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   async function paste() {
     try {
@@ -130,33 +202,40 @@ function AddressParser({
         className,
       )}
     >
-      <textarea
-        ref={input}
-        data-slot="address-parser-input"
-        aria-label={labels.input}
-        placeholder={labels.placeholder}
-        rows={3}
-        spellCheck={false}
-        autoComplete="off"
-        disabled={disabled}
-        value={text}
-        className="block field-sizing-content max-h-48 min-h-20 w-full resize-none bg-transparent px-3 py-2.5 text-base leading-6 outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed md:text-sm md:leading-6"
-        onPaste={() => {
-          pasted.current = true
-        }}
-        onChange={(event) => {
-          const next = event.target.value
-          setText(next)
-          if (pasted.current) void parse(next)
-          else reset()
-          pasted.current = false
-        }}
-        onKeyDown={(event) => {
-          if (event.key !== "Enter" || !(event.metaKey || event.ctrlKey)) return
-          event.preventDefault()
-          void parse(text)
-        }}
-      />
+      <div className="grid max-h-48 overflow-y-auto overscroll-contain">
+        <Highlights text={text} matches={matches} />
+        <textarea
+          ref={input}
+          data-slot="address-parser-input"
+          aria-label={labels.input}
+          placeholder={labels.placeholder}
+          rows={1}
+          spellCheck={false}
+          autoComplete="off"
+          disabled={disabled}
+          value={text}
+          className={cn(
+            TEXT,
+            "relative block h-full resize-none overflow-hidden bg-transparent outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
+          )}
+          onPaste={() => {
+            pasted.current = true
+          }}
+          onChange={(event) => {
+            const next = event.target.value
+            setText(next)
+            if (pasted.current) void parse(next)
+            else reset()
+            pasted.current = false
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter" || !(event.metaKey || event.ctrlKey))
+              return
+            event.preventDefault()
+            void parse(text)
+          }}
+        />
+      </div>
       {choice && (
         <div
           role="group"
@@ -222,6 +301,7 @@ function AddressParser({
 export { AddressParser, parseAddress }
 export type { AddressParserLabels } from "./config"
 export type {
+  AddressMatch,
   AddressParserProps,
   AddressRegion,
   AddressRegionsSource,

@@ -12,6 +12,13 @@ type AddressRegion = {
 /** 地区数据，或第一次识别时才调用的加载函数 */
 type AddressRegionsSource = AddressRegion[] | (() => Promise<AddressRegion[]>)
 
+/** 识别到的一段文字在原文里的位置，`end` 不含 */
+type AddressMatch = {
+  field: "name" | "phone" | "region" | "detail" | "postalCode"
+  start: number
+  end: number
+}
+
 type ParsedAddress = {
   /** 收件人，没识别到时为空串，下同 */
   name: string
@@ -27,6 +34,8 @@ type ParsedAddress = {
   regionCandidates: AddressRegion[][]
   /** 去掉地区后的街道、门牌号 */
   detail: string
+  /** 每一段在原文里的位置，按先后排列，可以用来标出识别结果 */
+  matches: AddressMatch[]
 }
 
 type AddressParserProps = Omit<
@@ -39,12 +48,15 @@ type AddressParserProps = Omit<
   onParse: (address: ParsedAddress) => void
   /** 初始文字 @default "" */
   defaultValue?: string
+  /** 挂载后立即识别 `defaultValue` @default false */
+  autoParse?: boolean
   disabled?: boolean
   /** 覆盖默认文案 */
   labels?: Partial<AddressParserLabels>
 }
 
 export type {
+  AddressMatch,
   AddressParserProps,
   AddressRegion,
   AddressRegionsSource,

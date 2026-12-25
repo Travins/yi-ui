@@ -69,9 +69,11 @@ export default function ApprovalFlowReturnDemo() {
   return (
     <section
       data-slot="approval-flow-return-demo"
-      className="w-full max-w-md rounded-xl border border-edge bg-background p-4 shadow-xs"
+      className="w-full max-w-xl overflow-hidden rounded-xl border border-edge bg-background shadow-xs"
     >
-      <h3 className="mb-4 text-sm font-medium">采购合同</h3>
+      <h3 className="border-b border-edge px-4 py-3 text-sm font-medium">
+        采购合同
+      </h3>
       <ApprovalFlow nodes={nodes} currentUserId="a" />
     </section>
   )

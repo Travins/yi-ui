@@ -20,7 +20,7 @@ export default function ApprovalFlowDemo() {
   return (
     <section
       data-slot="approval-flow-demo"
-      className="w-full max-w-md overflow-hidden rounded-xl border border-edge bg-background shadow-xs"
+      className="w-full max-w-xl overflow-hidden rounded-xl border border-edge bg-background shadow-xs"
     >
       <header className="flex items-start justify-between gap-4 border-b border-edge px-4 py-3">
         <div className="min-w-0">
@@ -33,7 +33,7 @@ export default function ApprovalFlowDemo() {
           ¥4,826.00
         </p>
       </header>
-      <ApprovalFlow nodes={nodes} currentUserId={ME} className="p-4" />
+      <ApprovalFlow nodes={nodes} currentUserId={ME} />
       <footer className="border-t border-edge bg-muted/30 px-4 py-3">
         <ApprovalActions
           actions={availableActions(nodes, ME)}

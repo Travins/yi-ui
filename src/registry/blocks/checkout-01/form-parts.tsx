@@ -7,6 +7,10 @@ import {
   RegionPicker,
   type RegionOption,
 } from "@/registry/ui/region-picker/region-picker"
+import {
+  AddressParser,
+  type ParsedAddress,
+} from "@/registry/ui/address-parser/address-parser"
 import { BarField } from "@/registry/ui/bar-field/bar-field"
 import { DEFAULT_LABELS } from "./config"
 import type { Address, PaymentMethod } from "./types"
@@ -68,6 +72,26 @@ function CheckoutAddressForm({
     detail: !value.detail.trim() ? t.detailRequired : undefined,
   }
   const invalid = Object.values(errors).some(Boolean)
+
+  /** 没识别到的项保留已经填好的内容；手机号和区县不完整时不填，让用户自己补 */
+  function fill(address: ParsedAddress) {
+    const last = address.region.at(-1)
+    setValue((current) => ({
+      ...current,
+      // 隐私号码的转接码写在姓名后面，否则快递打不通
+      ...(address.name && {
+        name: address.name + (address.extension && `[${address.extension}]`),
+      }),
+      ...(/^1\d{10}$/.test(address.phone) && { phone: address.phone }),
+      ...(last &&
+        !last.children?.length && {
+          regionCode: last.code,
+          region: address.region.map((region) => region.name).join(" "),
+        }),
+      ...(address.detail && { detail: address.detail }),
+    }))
+  }
+
   return (
     <form
       id={formId}
@@ -100,6 +124,7 @@ function CheckoutAddressForm({
         }
       }}
     >
+      <AddressParser regions={regions} disabled={pending} onParse={fill} />
       <div data-field="name">
         <CheckoutTextField
           error={attempt ? errors.name : undefined}

@@ -57,6 +57,8 @@ const DEFAULT_LABELS = {
   progress: (approved: number, total: number) => `${approved}/${total} 已同意`,
   /** 或签的说明 */
   anyOne: "一人同意即可",
+  /** 退回后重新开始的分隔 */
+  round: (count: number) => `第 ${count} 轮`,
   submitted: "已提交",
   resubmit: "待重新提交",
   copied: "已抄送",

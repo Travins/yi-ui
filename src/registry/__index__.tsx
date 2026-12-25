@@ -5,7 +5,6 @@ import { lazy, type ComponentType, type LazyExoticComponent } from "react"
 export const registryExamples: Record<string, LazyExoticComponent<ComponentType>> = {
   "address-parser-batch-demo": lazy(() => import("./examples/address-parser-batch-demo")),
   "address-parser-demo": lazy(() => import("./examples/address-parser-demo")),
-  "address-parser-formats-demo": lazy(() => import("./examples/address-parser-formats-demo")),
   "amount-input-custom-demo": lazy(() => import("./examples/amount-input-custom-demo")),
   "amount-input-demo": lazy(() => import("./examples/amount-input-demo")),
   "amount-input-form-demo": lazy(() => import("./examples/amount-input-form-demo")),
@@ -23,9 +22,7 @@ export const registryExamples: Record<string, LazyExoticComponent<ComponentType>
   "auth-02-demo": lazy(() => import("./examples/auth-02-demo")),
   "bar-date-birthday-demo": lazy(() => import("./examples/bar-date-birthday-demo")),
   "bar-date-demo": lazy(() => import("./examples/bar-date-demo")),
-  "bar-date-form-demo": lazy(() => import("./examples/bar-date-form-demo")),
   "bar-date-limits-demo": lazy(() => import("./examples/bar-date-limits-demo")),
-  "bar-date-panel-demo": lazy(() => import("./examples/bar-date-panel-demo")),
   "bar-date-range-demo": lazy(() => import("./examples/bar-date-range-demo")),
   "bar-date-range-form-demo": lazy(() => import("./examples/bar-date-range-form-demo")),
   "bar-date-range-limits-demo": lazy(() => import("./examples/bar-date-range-limits-demo")),

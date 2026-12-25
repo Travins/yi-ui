@@ -90,8 +90,8 @@ export default {
       async run({ page, assert, settle }) {
         await field(page, "开始日期").click()
         await panel(page).waitFor()
-        // 清除键、日历按钮、下一个字段
-        for (let i = 0; i < 3; i++) {
+        // 日历按钮、下一个字段（必填时没有清除键）
+        for (let i = 0; i < 2; i++) {
           await page.keyboard.press("Tab")
           await settle()
         }
@@ -148,22 +148,28 @@ export default {
       name: "提交、必填拦截和重置",
       viewport: "desktop",
       async run({ page, assert }) {
-        await open(page, "form")
-        const submit = page.getByRole("button", { name: "提交", exact: true })
+        const save = page.getByRole("button", { name: "保存", exact: true })
         const output = page.locator("output")
-        await field(page, "转正日期").fill("2027/3/28")
-        await submit.click()
+        const due = field(page, "截止日期")
+        await due.fill("2027/3/28")
+        await save.click()
         assert(
-          (await output.innerText()) === "entry=2026-12-28&regular=2027-03-28",
+          (await output.innerText()) === "2026-12-25 至 2027-03-28",
           `提交的是「${await output.innerText()}」`,
         )
+        // 开始日期改到截止日期之后，原来的截止日期作废
+        await field(page, "开始日期").fill("2027-4-1")
+        await page.keyboard.press("Enter")
+        assert((await due.inputValue()) === "", "过期的截止日期没有清掉")
+        await due.fill("2027-4-2")
         await page.getByRole("button", { name: "重置", exact: true }).click()
+        assert((await due.inputValue()) === "", "截止日期没有恢复初值")
         assert(
-          (await field(page, "转正日期").inputValue()) === "",
-          "没有恢复初值",
+          (await field(page, "开始日期").inputValue()) === "2026-12-25",
+          "开始日期没有恢复初值",
         )
-        await field(page, "入职日期").fill("")
-        await submit.click()
+        await field(page, "开始日期").fill("")
+        await save.click()
         assert((await output.innerText()) === "", "必填为空时仍然提交了")
       },
     },

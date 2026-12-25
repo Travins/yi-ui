@@ -9,8 +9,20 @@ const message = (page: Page, text: string) =>
     .locator("[data-slot=address-parser-message]")
     .filter({ hasText: text })
     .waitFor()
-const value = (page: Page, name: string) =>
-  page.locator(`form input[name=${name}]`).inputValue()
+/** 结果列表里某一项的文字 */
+const result = (page: Page, label: string) =>
+  page
+    .locator("dl > div")
+    .filter({ has: page.locator("dt", { hasText: label }) })
+    .locator("dd")
+    .innerText()
+/** 原文里标出的文字，写成「字段=文字」 */
+const marks = (page: Page) =>
+  page
+    .locator("[data-slot=address-parser-highlights] mark")
+    .evaluateAll((els) =>
+      els.map((el) => `${el.getAttribute("data-field")}=${el.textContent}`),
+    )
 
 /** 触发一次真实的粘贴事件 */
 async function paste(page: Page, text: string) {
@@ -33,37 +45,63 @@ export default {
   viewports: ["desktop", "mobile"],
   steps: [
     {
-      name: "点识别后填好四项，地区存的是区县代码",
+      name: "打开后识别示例文字，在原文里标出四段",
       async run({ page, assert }) {
-        await button(page, "识别").click()
         await message(page, "识别完成")
-        assert((await value(page, "name")) === "林晓", "收件人不对")
-        assert((await value(page, "phone")) === "13800138000", "电话不对")
-        assert((await value(page, "region")) === "330106", "地区代码不对")
+        assert((await result(page, "收件人")) === "吴桐", "收件人不对")
+        assert((await result(page, "电话")) === "13800138000", "电话不对")
         assert(
-          (await value(page, "detail")) === "文一西路588号2幢301室",
+          (await result(page, "地区")) === "江苏省 / 苏州市 / 昆山市",
+          "地区不对",
+        )
+        assert(
+          (await result(page, "详细地址")) === "花桥镇兆丰路18号3幢",
           "详细地址不对",
         )
-        await button(page, "保存地址").click()
-        await page.getByText("地址已保存").waitFor()
+        const found = (await marks(page)).join(" ")
+        assert(
+          found ===
+            "region=江苏昆山 detail=花桥镇兆丰路18号3幢 name=吴桐 phone=13800138000",
+          `标记是「${found}」`,
+        )
       },
     },
     {
-      name: "粘贴后自动识别，缺少的项不清掉已填内容",
+      name: "粘贴后自动识别，标记和输入框的换行一致",
       async run({ page, assert }) {
-        await page.locator("form input[name=name]").fill("苏敏")
-        await paste(page, "杭州市文三路90号 13900139000")
-        await message(page, "没识别到收件人、区县")
-        assert((await value(page, "name")) === "苏敏", "已填的收件人被清掉")
-        assert((await value(page, "phone")) === "13900139000", "电话不对")
-        await page.getByText("请补选区县").first().waitFor()
-      },
-    },
-    {
-      name: "清空后回到初始状态，无关文字不改表单",
-      async run({ page, assert }) {
-        await button(page, "识别").click()
         await message(page, "识别完成")
+        await paste(
+          page,
+          "收货人：苏敏\n手机号码：139 1234 5678\n所在地区：江苏省 南京市 鼓楼区\n详细地址：中山北路 2 号 5 楼中山大厦东侧快递柜旁边的便利店".repeat(
+            2,
+          ),
+        )
+        await page.locator("dd").getByText("苏敏", { exact: true }).waitFor()
+        const size = await page.evaluate(() => {
+          const input = document.querySelector<HTMLElement>(
+            "[data-slot=address-parser-input]",
+          )!
+          const marks = document.querySelector<HTMLElement>(
+            "[data-slot=address-parser-highlights]",
+          )!
+          return [
+            input.scrollHeight - marks.clientHeight,
+            input.clientWidth - marks.clientWidth,
+          ]
+        })
+        assert(
+          size.every((gap) => Math.abs(gap) <= 1),
+          `标记和文字错开：${size}`,
+        )
+      },
+    },
+    {
+      name: "改动文字后标记消失，清空后回到初始状态",
+      async run({ page, assert }) {
+        await message(page, "识别完成")
+        await input(page).press("End")
+        await page.keyboard.type("1")
+        assert((await marks(page)).length === 0, "改动后旧标记还在")
         await button(page, "清空").click()
         await button(page, "粘贴并识别").waitFor()
         assert(
@@ -73,22 +111,19 @@ export default {
         await input(page).fill("你好，明天见")
         await page.keyboard.press("Control+Enter")
         await message(page, "没有识别到地址")
-        assert((await value(page, "name")) === "林晓", "无关文字改了表单")
+        assert((await marks(page)).length === 0, "无关文字不应有标记")
+        assert((await result(page, "收件人")) === "吴桐", "无关文字改了结果")
       },
     },
     {
       name: "同名地区列出选项，选定后采用",
-      async run({ page }) {
-        await page.goto(
-          new URL("/demo/address-parser-formats-mobile/", page.url()).href,
-          { waitUntil: "networkidle" },
-        )
+      async run({ page, assert }) {
         await input(page).fill("程诺 13800138000 朝阳区建国路88号")
         await button(page, "识别").click()
         await message(page, "有几个同名的地区")
+        assert((await result(page, "地区")) === "—", "没选定就填了地区")
         await button(page, "北京市 朝阳区").click()
         await page.getByText("北京市 / 朝阳区").waitFor()
-        await page.getByText("110105").waitFor()
         await message(page, "识别完成")
       },
     },

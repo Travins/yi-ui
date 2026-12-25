@@ -328,6 +328,23 @@ export default {
       },
     },
     {
+      name: "新增地址：识别整段文字后填好各项，直接保存成功",
+      async run({ page, assert, visible }) {
+        await openAddressForm(page)
+        const text = dialog(page).getByRole("textbox", { name: "地址文字" })
+        await text.fill("苏敏 13912345678-8821 杭州市西湖区文三路90号")
+        await dialog(page).getByRole("button", { name: "识别", exact: true }).click()
+        await dialog(page)
+          .getByRole("button", { name: /^省市区 浙江省 \/ 杭州市 \/ 西湖区/ })
+          .waitFor({ state: "visible" })
+        const name = await dialog(page).getByRole("textbox", { name: /^收货人/ }).inputValue()
+        assert(name === "苏敏[8821]", `收货人应带转接码，实际「${name}」`)
+        await dialog(page).getByRole("button", { name: "保存地址", exact: true }).click()
+        await dialog(page).waitFor({ state: "hidden" })
+        await visible(section(page, "address").getByText("文三路90号"), "应显示识别出的地址")
+      },
+    },
+    {
       name: "桌面宽度：摘要在内容右侧，提交按钮在摘要里，没有底部固定栏",
       viewport: "desktop",
       async run({ page, assert, box }) {

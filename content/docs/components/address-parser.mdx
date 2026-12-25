@@ -1,7 +1,7 @@
 ---
 title: 地址智能识别
 titleEn: Address Parser
-description: 粘贴整段文字，识别出收件人、电话、省市区和详细地址，用来填写收货表单。
+description: 粘贴整段文字，识别出收件人、电话、省市区和详细地址，并在原文里标出来。
 group: input
 status: new
 ---
@@ -38,7 +38,7 @@ export function PasteAddress({
 }
 ```
 
-粘贴后立即识别，手动输入的文字点「识别」，或按 Ctrl / ⌘ + Enter。框里没有文字时，按钮会读取剪贴板并识别。
+粘贴后立即识别，手动输入的文字点「识别」，或按 Ctrl / ⌘ + Enter。识别到的内容会在原文里用不同底色标出，改动文字后标记消失。框里没有文字时，按钮会读取剪贴板并识别。
 
 `onParse` 收到识别结果，由你填进表单。没识别到的项是空串或空数组，填写时先判断，避免清掉用户已经填好的内容：
 
@@ -51,15 +51,13 @@ function fill(address: ParsedAddress) {
 }
 ```
 
-地区是从省到区县的路径，最后一级的 `code` 可以直接作为[省市区选择](/components/region-picker/)的值。
+地区是从省到区县的路径，最后一级的 `code` 可以直接作为[省市区选择](/components/region-picker/)的值。填进真实表单的样子见[订单结算](/blocks/checkout-01/)，在「更换」里新增地址即可试用。
+
+### 支持的写法
+
+字段可以换顺序，可以带「收货人：」这类标签，也可以没有分隔符。「浙江杭州西湖」会补成完整名称。只写了「朝阳区」这类同名地区时，列出全部可能让用户选，选定后再调用一次 `onParse`。上面的示例可以切换这几种写法。
 
 ## 示例
-
-### 各种写法
-
-字段可以换顺序，可以带「收货人：」这类标签，也可以没有分隔符。「浙江杭州西湖」会补成完整名称。只写了「朝阳区」这类同名地区时，列出全部可能让用户选，选定后再调用一次 `onParse`。
-
-<ComponentPreview name="address-parser-formats-demo" />
 
 ### 批量处理
 
@@ -75,6 +73,8 @@ function fill(address: ParsedAddress) {
 
 `regions` 传加载函数时，第一次识别才加载数据。加载失败会提示，再点一次「识别」就会重试。
 
+框里已有文字时，用 `defaultValue` 传入；加上 `autoParse` 后，挂载时就识别一次，不用等用户点击。
+
 ### ParsedAddress
 
 | 字段               | 类型                | 说明                                                |
@@ -86,6 +86,9 @@ function fill(address: ParsedAddress) {
 | `region`           | `AddressRegion[]`   | 从省到区县的路径。没写区县时只有前面几级            |
 | `regionCandidates` | `AddressRegion[][]` | 有几个地方同名时的全部路径，这时 `region` 为空      |
 | `detail`           | `string`            | 街道、门牌号等其余文字                              |
+| `matches`          | `AddressMatch[]`    | 每一段在原文里的位置，按先后排列                    |
+
+`AddressMatch` 是 `{ field, start, end }`，`field` 为 `name`、`phone`、`region`、`detail` 或 `postalCode`，`text.slice(start, end)` 就是原文里的那一段。同一项可能分成几段。
 
 ### parseAddress
 
@@ -97,12 +100,14 @@ function fill(address: ParsedAddress) {
 | --------------------------- | -------------- |
 | `address-parser`            | 整个组件       |
 | `address-parser-input`      | 输入框         |
+| `address-parser-highlights` | 原文里的标记   |
 | `address-parser-candidates` | 同名地区的选项 |
 | `address-parser-message`    | 识别结果说明   |
 
 ## 可访问性
 
 - 识别结果、没识别到的项和错误会播报给读屏。
+- 原文里的底色只作辅助，读屏会跳过；识别到的内容以你填进表单的为准。
 - 选定同名地区后，焦点回到输入框。
 
 ## 注意事项

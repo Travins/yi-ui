@@ -1,5 +1,5 @@
 import { findRegion } from "./regions"
-import type { AddressRegion, ParsedAddress } from "./types"
+import type { AddressMatch, AddressRegion, ParsedAddress } from "./types"
 
 /** 字段标签换成私用区的字符，当作分隔符，同时记住后面是什么 */
 const NAME = "\uE001"
@@ -69,37 +69,74 @@ function nameScore(text: string) {
 const cleanName = (text: string) =>
   text.replace(/[(（]?收[)）]?$/, "").replace(/^[(（"“]+|[)）"”]+$/g, "")
 
+/** 换成等长的文字，这样识别到的位置能对应回原文 */
 function normalize(text: string) {
   return text
     .replace(/[\uFF01-\uFF5E]/g, (char) =>
       String.fromCharCode(char.charCodeAt(0) - 0xfee0),
     )
-    .replace(/[\u200B-\u200F\u2060\uFEFF\uE000-\uE00F]/g, "")
     .replace(/[\u3000\u00A0]/g, " ")
     .replace(/[。；;|、]/g, ",")
     .replace(/[•・‧]/g, "·")
 }
 
-const splitParts = (text: string) =>
-  text
-    .split(/[\s,\uE002-\uE00F]+/)
-    .map((part) => part.replace(/^[-:/]+|[-:/]+$/g, ""))
-    .filter(Boolean)
+/** 看不见的字符先去掉，`offsets` 记下剩下的字在原文里的位置 */
+function strip(source: string) {
+  let text = ""
+  const offsets: number[] = []
+  for (let i = 0; i < source.length; i++) {
+    if (/[\u200B-\u200F\u2060\uFEFF\uE000-\uE00F]/.test(source[i]!)) continue
+    text += source[i]
+    offsets.push(i)
+  }
+  return { text, offsets }
+}
+
+type Part = { text: string; start: number; end: number }
+
+/** 按分隔符切开，去掉两端的横线、斜杠和冒号 */
+function splitParts(text: string): Part[] {
+  return [...text.matchAll(/[^\s,\uE002-\uE00F]+/g)].flatMap((match) => {
+    const lead = /^[-:/]*/.exec(match[0])![0].length
+    const body = match[0].slice(lead).replace(/[-:/]+$/, "")
+    const start = match.index + lead
+    return body ? [{ text: body, start, end: start + body.length }] : []
+  })
+}
 
 /** 从一段文字里识别收件人、电话、地区和详细地址。 */
 function parseAddress(source: string, regions: AddressRegion[]): ParsedAddress {
-  let text = normalize(source)
+  const { text: visible, offsets } = strip(source)
+  let text = normalize(visible)
+  const matches: AddressMatch[] = []
+  function mark(field: AddressMatch["field"], start: number, end: number) {
+    if (end > start)
+      matches.push({
+        field,
+        start: offsets[start]!,
+        end: offsets[end - 1]! + 1,
+      })
+  }
+  /** 取走一段，用标记和空格补足原来的长度 */
+  function cut(start: number, end: number, symbol: string) {
+    text = text.slice(0, start) + symbol.padEnd(end - start) + text.slice(end)
+  }
+
   let phone = ""
   let extension = ""
   let postalCode = ""
 
-  for (const [mark, pattern] of LABEL_PATTERNS)
-    text = text.replace(pattern, `$1${mark}`)
+  for (const [symbol, pattern] of LABEL_PATTERNS)
+    text = text.replace(
+      pattern,
+      (all, before: string) =>
+        before + symbol.padEnd(all.length - before.length),
+    )
 
   // 有的平台把转接码写在姓名和地址后面：「张三[1234]」
   text = text.replace(/\[(\d{3,4})\]/g, (_, code: string) => {
     extension = code
-    return " "
+    return " ".repeat(code.length + 2)
   })
   const mobile = MOBILE.exec(text)
   const call = mobile ?? LANDLINE.exec(text)
@@ -111,46 +148,53 @@ function parseAddress(source: string, regions: AddressRegion[]): ParsedAddress {
       phone = `${call[1] ?? call[2]}-${call[3]}`
       extension = call[4] ?? extension
     }
-    text = `${text.slice(0, call.index)}${PHONE}${text.slice(call.index + call[0].length)}`
+    const end = call.index + call[0].length
+    mark("phone", call.index, end)
+    cut(call.index, end, PHONE)
   }
-  text = text.replace(
-    /(^|[\s,\uE000-\uE00F])(\d{6})(?=$|[\s,\uE000-\uE00F])/,
-    (_, before: string, code: string) => {
-      postalCode = code
-      return `${before} `
-    },
+  const postal = /(?<=^|[\s,\uE000-\uE00F])\d{6}(?=$|[\s,\uE000-\uE00F])/.exec(
+    text,
   )
+  if (postal) {
+    postalCode = postal[0]
+    mark("postalCode", postal.index, postal.index + 6)
+    cut(postal.index, postal.index + 6, POSTAL)
+  }
 
   let region: AddressRegion[] = []
   let regionCandidates: AddressRegion[][] = []
   const match = findRegion(regions, text)
   if (match) {
-    text = `${text.slice(0, match.start)}${ADDRESS}${text.slice(match.end)}`
+    mark("region", match.start, match.end)
+    cut(match.start, match.end, ADDRESS)
     if (match.paths.length === 1) region = match.paths[0]!
     else regionCandidates = match.paths
     // 「所在地区」和「详细地址」里各写了一遍
     const again = region.length ? findRegion(regions, text, region) : null
     if (again?.paths.length === 1) {
       if (again.paths[0]!.length > region.length) region = again.paths[0]!
-      text = `${text.slice(0, again.start)}${ADDRESS}${text.slice(again.end)}`
+      mark("region", again.start, again.end)
+      cut(again.start, again.end, ADDRESS)
     }
   }
 
   let name = ""
-  text = text.replace(
-    /\uE001\s*([^,\n\uE000-\uE00F]*)/g,
-    (_, value: string) => {
-      name ||= cleanName(value.trim())
-      return ADDRESS
-    },
-  )
+  for (const labelled of text.matchAll(/\uE001\s*([^,\n\uE000-\uE00F]*)/g)) {
+    const value = labelled[1]!.trim()
+    const start = labelled.index + labelled[0].length - labelled[1]!.length
+    if (!name && value) {
+      name = cleanName(value)
+      mark("name", start, start + value.length)
+    }
+    cut(labelled.index, labelled.index + labelled[0].length, ADDRESS)
+  }
   const parts = splitParts(text)
   // 电话和地区都没有时，多半不是地址，不猜姓名
   if (!name && (phone || match)) {
     let best = 0
     let at = -1
     parts.forEach((part, i) => {
-      const score = nameScore(cleanName(part))
+      const score = nameScore(cleanName(part.text))
       if (score > best) {
         best = score
         at = i
@@ -160,18 +204,29 @@ function parseAddress(source: string, regions: AddressRegion[]): ParsedAddress {
       // 英文姓名中间有空格，「Tom Lee」是一个人
       const latin = /^[A-Za-z][A-Za-z.'-]*$/
       let count = 1
-      while (latin.test(parts[at]!) && latin.test(parts[at + count] ?? ""))
+      while (
+        latin.test(parts[at]!.text) &&
+        latin.test(parts[at + count]?.text ?? "")
+      )
         count++
-      name = cleanName(parts.splice(at, count).join(" "))
+      const taken = parts.splice(at, count)
+      name = cleanName(taken.map((part) => part.text).join(" "))
+      mark("name", taken[0]!.start, taken.at(-1)!.end)
     } else
-      for (const [i, part] of parts.entries()) {
-        const tail = TRAILING_NAME.exec(cleanName(part))
+      for (const part of parts) {
+        const tail = TRAILING_NAME.exec(cleanName(part.text))
         if (!tail || !hasSurname(tail[2]!) || PLACE.test(tail[2]!)) continue
-        parts[i] = tail[1]!
+        const start = part.start + tail[1]!.length
         name = tail[2]!
+        mark("name", start, start + name.length)
+        part.text = tail[1]!
+        part.end = start
         break
       }
   }
+  const detail = parts.filter((part) => !/^[(（]?收[)）]?$/.test(part.text))
+  for (const part of detail) mark("detail", part.start, part.end)
+
   return {
     name,
     phone,
@@ -179,7 +234,8 @@ function parseAddress(source: string, regions: AddressRegion[]): ParsedAddress {
     postalCode,
     region,
     regionCandidates,
-    detail: parts.filter((part) => !/^[(（]?收[)）]?$/.test(part)).join(" "),
+    detail: detail.map((part) => part.text).join(" "),
+    matches: matches.sort((a, b) => a.start - b.start),
   }
 }
 

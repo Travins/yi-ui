@@ -157,6 +157,47 @@ const cases: [string, string, string][] = [
 for (const [title, text, expected] of cases)
   test(title, () => assert.equal(parse(text), expected))
 
+/** 按标记切出原文，写成「字段=文字」 */
+function marks(text: string) {
+  return parseAddress(text, chinaRegions).matches.map(
+    ({ field, start, end }) => `${field}=${text.slice(start, end)}`,
+  )
+}
+
+test("标记对应原文里的位置", () => {
+  assert.deepEqual(marks("江苏昆山花桥镇兆丰路18号3幢吴桐13800138000"), [
+    "region=江苏昆山",
+    "detail=花桥镇兆丰路18号3幢",
+    "name=吴桐",
+    "phone=13800138000",
+  ])
+  assert.deepEqual(
+    marks(
+      "收货人：苏敏\n手机号码：139 1234 5678\n详细地址：江苏省南京市鼓楼区中山北路2号",
+    ),
+    [
+      "name=苏敏",
+      "phone=139 1234 5678",
+      "region=江苏省南京市鼓楼区",
+      "detail=中山北路2号",
+    ],
+  )
+  // 全角数字和看不见的字符不会让位置错开
+  assert.deepEqual(
+    marks("\u200b王芳 １３９１２３４５６７８ 杭州市西湖区文三路９０号"),
+    [
+      "name=王芳",
+      "phone=１３９１２３４５６７８",
+      "region=杭州市西湖区",
+      "detail=文三路９０号",
+    ],
+  )
+  assert.deepEqual(
+    marks("你好，明天见").filter((m) => /^(phone|region)/.test(m)),
+    [],
+  )
+})
+
 test("同名的区给出全部可能，不替用户决定", () => {
   const result = parseAddress("程诺 13800138000 朝阳区建国路88号", chinaRegions)
   assert.deepEqual(result.region, [])

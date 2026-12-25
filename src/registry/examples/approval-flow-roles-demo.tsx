@@ -25,23 +25,26 @@ export default function ApprovalFlowRolesDemo() {
   return (
     <section
       data-slot="approval-flow-roles-demo"
-      className="grid w-full max-w-md gap-4 rounded-xl border border-edge bg-background p-4 shadow-xs"
+      className="w-full max-w-xl overflow-hidden rounded-xl border border-edge bg-background shadow-xs"
     >
-      <BarSelect
-        label="当前身份"
-        clearable={false}
-        value={user}
-        onValueChange={(next) => next && setUser(next)}
-        options={[
-          { value: applicant.id, label: `${applicant.name}（发起人）` },
-          ...handlers.map((person) => ({
-            value: person.id,
-            label: `${person.name}（待处理）`,
-          })),
-        ]}
-      />
+      <div className="border-b border-edge p-4">
+        <BarSelect
+          label="当前身份"
+          clearable={false}
+          value={user}
+          onValueChange={(next) => next && setUser(next)}
+          options={[
+            { value: applicant.id, label: `${applicant.name}（发起人）` },
+            ...handlers.map((person) => ({
+              value: person.id,
+              label: `${person.name}（待处理）`,
+            })),
+          ]}
+        />
+      </div>
       <ApprovalFlow nodes={nodes} currentUserId={user} />
       <ApprovalActions
+        className="border-t border-edge bg-muted/30 px-4 py-3"
         // 换一个人就是另一张表单
         key={user}
         actions={availableActions(nodes, user)}

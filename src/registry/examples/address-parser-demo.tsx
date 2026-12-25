@@ -2,108 +2,114 @@
 
 import * as React from "react"
 
-import { Button } from "@/components/ui/button"
 import {
   AddressParser,
   type ParsedAddress,
 } from "@/registry/ui/address-parser/address-parser"
-import { BarField } from "@/registry/ui/bar-field/bar-field"
-import { RegionPicker } from "@/registry/ui/region-picker/region-picker"
+import { BarSelect } from "@/registry/ui/bar-select/bar-select"
 
 const loadRegions = () =>
   import("@/registry/lib/china-regions").then((m) => m.chinaRegions)
 
-const SAMPLE = "林晓 13800138000 浙江省杭州市西湖区文一西路588号2幢301室"
-const EMPTY = { name: "", phone: "", region: null, partial: false, detail: "" }
+const SAMPLES = [
+  {
+    value: "compact",
+    label: "没有分隔符",
+    text: "江苏昆山花桥镇兆丰路18号3幢吴桐13800138000",
+  },
+  {
+    value: "labels",
+    label: "带标签的多行文字",
+    text: "收货人：苏敏\n手机号码：139 1234 5678\n所在地区：江苏省 南京市 鼓楼区\n详细地址：中山北路 2 号 5 楼",
+  },
+  {
+    value: "same",
+    label: "有同名地区",
+    text: "程诺 13800138000 朝阳区建国路88号",
+  },
+  {
+    value: "virtual",
+    label: "隐私号码",
+    text: "陈先生 18412345678-8821 上海市浦东新区张江路88号",
+  },
+  {
+    value: "partial",
+    label: "没写区县和收件人",
+    text: "0571-88886666转802 杭州市文三路90号",
+  },
+]
 
-type AddressForm = {
-  name: string
-  phone: string
-  region: string | null
-  /** 只识别到省市，还要补选区县 */
-  partial: boolean
-  detail: string
-}
-
+/** 换一种写法，看原文里哪一段被认成了什么。 */
 export default function AddressParserDemo() {
-  const [form, setForm] = React.useState<AddressForm>(EMPTY)
-  const [saved, setSaved] = React.useState(false)
-
-  function update(next: Partial<AddressForm>) {
-    setForm((current) => ({ ...current, ...next }))
-    setSaved(false)
-  }
-
-  function fill(address: ParsedAddress) {
-    const last = address.region.at(-1)
-    update({
-      // 没识别到的项保留已经填好的内容
-      ...(address.name && { name: address.name }),
-      ...(address.phone && {
-        phone: address.extension
-          ? `${address.phone}-${address.extension}`
-          : address.phone,
-      }),
-      ...(last && { region: last.code, partial: !!last.children?.length }),
-      ...(address.detail && { detail: address.detail }),
-    })
-  }
-
+  const [sample, setSample] = React.useState(SAMPLES[0]!)
+  const [address, setAddress] = React.useState<ParsedAddress | null>(null)
+  const rows = [
+    {
+      label: "收件人",
+      color: "bg-[color:var(--flow-violet)]",
+      value: address?.name,
+    },
+    {
+      label: "电话",
+      color: "bg-[color:var(--flow-blue)]",
+      value:
+        address &&
+        address.phone + (address.extension && ` 转 ${address.extension}`),
+    },
+    {
+      label: "地区",
+      color: "bg-[color:var(--flow-green)]",
+      value: address?.region.map((region) => region.name).join(" / "),
+    },
+    {
+      label: "详细地址",
+      color: "bg-[color:var(--flow-amber)]",
+      value: address?.detail,
+    },
+  ]
   return (
-    <form
+    <section
       data-slot="address-parser-demo"
-      className="grid w-full max-w-md gap-3 rounded-xl border border-edge bg-background p-4 shadow-xs"
-      onSubmit={(event) => {
-        event.preventDefault()
-        if (!form.partial) setSaved(true)
-      }}
+      className="w-full max-w-md overflow-hidden rounded-xl border border-edge bg-background shadow-xs"
     >
-      <h3 className="text-sm font-medium">新增收货地址</h3>
-      <AddressParser
-        regions={loadRegions}
-        defaultValue={SAMPLE}
-        onParse={fill}
-      />
-      <BarField
-        label="收件人"
-        name="name"
-        autoComplete="name"
-        required
-        value={form.name}
-        onValueChange={(name) => update({ name })}
-      />
-      <BarField
-        label="电话"
-        name="phone"
-        type="tel"
-        autoComplete="tel"
-        required
-        value={form.phone}
-        onValueChange={(phone) => update({ phone })}
-      />
-      <RegionPicker
-        label="所在地区"
-        name="region"
-        required
-        regions={loadRegions}
-        value={form.region}
-        error={form.partial ? "请补选区县" : undefined}
-        onValueChange={(region) => update({ region, partial: false })}
-      />
-      <BarField
-        label="详细地址"
-        name="detail"
-        autoComplete="street-address"
-        required
-        value={form.detail}
-        onValueChange={(detail) => update({ detail })}
-      />
-      <div className="flex items-center justify-between gap-3">
-        <p role="status" className="text-xs text-muted-foreground">
-          {saved ? "地址已保存" : ""}
-        </p>
-        <Button type="submit">保存地址</Button>
+      <div className="grid gap-3 p-4">
+        <BarSelect
+          label="写法"
+          clearable={false}
+          options={SAMPLES}
+          value={sample.value}
+          onValueChange={(value) => {
+            setSample(SAMPLES.find((item) => item.value === value) ?? sample)
+            setAddress(null)
+          }}
+        />
+        <AddressParser
+          key={sample.value}
+          autoParse
+          regions={loadRegions}
+          defaultValue={sample.text}
+          onParse={setAddress}
+        />
       </div>
-    </form>
+      <dl className="divide-y divide-edge border-t border-edge text-sm">
+        {rows.map(({ label, color, value }) => (
+          <div
+            key={label}
+            className="grid grid-cols-[7.5rem_minmax(0,1fr)] divide-x divide-edge"
+          >
+            <dt className="flex items-center gap-2 px-4 py-2 text-muted-foreground">
+              <span
+                aria-hidden="true"
+                className={`size-2 rounded-[2px] ${color}`}
+              />
+              {label}
+            </dt>
+            <dd className="min-h-9 px-4 py-2 wrap-break-word">
+              {value || <span className="text-muted-foreground">—</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   )
 }

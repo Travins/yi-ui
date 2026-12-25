@@ -26,7 +26,24 @@ export function DueDateField() {
 
 桌面上点开后可以继续输入，日历会跟着翻到那个月。`2026-12-1`、`2026/12/1`、`2026.12.1`、`20261201`、`2026年12月1日` 都能识别，只写 `12-1` 时算今年。按 Enter 或离开输入框时校验并整理格式。
 
-触屏设备或视口窄于 640px 时打开底部面板，不弹键盘。
+触屏设备或视口窄于 640px 时打开底部面板，不弹键盘。用 `presentation="sheet"` 或 `"popover"` 可以固定成其中一种。
+
+### 表单提交与重置
+
+设置 `name` 后提交 `YYYY-MM-DD`，未选时是空字符串。重置表单会恢复 `defaultValue`。设置 `required` 后不显示清除键，为空时浏览器会拦住提交。
+
+### 快捷项
+
+日历下方默认有「今天」。用 `presets` 替换，`getDate` 收到今天的日期，返回要选的日期。不在可选范围内的快捷项会禁用。
+
+```tsx
+import { addDays } from "@/components/ui/bar-date-range/dates"
+
+const presets = [
+  { label: "今天", getDate: (today: string) => today },
+  { label: "一周后", getDate: (today: string) => addDays(today, 7) },
+]
+```
 
 ## 示例
 
@@ -41,31 +58,6 @@ export function DueDateField() {
 `min` 和 `max` 包含当天，`disabledDate` 返回 `true` 的日期不能选。点击、手输和快捷项遵守相同的限制。
 
 <ComponentPreview name="bar-date-limits-demo" />
-
-### 表单提交与重置
-
-设置 `name` 后提交 `YYYY-MM-DD`，未选时是空字符串。重置表单会恢复 `defaultValue`。设置 `required` 后不显示清除键，为空时浏览器会拦住提交。
-
-<ComponentPreview name="bar-date-form-demo" />
-
-### 底部面板
-
-`presentation="sheet"` 固定使用底部面板，桌面上也可以体验。
-
-<ComponentPreview name="bar-date-panel-demo" />
-
-### 快捷项
-
-日历下方默认有「今天」。用 `presets` 替换，`getDate` 收到今天的日期，返回要选的日期。不在可选范围内的快捷项会禁用。
-
-```tsx
-import { addDays } from "@/components/ui/bar-date-range/dates"
-
-const presets = [
-  { label: "今天", getDate: (today: string) => today },
-  { label: "一周后", getDate: (today: string) => addDays(today, 7) },
-]
-```
 
 ## API
 

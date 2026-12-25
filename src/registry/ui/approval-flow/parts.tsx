@@ -1,11 +1,24 @@
-import { Check, Clock, CornerUpLeft, Send, Undo2, X } from "lucide-react"
+import {
+  Check,
+  CircleDashed,
+  Clock,
+  CornerUpLeft,
+  Undo2,
+  X,
+  type LucideIcon,
+} from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import { initials } from "@/registry/ui/member-picker/org"
 
 import type { ApprovalLabels } from "./config"
-import type { ApprovalNode, ApprovalNodeStatus, ApprovalPerson } from "./types"
+import type {
+  ApprovalNode,
+  ApprovalNodeStatus,
+  ApprovalPerson,
+  ApprovalPersonStatus,
+} from "./types"
 
 /** 状态同时有图标和文字，颜色只是辅助 */
 const TONES: Record<ApprovalNodeStatus, string> = {
@@ -19,42 +32,61 @@ const TONES: Record<ApprovalNodeStatus, string> = {
   withdrawn: "text-muted-foreground",
 }
 
-function NodeMarker({
-  node,
+const ICONS: Record<ApprovalNodeStatus, LucideIcon> = {
+  waiting: CircleDashed,
+  pending: Clock,
+  approved: Check,
+  rejected: X,
+  returned: CornerUpLeft,
+  withdrawn: Undo2,
+}
+
+function NodeStatus({
   status,
+  children,
 }: {
-  node: ApprovalNode
   status: ApprovalNodeStatus
+  children: string
 }) {
-  const Icon =
-    node.kind === "copy"
-      ? Send
-      : {
-          waiting: null,
-          pending: Clock,
-          approved: Check,
-          rejected: X,
-          returned: CornerUpLeft,
-          withdrawn: Undo2,
-        }[status]
+  const Icon = ICONS[status]
+  return (
+    <span
+      data-slot="approval-flow-status"
+      className={cn(
+        "inline-flex shrink-0 items-center gap-1 text-xs leading-5 font-medium",
+        TONES[status],
+      )}
+    >
+      <Icon aria-hidden="true" className="size-3.5" />
+      {children}
+    </span>
+  )
+}
+
+const SEGMENTS: Partial<Record<ApprovalPersonStatus, string>> = {
+  approved: "bg-[color:var(--flow-green)]",
+  rejected: "bg-destructive",
+  returned: "bg-[color:var(--flow-amber)]",
+  pending: "bg-primary/45",
+}
+
+/** 一人一格的进度，人数写在旁边的文字里。 */
+function NodeProgress({ people }: { people: ApprovalPerson[] }) {
   return (
     <span
       aria-hidden="true"
-      data-slot="approval-flow-marker"
-      className={cn(
-        "relative z-10 flex size-7 items-center justify-center rounded-full border bg-background",
-        TONES[status],
-        status === "waiting"
-          ? "border-dashed border-edge"
-          : "border-current/40",
-        status === "pending" && "ring-4 ring-primary/10",
-      )}
+      data-slot="approval-flow-progress"
+      className="flex w-full max-w-24 gap-0.5"
     >
-      {Icon ? (
-        <Icon className="size-3.5" />
-      ) : (
-        <span className="size-1.5 rounded-full bg-current opacity-50" />
-      )}
+      {people.map((person, i) => (
+        <span
+          key={`${person.id}-${i}`}
+          className={cn(
+            "h-1 min-w-0 flex-1 bg-foreground/12",
+            SEGMENTS[person.status ?? "waiting"],
+          )}
+        />
+      ))}
     </span>
   )
 }
@@ -129,7 +161,7 @@ function Person({
         )}
         {person.time && (
           // 窄容器放不下，时间换到姓名下面
-          <span className="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums @max-xs/approval-flow:w-full @max-xs/approval-flow:pl-8">
+          <span className="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums @max-[17rem]/approval-people:w-full @max-[17rem]/approval-people:pl-8">
             {person.time}
           </span>
         )}
@@ -146,4 +178,4 @@ function Person({
   )
 }
 
-export { NodeMarker, Person, TONES }
+export { NodeProgress, NodeStatus, Person }
