@@ -6,7 +6,23 @@ import {
   type BarDateRangeValue,
 } from "./dates"
 
+/** 日历自己用到的文案 */
+const CALENDAR_LABELS = {
+  previous: "上一月",
+  next: "下一月",
+  weekdays: ["一", "二", "三", "四", "五", "六", "日"] as readonly string[],
+  month: (date: string) =>
+    `${Number(date.slice(0, 4))} 年 ${Number(date.slice(5, 7))} 月`,
+  /** 月份标题按钮的用途，接在月份后面 */
+  jump: "选择年月",
+  years: "选择年份",
+  back: "返回日历",
+  yearName: (year: number) => `${year} 年`,
+  monthName: (month: number) => `${month} 月`,
+}
+
 const DEFAULT_LABELS = {
+  ...CALENDAR_LABELS,
   title: "选择日期范围",
   placeholder: "请选择日期",
   from: "开始日期",
@@ -15,8 +31,6 @@ const DEFAULT_LABELS = {
   confirm: "确定",
   cancel: "取消",
   clear: "清空",
-  previous: "上一月",
-  next: "下一月",
   selectStart: "请选择开始日期",
   selectEnd: "请选择结束日期",
   today: "今天",
@@ -32,9 +46,6 @@ const DEFAULT_LABELS = {
   max: (date: string) => `结束日期不能晚于 ${date}`,
   maxDays: (days: number) => `最多可选 ${days} 天（含首尾）`,
   disabled: "区间内含有不可选的日期",
-  weekdays: ["一", "二", "三", "四", "五", "六", "日"] as readonly string[],
-  month: (date: string) =>
-    `${Number(date.slice(0, 4))} 年 ${Number(date.slice(5, 7))} 月`,
   compactRange: ({ from, to }: BarDateRangeValue) =>
     from === to
       ? from
@@ -43,6 +54,7 @@ const DEFAULT_LABELS = {
     from === to ? from : `${from} — ${to}`,
 }
 
+type CalendarLabels = typeof CALENDAR_LABELS
 type BarDateRangeLabels = typeof DEFAULT_LABELS
 type BarDateRangePreset = {
   label: string
@@ -81,5 +93,5 @@ function defaultPresets(labels: BarDateRangeLabels): BarDateRangePreset[] {
   ]
 }
 
-export { DEFAULT_LABELS, defaultPresets }
-export type { BarDateRangeLabels, BarDateRangePreset }
+export { CALENDAR_LABELS, DEFAULT_LABELS, defaultPresets }
+export type { BarDateRangeLabels, BarDateRangePreset, CalendarLabels }

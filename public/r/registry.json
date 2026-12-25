@@ -4227,6 +4227,66 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bar-date",
+      "title": "方条日期选择",
+      "description": "直接输入，或从日历里选择一天，适合截止日期、预约和生日。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover",
+        "sheet",
+        "https://yiui.dev/r/bar-date-range.json",
+        "https://yiui.dev/r/bar-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/bar-date/bar-date.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bar-date/bar-date.tsx"
+        },
+        {
+          "path": "src/registry/ui/bar-date/input.ts",
+          "type": "registry:ui",
+          "target": "@ui/bar-date/input.ts"
+        },
+        {
+          "path": "src/registry/ui/bar-date/config.ts",
+          "type": "registry:ui",
+          "target": "@ui/bar-date/config.ts"
+        },
+        {
+          "path": "src/registry/ui/bar-date/types.ts",
+          "type": "registry:ui",
+          "target": "@ui/bar-date/types.ts"
+        },
+        {
+          "path": "src/registry/hooks/use-controllable-state.ts",
+          "type": "registry:ui",
+          "target": "hooks/use-controllable-state.ts"
+        },
+        {
+          "path": "src/registry/hooks/use-now.ts",
+          "type": "registry:ui",
+          "target": "hooks/use-now.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-edge": "var(--edge)"
+        },
+        "light": {
+          "edge": "color-mix(in oklch, var(--foreground) 12%, transparent)"
+        },
+        "dark": {
+          "edge": "color-mix(in oklch, var(--foreground) 18%, transparent)"
+        }
+      },
+      "type": "registry:ui"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "bar-date-range",
       "title": "方条日期范围",
       "description": "用快捷项、日历或键入日期选择连续区间，支持表单和触屏底部面板。",
@@ -4263,6 +4323,11 @@
           "path": "src/registry/ui/bar-date-range/calendar-grid.tsx",
           "type": "registry:ui",
           "target": "@ui/bar-date-range/calendar-grid.tsx"
+        },
+        {
+          "path": "src/registry/ui/bar-date-range/calendar-jump.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bar-date-range/calendar-jump.tsx"
         },
         {
           "path": "src/registry/ui/bar-date-range/range-panel.tsx",

@@ -131,7 +131,7 @@ function BarField({
           barFieldVariants({ size }),
           invalid
             ? "border-destructive ring-3 ring-destructive/20 dark:border-destructive/50 dark:ring-destructive/40"
-            : "border-edge focus-within:border-foreground/25 focus-within:bg-background hover:not-focus-within:bg-muted dark:focus-within:bg-input/30",
+            : "border-edge focus-within:border-foreground/25 focus-within:bg-background hover:not-focus-within:bg-muted has-data-popup-open:border-foreground/25 has-data-popup-open:bg-background dark:focus-within:bg-input/30 dark:has-data-popup-open:bg-input/30",
           disabled && "cursor-not-allowed opacity-50",
           readOnly && "bg-muted/30",
         )}

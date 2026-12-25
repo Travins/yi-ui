@@ -26,6 +26,8 @@ export function ReportPeriod() {
 
 桌面上点一个快捷项即可应用。自选时先点起点，再点终点，反向点击会自动对调。在输入框中可以使用 `2026-12-01`、`2026/12/1` 或 `20261201`，失焦时校验并整理格式，按 Enter 或「确定」应用。清空后值为 `null`。
 
+点日历上方的月份可以直接跳到某年某月。只选一天时用[方条日期选择](/components/bar-date/)。
+
 ## 示例
 
 ### 快捷项与自定义日期
@@ -70,11 +72,14 @@ export function ReportPeriod() {
 | 触发按钮 | `bar-date-range-trigger` |
 | 面板内容 | `bar-date-range-panel` |
 | 日历 | `bar-date-range-calendar` |
+| 月份标题按钮 | `bar-date-range-month` |
+| 年月选择 | `bar-date-range-jump` |
+| 年份或月份列表 | `bar-date-range-options` |
 | 面板校验消息 | `bar-date-range-error` |
 
 ## 可访问性
 
-用 Tab 在快捷项、输入框、日历和操作键之间移动。日历只有一个 Tab 停靠点。左右键移动一天，上下键移动一周，Home / End 跳到当周的周一 / 周日，PageUp / PageDown 切换月份。Enter 或空格选中当前日期，Esc 关闭并把焦点还给触发按钮。输入错误通过常驻的礼貌型实时区域播报，校验文字也通过 `aria-describedby` 关联。
+用 Tab 在快捷项、输入框、日历和操作键之间移动。日历只有一个 Tab 停靠点。左右键移动一天，上下键移动一周，Home / End 跳到当周的周一 / 周日，PageUp / PageDown 切换月份。Enter 或空格选中当前日期，Esc 关闭并把焦点还给触发按钮。选年月时按 Esc 先回到日历。输入错误通过常驻的礼貌型实时区域播报，校验文字也通过 `aria-describedby` 关联。
 
 ## 注意事项
 

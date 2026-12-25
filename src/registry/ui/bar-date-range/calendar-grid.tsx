@@ -1,11 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import type { BarDateRangeLabels } from "./config"
+import { CalendarJump, type JumpView } from "./calendar-jump"
+import type { CalendarLabels } from "./config"
 import {
   FIRST,
   LAST,
@@ -26,7 +27,11 @@ type CalendarGridProps = {
   range: BarDateRangeValue | null
   anchor: string | null
   limits: RangeLimits
-  labels: BarDateRangeLabels
+  labels: CalendarLabels
+  /** 只选一天：不预览区间 */
+  single?: boolean
+  /** 一开始就选年份，适合生日这类离今天很远的日期 */
+  startView?: "day" | "year"
   onPick: (day: string) => void
   allowed: (range: BarDateRangeValue) => boolean
 }
@@ -39,12 +44,23 @@ function CalendarGrid({
   anchor,
   limits,
   labels,
+  single,
+  startView = "day",
   onPick,
   allowed,
 }: CalendarGridProps) {
   const [focusDay, setFocusDay] = React.useState(initialDay)
   const [firstMonth, setFirstMonth] = React.useState(monthStart(initialDay))
   const [hover, setHover] = React.useState<string | null>(null)
+  /** 正在给第几个月份选年月，`null` 时显示日历 */
+  const [jump, setJump] = React.useState<{
+    index: number
+    view: JumpView
+    /** 弹层打开时就显示的，不抢焦点 */
+    initial?: boolean
+  } | null>(
+    startView === "year" ? { index: 0, view: "year", initial: true } : null,
+  )
   const gridRef = React.useRef<HTMLDivElement>(null)
   const moveFocus = React.useRef(false)
   const lastMonth = singleMonth
@@ -61,7 +77,7 @@ function CalendarGrid({
     gridRef.current
       ?.querySelector<HTMLButtonElement>(`[data-day="${focusDay}"]`)
       ?.focus()
-  }, [focusDay])
+  }, [focusDay, jump])
 
   function navigate(event: React.KeyboardEvent, date: string) {
     let next: string
@@ -110,6 +126,33 @@ function CalendarGrid({
     setHover(null)
   }
 
+  function closeJump(month?: string) {
+    moveFocus.current = true
+    if (month && jump) {
+      const start = limits.min && month < limits.min ? limits.min : month
+      setFirstMonth(monthStart(shiftMonth(month, -jump.index)))
+      setFocusDay(
+        initialDay.slice(0, 7) === month.slice(0, 7) ? initialDay : start,
+      )
+    }
+    setHover(null)
+    setJump(null)
+  }
+
+  if (jump)
+    return (
+      <CalendarJump
+        month={months[jump.index] ?? firstMonth}
+        startView={jump.view}
+        autoFocus={!jump.initial}
+        today={today}
+        limits={limits}
+        labels={labels}
+        onPick={closeJump}
+        onBack={() => closeJump()}
+      />
+    )
+
   return (
     <div
       data-slot="bar-date-range-calendar"
@@ -142,7 +185,7 @@ function CalendarGrid({
         </Button>
       </div>
       <div className={cn("grid gap-4", months.length === 2 && "grid-cols-2")}>
-        {months.map((month) => {
+        {months.map((month, monthIndex) => {
           const title = labels.month(month)
           const offset = weekday(month)
           const length = Number(monthEnd(month).slice(8))
@@ -151,11 +194,25 @@ function CalendarGrid({
               key={month}
               role="grid"
               aria-label={title}
-              aria-multiselectable="true"
+              aria-multiselectable={!single}
               className="w-full table-fixed border-collapse text-center text-sm"
             >
               <caption className="h-7 leading-7 font-medium pointer-coarse:h-9 pointer-coarse:leading-9">
-                {title}
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  aria-label={`${title}，${labels.jump}`}
+                  data-slot="bar-date-range-month"
+                  className="gap-1 px-2 text-sm font-medium"
+                  onClick={() => setJump({ index: monthIndex, view: "month" })}
+                >
+                  {title}
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-3.5 text-muted-foreground"
+                  />
+                </Button>
               </caption>
               <thead>
                 <tr>

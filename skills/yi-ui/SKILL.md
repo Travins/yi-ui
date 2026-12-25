@@ -61,6 +61,7 @@ https://yiui.dev/md/pages/<条目>.md
 
 - **传 `label`。** 窄容器下由控件按各自断点把标签挪到条上方，不要自己写一份。
 - **方条日期范围用本地日期。** `bar-date-range` 的 `from` 和 `to` 是 `YYYY-MM-DD`，包含首尾两天。未选传 `null`，提交字段为 `${name}_from` 和 `${name}_to`。将业务时区的日期直接传入，避免转成 UTC 时间戳后截取日期。
+- **方条日期选择输入无效时值是 `null`。** `bar-date` 的值是 `YYYY-MM-DD` 字符串，不是 `Date`。生日用 `startView="year"` 和 `presets={[]}`；周末、节假日用 `disabledDate` 禁用，手输也会校验。
 - **部门人员选择的值是 ID。** `member-picker` 选人时勾整个部门，存下的是当时每个人的 ID。要让新入职的人自动生效，用 `select="department"` 存部门 ID。拼音搜索需要在数据里提供 `pinyin`，音节用空格隔开。
 - **审批流程不用传节点状态。** `approval-flow` 从人员的 `status` 算出节点状态。`availableActions` 只看流程，不代替权限校验；正式环境由服务端推进，提交后换上接口返回的 `nodes`。
 - **地址识别的结果要先判断再填。** `address-parser` 没识别到的项是空串或空数组，直接赋值会清掉已填内容。地区数据用 `regions` 传入，`region.at(-1).code` 可作为 `region-picker` 的值；只识别到市时要让用户补选区县。
