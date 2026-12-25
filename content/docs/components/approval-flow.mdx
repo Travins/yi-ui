@@ -1,0 +1,205 @@
+---
+title: 审批流程
+titleEn: Approval Flow
+description: 展示会签、或签、依次审批、转交、加签和退回的完整经过，并提供审批操作表单。
+group: content
+status: new
+---
+
+<ComponentPreview name="approval-flow-demo" />
+
+## 安装
+
+<InstallCommand name="approval-flow" />
+
+## 用法
+
+```tsx title="components/expense-approval.tsx"
+"use client"
+
+import {
+  ApprovalActions,
+  ApprovalFlow,
+  availableActions,
+  returnTargets,
+  type ApprovalAction,
+  type ApprovalNode,
+} from "@/components/ui/approval-flow/approval-flow"
+
+export function ExpenseApproval({
+  nodes,
+  userId,
+  onAction,
+}: {
+  nodes: ApprovalNode[]
+  userId: string
+  onAction: (action: ApprovalAction) => Promise<void>
+}) {
+  return (
+    <>
+      <ApprovalFlow nodes={nodes} currentUserId={userId} />
+      <ApprovalActions
+        actions={availableActions(nodes, userId)}
+        returnTargets={returnTargets(nodes)}
+        onAction={onAction}
+      />
+    </>
+  )
+}
+```
+
+`nodes` 从发起开始按顺序排列，每个节点有标题、审批方式和人员。节点的状态由人员的状态算出，不用另外传：
+
+```tsx
+const nodes: ApprovalNode[] = [
+  {
+    id: "start",
+    title: "发起申请",
+    kind: "start",
+    people: [{ id: "u1", name: "林晓", time: "12-23 10:12" }],
+  },
+  {
+    id: "finance",
+    title: "财务审核",
+    mode: "any",
+    people: [
+      { id: "u2", name: "方圆", status: "pending" },
+      { id: "u3", name: "傅晴", status: "pending" },
+    ],
+  },
+]
+```
+
+`ApprovalFlow` 只负责显示，可以单独用在详情页。`ApprovalActions` 把操作交给 `onAction`，返回的 Promise 完成后收起表单；抛出错误时显示 `Error.message`，已填的内容保留。
+
+## 示例
+
+### 审批方式
+
+`mode` 有三种：`all` 会签，所有人同意才通过；`any` 或签，一人同意即可；`sequence` 按顺序逐个审批。一个节点的人数超过 `maxPeople` 时收起其余的人。
+
+<ComponentPreview name="approval-flow-modes-demo" />
+
+### 退回与转交
+
+退回后，之前的经过保留在上面，要重新走的节点接在后面。转交会同时留下转出的人和接手的人。
+
+<ComponentPreview name="approval-flow-return-demo" />
+
+### 切换身份
+
+发起人可以催办和撤销，审批人可以同意、拒绝、转交、加签和退回。退回给发起人后，操作变为「重新提交」。意见填「失败」可以看到提交出错的样子。
+
+<ComponentPreview name="approval-flow-roles-demo" />
+
+## 推进流程
+
+正式环境由服务端推进流程，提交后换上接口返回的 `nodes` 即可。做演示，或想在提交后立即更新界面时，可以用 `applyApprovalAction`：
+
+```tsx
+setNodes((nodes) =>
+  applyApprovalAction(nodes, action, {
+    userId: "u2",
+    time: "12-24 14:05",
+    person: (id) => members.find((member) => member.id === id),
+  }),
+)
+```
+
+规则如下：
+
+- 拒绝或撤销后流程结束，后面的节点不再保留。
+- 在我之前加签，对方处理完再轮到我；在我之后加签，我算同意，再由对方处理。一次加签多人时逐个处理。
+- 或签时，加签的人同意不能代替原来的审批人。
+- 退回后从目标节点重新开始，新节点的 ID 带轮次，如 `finance#2`。上一轮的转交和加签不再沿用。
+- 轮到抄送时立即完成。
+
+## API
+
+### ApprovalFlow
+
+<PropsTable name="approval-flow" component="ApprovalFlow" />
+
+### ApprovalActions
+
+<PropsTable name="approval-flow" component="ApprovalActions" />
+
+没有传 `members` 时不显示转交和加签，`returnTargets` 为空时不显示退回。`members` 的格式和[部门人员选择](/components/member-picker/)相同，也可以是返回 Promise 的函数。
+
+### ApprovalNode
+
+| 字段     | 类型                                            | 说明                                      |
+| -------- | ----------------------------------------------- | ----------------------------------------- |
+| `id`     | `string`                                        | 节点 ID，不能重复                         |
+| `title`  | `string`                                        | 节点名称                                  |
+| `kind`   | `"start" \| "approval" \| "copy" \| "withdraw"` | 发起、审批、抄送或撤销，默认 `"approval"` |
+| `mode`   | `"all" \| "any" \| "sequence"`                  | 会签、或签或依次审批，默认 `"all"`        |
+| `people` | `ApprovalPerson[]`                              | 发起人、审批人或抄送人                    |
+| `note`   | `string`                                        | 补充说明，如「金额超过 5000 元」            |
+
+### ApprovalPerson
+
+| 字段      | 类型                   | 说明                                           |
+| --------- | ---------------------- | ---------------------------------------------- |
+| `id`      | `string`               | 成员 ID                                        |
+| `name`    | `string`               | 姓名                                           |
+| `avatar`  | `string`               | 头像地址，不传时显示姓氏或首字母               |
+| `title`   | `string`               | 岗位等说明                                     |
+| `status`  | `ApprovalPersonStatus` | 处理状态，默认 `"waiting"`                     |
+| `time`    | `string`               | 处理时间，原样显示                             |
+| `comment` | `string`               | 审批意见                                       |
+| `target`  | `string`               | 转交给谁，或退回到哪个节点                     |
+| `addedBy` | `string`               | 由谁加签进来                                   |
+| `resumes` | `string`               | 加签时使用：这个人处理完后，轮到哪位成员（ID） |
+
+`status` 可以是 `waiting`（未轮到）、`pending`（待处理）、`approved`、`rejected`、`returned`、`transferred` 或 `skipped`（无需处理）。
+
+### ApprovalAction
+
+`type` 是操作类型，每种操作都带 `comment`。
+
+| `type`                                                | 其他字段                                       |
+| ----------------------------------------------------- | ---------------------------------------------- |
+| `approve`、`reject`、`resubmit`、`withdraw`、`remind` | 无                                             |
+| `transfer`                                            | `to`：接手人的 ID                              |
+| `addSign`                                             | `to`：ID 数组；`position`：`before` 或 `after` |
+| `return`                                              | `nodeId`：退回到的节点                         |
+
+### 工具函数
+
+- `nodeStatus(node)`：由人员状态算出节点状态。
+- `currentNode(nodes)`：正在处理的节点，流程结束后为 `undefined`。
+- `availableActions(nodes, userId)`：这个人现在能做的操作。
+- `returnTargets(nodes)`：可以退回到的节点。
+- `applyApprovalAction(nodes, action, context)`：推进流程，返回新的节点。
+
+### data-slot
+
+| 标记                    | 元素           |
+| ----------------------- | -------------- |
+| `approval-flow`         | 流程列表       |
+| `approval-flow-node`    | 一个节点       |
+| `approval-flow-marker`  | 节点左侧的标记 |
+| `approval-flow-person`  | 一个处理人     |
+| `approval-flow-comment` | 审批意见       |
+| `approval-actions`      | 操作区         |
+| `approval-actions-form` | 展开的操作表单 |
+
+节点和处理人带 `data-status`，可以按状态改样式。
+
+## 可访问性
+
+- 流程是有序列表，正在处理的节点带 `aria-current="step"`。状态都有文字，不只靠颜色和图标区分。
+- 操作按钮用 `aria-expanded` 说明表单是否展开。校验不通过时，焦点移到出错的字段。
+- 提交成功后焦点留在操作区，并播报结果。
+
+## 注意事项
+
+- `availableActions` 只根据流程判断，不能代替权限校验。需要限制时先过滤再传给 `actions`，服务端也要检查。
+- 默认拒绝和退回必须填写意见，可以用 `requireComment` 调整。
+- 时间原样显示，请先格式化好。
+- 不支持并行分支和条件分支，可以把已经确定的路径按顺序传入。
+
+## 源码
+
+<ComponentSource name="approval-flow" />

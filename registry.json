@@ -3084,6 +3084,79 @@
       }
     },
     {
+      "name": "approval-flow",
+      "type": "registry:ui",
+      "title": "审批流程",
+      "description": "展示会签、或签、依次审批、转交、加签和退回的完整经过，并提供审批操作表单。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "label",
+        "textarea",
+        "https://yiui.dev/r/member-picker.json",
+        "https://yiui.dev/r/bar-select.json",
+        "https://yiui.dev/r/segmented-control.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/approval-flow/approval-flow.tsx",
+          "type": "registry:ui",
+          "target": "@ui/approval-flow/approval-flow.tsx"
+        },
+        {
+          "path": "src/registry/ui/approval-flow/approval-actions.tsx",
+          "type": "registry:ui",
+          "target": "@ui/approval-flow/approval-actions.tsx"
+        },
+        {
+          "path": "src/registry/ui/approval-flow/parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/approval-flow/parts.tsx"
+        },
+        {
+          "path": "src/registry/ui/approval-flow/flow.ts",
+          "type": "registry:ui",
+          "target": "@ui/approval-flow/flow.ts"
+        },
+        {
+          "path": "src/registry/ui/approval-flow/config.ts",
+          "type": "registry:ui",
+          "target": "@ui/approval-flow/config.ts"
+        },
+        {
+          "path": "src/registry/ui/approval-flow/types.ts",
+          "type": "registry:ui",
+          "target": "@ui/approval-flow/types.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-edge": "var(--edge)"
+        },
+        "light": {
+          "edge": "color-mix(in oklch, var(--foreground) 12%, transparent)",
+          "flow-green": "oklch(0.62 0.16 150)",
+          "flow-amber": "oklch(0.7 0.16 70)",
+          "flow-blue": "oklch(0.56 0.2 258)",
+          "flow-rose": "oklch(0.62 0.21 5)",
+          "flow-violet": "oklch(0.56 0.22 292)",
+          "flow-cyan": "oklch(0.66 0.12 215)"
+        },
+        "dark": {
+          "edge": "color-mix(in oklch, var(--foreground) 18%, transparent)",
+          "flow-green": "oklch(0.77 0.17 152)",
+          "flow-amber": "oklch(0.82 0.15 82)",
+          "flow-blue": "oklch(0.72 0.15 255)",
+          "flow-rose": "oklch(0.74 0.16 8)",
+          "flow-violet": "oklch(0.74 0.15 295)",
+          "flow-cyan": "oklch(0.82 0.11 208)"
+        }
+      }
+    },
+    {
       "name": "focus-gallery",
       "type": "registry:ui",
       "title": "焦点画廊",

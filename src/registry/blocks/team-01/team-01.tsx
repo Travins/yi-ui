@@ -73,7 +73,10 @@ function Summary({
           className="gap-2 rounded-none border-0 bg-transparent px-3 py-4 first:pl-4 sm:px-6 sm:py-5 sm:first:pl-6"
         >
           <StatLabel className="whitespace-normal">{label}</StatLabel>
-          <StatValue value={value} className="text-xl whitespace-nowrap sm:text-2xl" />
+          <StatValue
+            value={value}
+            className="text-xl whitespace-nowrap sm:text-2xl"
+          />
           <p className="text-xs leading-5 text-muted-foreground">{note}</p>
         </StatCard>
       ))}
