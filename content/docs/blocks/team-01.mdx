@@ -1,0 +1,127 @@
+---
+title: 团队成员管理
+titleEn: Team Members
+description: 邀请成员、调整部门与角色、停用和移除交接，支持席位限制与批量操作。
+group: app
+status: new
+---
+
+<BlockViewer name="team-01" />
+
+## 功能说明
+
+- **查找成员**。按姓名、拼音、邮箱、手机号或岗位搜索，再按状态、角色和部门筛选。筛选部门时包含全部下级。
+- **邀请**。把邮箱或手机号粘贴进来即可，支持换行、逗号、表格内容和「姓名 &lt;邮箱&gt;」。已经在团队里或已邀请过的人会跳过，无法识别的内容会列出来。
+- **席位**。正常成员和有效邀请各占一个席位，已停用的成员和失效的邀请不占。席位不够时不能邀请或恢复。
+- **单个修改**。点姓名打开详情，修改部门和角色后保存，也可以在这里停用或移除。
+- **批量操作**。勾选多人后调整部门、修改角色、停用或移除。没有权限操作的人会跳过，对话框里写明跳过几人。
+- **移除与交接**。移除前要选一位接手的人，即将移除和已停用的人不会出现在名单里。
+
+### 权限规则
+
+| 当前角色 | 可以管理 | 可以授予的角色 |
+| --- | --- | --- |
+| 所有者 | 除自己以外的所有人 | 全部 |
+| 管理员 | 成员、访客 | 成员、访客 |
+| 成员、访客 | 无，只能查看和复制联系方式 | 无 |
+
+任何人都不能修改自己的角色，也不能停用或移除自己，所以团队里始终会有一位所有者。所有者和管理员可以调整自己的部门。
+
+## 安装
+
+<InstallCommand name="team-01" />
+
+安装后访问 `/team`，也可以在已有页面中引入 `Team01`。数据表格依赖会同时安装它的示例页 `app/data-table/page.tsx`，不需要时可以删除。
+
+## 用法
+
+```tsx
+"use client"
+
+import { Team01 } from "@/components/team-01/team-01"
+
+export default function TeamPage() {
+  return <Team01 currentUserId="u1001" seats={30} />
+}
+```
+
+不传数据时显示示例团队，操作只在页面里生效。
+
+### 接入自己的接口
+
+`onAction` 会收到每一次操作。返回最新的团队数据时，组件直接采用；不返回时，组件按这次操作更新已有数据。抛出的 `Error.message` 会显示在当前表单里，输入内容保留。
+
+```tsx
+"use client"
+
+import { Team01, type TeamAction, type TeamData } from "@/components/team-01/team-01"
+
+async function onAction(action: TeamAction): Promise<TeamData> {
+  const response = await fetch("/api/team", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(action),
+  })
+  if (!response.ok) throw new Error("操作失败，请刷新后重试")
+  return response.json()
+}
+
+export function Team({ team, userId }: { team: TeamData; userId: string }) {
+  return (
+    <Team01 defaultData={team} currentUserId={userId} seats={50} onAction={onAction} />
+  )
+}
+```
+
+邀请的 ID 通常由服务端生成，所以建议返回最新数据。不返回时，新邀请暂时用联系方式作为 ID。需要自己管理数据时，传 `data` 和 `onDataChange`。
+
+## API
+
+<PropsTable name="team-01" component="Team01" />
+
+### TeamData
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `departments` | `TeamDepartment[]` | 部门树，与[部门人员选择](/components/member-picker/)的部门数据相同 |
+| `members` | `TeamMember[]` | 成员的 ID、姓名、拼音、岗位、联系方式、部门、角色、状态和日期 |
+| `invites` | `TeamInvite[]` | 等待加入的邀请。`expired` 为 `true` 时表示已失效 |
+
+日期使用本地日期 `YYYY-MM-DD`，`lastActiveAt` 使用 `YYYY-MM-DD HH:mm`，省略时显示「从未登录」。
+
+### TeamAction
+
+| `type` | 其他字段 | 说明 |
+| --- | --- | --- |
+| `invite` | `contacts`、`role`、`departmentIds` | 邮箱已转成小写，手机号已去掉 +86 和分隔符 |
+| `resend`、`revoke` | `id` | 重新发送或撤回一条邀请 |
+| `update` | `ids`、`role?`、`departmentIds?`、`departmentMode?` | 只包含改动过的字段。`departmentMode` 为 `add` 时保留原部门 |
+| `suspend`、`restore` | `ids` | 停用或恢复 |
+| `remove` | `ids`、`handoverTo?` | `handoverTo` 是接手人的 ID |
+
+`labels` 可以部分覆盖文案，`labels.table`、`labels.select` 和 `labels.picker` 分别传给表格、下拉选择和部门人员选择。
+
+## 可访问性
+
+- 按 `/` 聚焦搜索框。成员姓名是按钮，可用键盘打开详情，关闭后焦点回到原处。
+- 操作结果和名单识别结果会播报给读屏。提交出错时，焦点回到需要修改的输入框。
+- 撤回邀请后，焦点留在邀请列表上。
+
+## 注意事项
+
+- 界面上的权限和席位限制只用于提示，服务端要按最新数据再校验一次。
+- 成员列表需要一次传入，适合几百人的团队。人数更多时，用[数据表格](/blocks/data-table-01/)的服务端模式自行接入。
+- 不需要交接时，把 `handover` 设为 `false`。
+
+## 文件结构
+
+| 文件 | 职责 |
+| --- | --- |
+| `page.tsx` / `team-01.tsx` | 安装页、汇总、切换成员与邀请、提交操作 |
+| `members.tsx` / `columns.tsx` | 筛选、分页、批量操作和表格列 |
+| `member-detail.tsx` | 成员详情、部门与角色表单 |
+| `invites.tsx` / `invite-form.tsx` | 待加入列表、邀请表单 |
+| `dialogs.tsx` / `parts.tsx` | 批量修改、停用、恢复与移除的对话框，共用字段 |
+| `team.ts` | 权限、席位、名单解析和数据更新的纯函数 |
+| `types.ts` / `config.ts` / `context.ts` | 类型、文案、共享状态 |
+| `sample.ts` | 示例团队 |

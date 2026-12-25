@@ -94,6 +94,7 @@ Blocks are split into three groups, the same as on the website.
 | --- | --- | --- |
 | Application | [AI assistant `agent-chat-01`](https://yiui.dev/blocks/agent-chat-01/) | Embedded and floating layouts showing reasoning summaries, tool calls (timing, grouping, auto-expand on failure with retry), sources, charts and change summaries, with a built-in streaming demo. |
 | Application | [Account Center `account-01`](https://yiui.dev/blocks/account-01/) | Profile, linked accounts, two-step verification, active sessions, data export and an account deletion cooling-off period. |
+| Application | [Team Members `team-01`](https://yiui.dev/blocks/team-01/) | Invite members, change departments and roles, suspend or remove with handover, with seat limits and bulk actions. |
 | Application | [Data table `data-table-01`](https://yiui.dev/blocks/data-table-01/) | Grid toolbar (search, status and owner dropdowns, column settings, density), sorting, column resizing, selection, cell editing with optimistic save, grid pagination and virtual scrolling; narrow screens switch to a card list. |
 | Application | [Orders `orders-01`](https://yiui.dev/blocks/orders-01/) | Filter orders by keyword, date, status and payment method, review payment and refund totals, and add notes, ship, refund or cancel an order. |
 | Application | [Theme Customizer `theme-customizer-01`](https://yiui.dev/blocks/theme-customizer-01/) | Color, radius, content width and appearance preferences with early restoration. |

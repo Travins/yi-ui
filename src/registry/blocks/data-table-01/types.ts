@@ -85,6 +85,8 @@ type DataTableLabels = {
 type DataTableHandle = {
   startEditing: (rowId: string, columnId: string) => void
   openDetails: (rowId: string) => void
+  /** 关闭详情，例如详情里的操作已经把这一行删除 */
+  closeDetails: () => void
 }
 type DataTableProps<T> = Omit<React.ComponentProps<"div">, "onChange"> & {
   apiRef?: React.Ref<DataTableHandle>

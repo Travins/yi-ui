@@ -58,7 +58,7 @@ export default function Page() {
 
 ### 行操作与主动编辑
 
-通过 `apiRef` 获取 `DataTableHandle`，调用 `startEditing(rowId, columnId)` 开始单元格编辑，调用 `openDetails(rowId)` 打开详情。桌面详情从右侧展开，手机从底部展开。
+通过 `apiRef` 获取 `DataTableHandle`，调用 `startEditing(rowId, columnId)` 开始单元格编辑，调用 `openDetails(rowId)` 打开详情，调用 `closeDetails()` 关闭详情。桌面详情从右侧展开，手机从底部展开。
 
 ```tsx
 import { DataTableRowActions } from "@/components/data-table-01/data-table-row-actions"

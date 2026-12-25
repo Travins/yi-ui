@@ -219,7 +219,7 @@ function MemberPicker({
             )}
           </>
         ) : (
-          <span className="truncate text-muted-foreground">
+          <span className="truncate text-muted-foreground in-data-[slot=grid-toolbar]:text-foreground">
             {waiting
               ? labels.loading
               : (placeholder ?? labels.placeholder(select))}
