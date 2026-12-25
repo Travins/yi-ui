@@ -154,7 +154,6 @@ function useDataTable<T>({
       )
     },
     openDetails: setDetailId,
-    closeDetails: () => setDetailId(null),
   }))
   const [desktop, setDesktop] = React.useState(false)
   React.useEffect(() => {
