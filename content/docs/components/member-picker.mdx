@@ -1,0 +1,179 @@
+---
+title: 部门人员选择
+titleEn: Member Picker
+description: 按部门逐级选择成员或部门，适合审批人、抄送、任务分派和可见范围。
+group: input
+status: new
+---
+
+<ComponentPreview name="member-picker-demo" />
+
+## 安装
+
+<InstallCommand name="member-picker" />
+
+## 用法
+
+```tsx title="components/approver-field.tsx"
+"use client"
+
+import {
+  MemberPicker,
+  type MemberPickerData,
+} from "@/components/ui/member-picker/member-picker"
+
+const organization: MemberPickerData = {
+  departments: [
+    {
+      id: "company",
+      name: "云岭科技",
+      children: [
+        { id: "product", name: "产品部", pinyin: "chan pin bu" },
+        { id: "rd", name: "研发中心", pinyin: "yan fa zhong xin" },
+      ],
+    },
+  ],
+  members: [
+    {
+      id: "u1002",
+      name: "林晓",
+      pinyin: "lin xiao",
+      title: "产品负责人",
+      departmentIds: ["product"],
+    },
+    {
+      id: "u1008",
+      name: "陈默",
+      pinyin: "chen mo",
+      title: "研发负责人",
+      departmentIds: ["rd"],
+    },
+  ],
+}
+
+export function ApproverField() {
+  return <MemberPicker data={organization} label="审批人" name="approver" />
+}
+```
+
+部门用 `children` 嵌套，成员是一个平铺的数组，用 `departmentIds` 指明所在部门。兼任多个部门的人写多个 ID，人数只算一次。没有部门的人显示在最外层。
+
+值是 ID：单选为 `string | null`，`multiple` 时为 `string[]`，顺序就是勾选的顺序。
+
+## 示例
+
+### 审批与抄送
+
+`MemberPicker` 是一条方条字段，点开后选择。单选点一下就完成，多选可以勾整个部门。`max` 限制人数，会超出上限的成员和部门不能再勾。`error` 按当前值计算，选好后错误会消失。
+
+<ComponentPreview name="member-picker-form-demo" />
+
+### 选择部门
+
+`select="department"` 改为选部门，这时可以不传 `members`。选中上级就包含了全部下级，值里只保留上级的 ID。
+
+<ComponentPreview name="member-picker-department-demo" />
+
+### 按需加载
+
+`data` 也可以是返回 Promise 的函数，第一次打开或需要显示已有的值时才调用。加载失败会显示重试按钮。`fallbackNames` 提供名称，用在数据还没到、或成员已经离职的时候。
+
+成员设了 `disabled` 就不能勾选，已经选中的也不能移除，「全选」和「清空」会跳过他。
+
+<ComponentPreview name="member-picker-lazy-demo" />
+
+### 放进页面或对话框
+
+首个示例直接用了 `MemberPickerPanel`。它没有外框，默认高 24rem，可用 `className` 调整。面板宽于 32rem 时已选栏在右侧，窄于 32rem 时变成顶部的一行。
+
+```tsx
+<MemberPickerPanel
+  data={organization}
+  multiple
+  value={members}
+  onValueChange={setMembers}
+  className="h-84"
+/>
+```
+
+## API
+
+### MemberPicker
+
+<PropsTable name="member-picker" component="MemberPicker" />
+
+### MemberPickerPanel
+
+接受 `data`、`select`、`multiple`、`value`、`defaultValue`、`onValueChange`、`max`、`fallbackNames`、`labels`，其余属性传给根元素。
+
+### MemberPickerDepartment
+
+| 字段       | 类型                       | 说明                                       |
+| ---------- | -------------------------- | ------------------------------------------ |
+| `id`       | `string`                   | 部门 ID，在所有部门中唯一                  |
+| `name`     | `string`                   | 部门名称                                   |
+| `pinyin`   | `string`                   | 音节用空格隔开的全拼，用于拼音和首字母搜索 |
+| `children` | `MemberPickerDepartment[]` | 下级部门                                   |
+| `disabled` | `boolean`                  | 选部门时不能选中它，仍可进入下级           |
+
+### MemberPickerMember
+
+| 字段            | 类型       | 说明                                       |
+| --------------- | ---------- | ------------------------------------------ |
+| `id`            | `string`   | 成员 ID，在所有成员中唯一                  |
+| `name`          | `string`   | 姓名                                       |
+| `departmentIds` | `string[]` | 所在部门的 ID                              |
+| `pinyin`        | `string`   | 音节用空格隔开的全拼，用于拼音和首字母搜索 |
+| `title`         | `string`   | 岗位等说明                                 |
+| `avatar`        | `string`   | 头像地址，不传时显示姓氏或首字母           |
+| `keywords`      | `string[]` | 额外的搜索词，如工号、手机尾号             |
+| `disabled`      | `boolean`  | 不能勾选，已经选中的也不能移除             |
+
+### 其他导出
+
+- `memberPickerTriggerVariants({ size })`：触发条的样式类。
+- 类型 `MemberPickerData`、`MemberPickerSource`、`MemberPickerSelect`、`MemberPickerLabels`、`MemberPickerProps`、`MemberPickerPanelProps`。
+
+`labels` 可以部分覆盖文案。选人和选部门措辞不同的几项（`title`、`placeholder`、`search`、`summary`）是函数，会收到当前的 `select`。
+
+### data-slot
+
+| 标记                            | 元素                 |
+| ------------------------------- | -------------------- |
+| `member-picker`                 | 字段                 |
+| `member-picker-trigger`         | 触发条               |
+| `member-picker-panel`           | 选择面板             |
+| `member-picker-selected`        | 已选栏               |
+| `member-picker-selected-item`   | 已选的一项           |
+| `member-picker-browser`         | 浏览区               |
+| `member-picker-search-field`    | 搜索栏               |
+| `member-picker-search`          | 搜索框               |
+| `member-picker-nav`             | 面包屑导航           |
+| `member-picker-path`            | 面包屑的列表         |
+| `member-picker-list`            | 当前部门或搜索结果   |
+| `member-picker-row`             | 一个部门或成员       |
+| `member-picker-all`             | 全选本部门           |
+| `member-picker-avatar`          | 头像                 |
+| `member-picker-department-icon` | 部门图标             |
+| `member-picker-check`           | 勾选标记             |
+| `member-picker-notice`          | 加载、失败与空结果   |
+| `member-picker-announcer`       | 错误信息的读屏播报区 |
+
+## 可访问性
+
+- 桌面上打开后焦点在搜索框。按下方向键进入列表，上下键换行，Home 和 End 到首尾，空格勾选。
+- 右方向键进入部门，左方向键返回上级，焦点会回到刚才的部门。
+- 搜索时按 Enter 选择第一个结果，没有匹配的人时会是部门。按 Esc 先清空关键词，再按一次关闭。用输入法组词时，这些按键交给输入法。
+- 列表只占一个 Tab 停靠点，勾选和进入部门是两个按钮。
+- 已选数量、搜索结果数量和错误信息会播报给读屏。
+
+## 注意事项
+
+- 拼音要由数据提供，组件不内置拼音库。不传 `pinyin` 时仍可按汉字和 `keywords` 搜索。
+- 选人时勾选部门，得到的是当时这个部门里每个人的 ID，之后入职的人不会自动加入。要跟随部门变化，用 `select="department"` 保存部门 ID。
+- 搜索在本地进行，需要一次拿到全部部门和成员。暂不支持逐级请求和服务端搜索。
+- 部门 ID 和成员 ID 可以相同，两者分开存放。
+
+## 源码
+
+<ComponentSource name="member-picker" />

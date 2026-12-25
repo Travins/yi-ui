@@ -3980,6 +3980,100 @@
       }
     },
     {
+      "name": "member-picker",
+      "type": "registry:ui",
+      "title": "部门人员选择",
+      "description": "按部门逐级选择成员或部门，支持拼音搜索、整个部门勾选、人数上限和触屏底部面板。",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "popover",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/member-picker/member-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/member-picker/member-picker.tsx"
+        },
+        {
+          "path": "src/registry/ui/member-picker/panel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/member-picker/panel.tsx"
+        },
+        {
+          "path": "src/registry/ui/member-picker/browser.tsx",
+          "type": "registry:ui",
+          "target": "@ui/member-picker/browser.tsx"
+        },
+        {
+          "path": "src/registry/ui/member-picker/path-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/member-picker/path-bar.tsx"
+        },
+        {
+          "path": "src/registry/ui/member-picker/rows.tsx",
+          "type": "registry:ui",
+          "target": "@ui/member-picker/rows.tsx"
+        },
+        {
+          "path": "src/registry/ui/member-picker/search-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/member-picker/search-field.tsx"
+        },
+        {
+          "path": "src/registry/ui/member-picker/selected.tsx",
+          "type": "registry:ui",
+          "target": "@ui/member-picker/selected.tsx"
+        },
+        {
+          "path": "src/registry/ui/member-picker/parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/member-picker/parts.tsx"
+        },
+        {
+          "path": "src/registry/ui/member-picker/use-org-index.ts",
+          "type": "registry:ui",
+          "target": "@ui/member-picker/use-org-index.ts"
+        },
+        {
+          "path": "src/registry/ui/member-picker/org.ts",
+          "type": "registry:ui",
+          "target": "@ui/member-picker/org.ts"
+        },
+        {
+          "path": "src/registry/ui/member-picker/config.ts",
+          "type": "registry:ui",
+          "target": "@ui/member-picker/config.ts"
+        },
+        {
+          "path": "src/registry/ui/member-picker/types.ts",
+          "type": "registry:ui",
+          "target": "@ui/member-picker/types.ts"
+        },
+        {
+          "path": "src/registry/hooks/use-controllable-state.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-controllable-state.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-edge": "var(--edge)"
+        },
+        "light": {
+          "edge": "color-mix(in oklch, var(--foreground) 12%, transparent)"
+        },
+        "dark": {
+          "edge": "color-mix(in oklch, var(--foreground) 18%, transparent)"
+        }
+      }
+    },
+    {
       "name": "color",
       "type": "registry:lib",
       "title": "颜色计算",

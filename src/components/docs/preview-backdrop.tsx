@@ -12,6 +12,7 @@ const BACKDROPS: Record<string, "dots" | "grid"> = {
   "bar-field": "dots",
   "bar-select": "dots",
   "bar-date-range": "dots",
+  "member-picker": "dots",
   "grid-toolbar": "dots",
   "context-panel": "dots",
   "grid-pagination": "dots",
