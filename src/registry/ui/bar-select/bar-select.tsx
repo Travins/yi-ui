@@ -312,7 +312,9 @@ function BarSelect(props: BarSelectProps) {
           className={cn(
             barSelectVariants({ size }),
             "relative",
-            error ? "border-destructive" : "border-edge hover:bg-muted",
+            error
+              ? "border-destructive ring-3 ring-destructive/20 dark:border-destructive/50 dark:ring-destructive/40"
+              : "border-edge hover:bg-muted",
             disabled && "opacity-50",
             // 展开时标签和值作为一个整体铺底色，不只亮触发键那一段
             "has-[[data-slot=combobox-trigger][aria-expanded=true]]:bg-muted in-data-[slot=grid-toolbar]:has-[[data-slot=combobox-trigger][aria-expanded=true]]:bg-muted",
@@ -385,8 +387,9 @@ function BarSelect(props: BarSelectProps) {
             className={cn(
               // 底色由外框统一绘制，触发键保留独立的键盘焦点环。
               "h-auto min-w-0 flex-1 justify-between self-stretch rounded-none bg-transparent! font-normal focus-visible:ring-inset",
+              // 错误红框由外框统一绘制，连同标签一起包住
               error &&
-                "focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-ring/50 focus-visible:outline-solid",
+                "focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-ring/50 focus-visible:outline-solid aria-invalid:border-transparent aria-invalid:ring-0 dark:aria-invalid:border-transparent",
               multiple && display === "chips" && selected.length && "flex-none",
             )}
           >

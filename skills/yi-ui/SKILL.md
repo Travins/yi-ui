@@ -64,6 +64,7 @@ https://yiui.dev/md/pages/<条目>.md
 - **方条日期选择输入无效时值是 `null`。** `bar-date` 的值是 `YYYY-MM-DD` 字符串，不是 `Date`。生日用 `startView="year"` 和 `presets={[]}`；周末、节假日用 `disabledDate` 禁用，手输也会校验。
 - **部门人员选择的值是 ID。** `member-picker` 选人时勾整个部门，存下的是当时每个人的 ID。要让新入职的人自动生效，用 `select="department"` 存部门 ID。拼音搜索需要在数据里提供 `pinyin`，音节用空格隔开。
 - **审批流程不用传节点状态。** `approval-flow` 从人员的 `status` 算出节点状态。`availableActions` 只看流程，不代替权限校验；正式环境由服务端推进，提交后换上接口返回的 `nodes`。
+- **报销审批页自己不存单据。** `expense-01` 的 `onSubmit` 和 `onAction` 完成后，要把服务端返回的单据传回 `claim`，界面才会进入下一步。金额是整数分。`sample-service.ts` 和页面里的身份切换只供演示，接入时换掉；合计、审批人和权限由服务端计算。
 - **地址识别的结果要先判断再填。** `address-parser` 没识别到的项是空串或空数组，直接赋值会清掉已填内容。地区数据用 `regions` 传入，`region.at(-1).code` 可作为 `region-picker` 的值；只识别到市时要让用户补选区县。
 - **随表单提交用 `name`。** 提交的是不带格式的原始值，支持 `form` 和表单重置。
 - **排成工具栏用 `grid-toolbar`。** 方条文本框、方条下拉、分段选择、颜色选择、数量选择、金额、手机号、证件号放进 `GridToolbarItem` 后，会自动去掉外框铺满整格，不要手动改边框。格子默认按内容定宽，要占满剩余宽度时传 `grow`，并给 `min-w-*`。行高由 `GridToolbar` 的 `size` 决定，控件自己的 `size` 在格子里不起作用。其他控件放进去之前先实测。

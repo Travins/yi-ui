@@ -113,6 +113,7 @@ Blocks are split into three groups, the same as on the website.
 | Forms & Flows | [Checkout `checkout-01`](https://yiui.dev/blocks/checkout-01/) | Address, shipping, invoice, payment and order completion, with a mobile store ordering demo. |
 | Page | [Console shell `app-shell-01`](https://yiui.dev/pages/app-shell-01/) | Fixed header, collapsible nav, workspace sidebar and AI assistant, with example pages full of stat cards and charts; the list page reuses the data table block. |
 | Page | [Orders Console `orders-console-01`](https://yiui.dev/pages/orders-console-01/) | Look up and manage orders inside the console shell, with a dedicated service for queries and actions. |
+| Page | [Expense Claim `expense-01`](https://yiui.dev/pages/expense-01/) | Fill in an expense claim, approve it step by step, return it for changes and resubmit. Totals show uppercase RMB, and the approval steps follow the department and amount. |
 
 ## Color themes
 

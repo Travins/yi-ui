@@ -1,0 +1,175 @@
+---
+title: 报销审批
+titleEn: Expense Claim
+description: 一张费用报销单走完填写、审批、退回修改和重新提交，审批流程随部门和金额变化。
+status: new
+---
+
+<BlockViewer name="expense-01" />
+
+## 功能说明
+
+示例里已经填好三笔费用，可以直接提交。提交后顶部会出现「当前身份」，切换到审批人就能同意、拒绝、转交、加签或退回，一个人走完整个流程。
+
+- **费用明细。** 一笔一行，点铅笔在原位展开修改。按 Enter 保存，也可以连续记多笔。底部的合计同时显示人民币大写。
+- **审批流程。** 右侧按归属部门和金额列出接下来要经过谁。把合计改到 5,000 元以上，会多出一级总经理审批。
+- **退回修改。** 退回给报销人后，顶部显示退回的人和原因。报销人在原单上修改，附上说明重新提交，流程记成「第 2 轮」。金额变了，后面的审批人也会重新计算。
+- **结束以后。** 通过后可以再填一张；被拒绝或撤销时，可以带着原来的内容重新填写。
+
+演示提示：报销事由含「失败」，或审批意见填「失败」，可以看到提交出错的样子，已填的内容会保留。
+
+### 用到的组件
+
+| 组件                                                                              | 用途                     |
+| --------------------------------------------------------------------------------- | ------------------------ |
+| [审批流程](/components/approval-flow/)                                            | 流程展示和审批操作       |
+| [部门人员选择](/components/member-picker/)                                        | 归属部门、抄送、转交加签 |
+| [金额输入](/components/amount-input/)、[中文数字](/components/chinese-number/)    | 费用金额、合计的大写     |
+| [方条日期选择](/components/bar-date/)、[方条下拉选择](/components/bar-select/) 等 | 费用日期、类型和说明     |
+| [文件上传](/components/file-upload/)                                              | 票据附件，手机上可以拍照 |
+
+## 安装
+
+<InstallCommand name="expense-01" />
+
+安装后打开 `/expense`。页面不带导航，可以把 `Expense01` 放进自己的布局，或放进[企业控制台布局](/pages/app-shell-01/)。
+
+### 文件结构
+
+| 安装路径                                  | 用途                                     |
+| ----------------------------------------- | ---------------------------------------- |
+| `app/expense/page.tsx`                    | 页面入口，含示例用的身份切换             |
+| `components/expense-01/expense-01.tsx`    | 报销单组件 `Expense01`                   |
+| `components/expense-01/editor.tsx`        | 填写和修改                               |
+| `components/expense-01/view.tsx`          | 查看和审批                               |
+| `components/expense-01/sample-service.ts` | 示例的通讯录、审批规则和接口，接入时换掉 |
+| `components/expense-01/config.ts`         | 费用类型、文案和金额格式                 |
+
+## 接入自己的接口
+
+`Expense01` 不保存单据。没有 `claim` 时是填写新的一张；提交成功后把服务端返回的单据传给 `claim`，界面就会切到审批。
+
+```tsx title="components/expense-detail.tsx"
+"use client"
+
+import * as React from "react"
+import {
+  Expense01,
+  type ExpenseClaim,
+} from "@/components/expense-01/expense-01"
+import type { MemberPickerData } from "@/components/ui/member-picker/member-picker"
+
+async function post(url: string, body: BodyInit, message: string) {
+  const response = await fetch(url, { method: "POST", body }).catch(() => null)
+  if (!response?.ok) throw new Error(message)
+  return (await response.json()) as ExpenseClaim
+}
+
+export function ExpenseDetail({
+  userId,
+  initial,
+  members,
+}: {
+  userId: string
+  initial: ExpenseClaim | null
+  members: MemberPickerData
+}) {
+  const [claim, setClaim] = React.useState(initial)
+  return (
+    <Expense01
+      currentUserId={userId}
+      claim={claim}
+      members={members}
+      onSubmit={async ({ files, ...submission }) => {
+        const body = new FormData()
+        body.append("data", JSON.stringify(submission))
+        files.forEach((file) => body.append("files", file))
+        const url = claim ? `/api/expenses/${claim.id}` : "/api/expenses"
+        setClaim(await post(url, body, "提交失败，请重试"))
+      }}
+      onAction={async (action) => {
+        if (!claim) return
+        const url = `/api/expenses/${claim.id}/actions`
+        setClaim(await post(url, JSON.stringify(action), "操作失败，请重试"))
+      }}
+    />
+  )
+}
+```
+
+1. **提交。** `submission` 带有事由、部门、明细、抄送人、合计和 `files`。`attachments` 是已经上传过、这次仍保留的票据，`files` 是新选的文件。重新提交走同一个回调，`comment` 是报销人填的说明。
+2. **审批。** `action` 的格式见[审批流程](/components/approval-flow/#approvalaction)。服务端推进流程后，返回带有最新 `nodes` 的单据。
+3. **金额。** 一律用整数分，例如 12.34 元是 `1234`。
+4. **流程预览。** `planFlow` 按填写的内容返回接下来的节点，只用于预览。不传就不显示，实际流程以返回的 `nodes` 为准。
+
+合计、审批人和操作权限都要由服务端重新计算和校验，不能信任页面传来的值。
+
+## API
+
+### Expense01
+
+| 属性                | 类型                                    | 说明                                                 |
+| ------------------- | --------------------------------------- | ---------------------------------------------------- |
+| `currentUserId`     | `string`                                | 必填，当前登录的人                                   |
+| `members`           | `MemberPickerSource`                    | 必填，通讯录数据，或返回它的加载函数                 |
+| `onSubmit`          | `(submission) => Promise<void>`         | 必填，提交或重新提交                                 |
+| `onAction`          | `(action) => Promise<void>`             | 必填，审批、催办和撤销                               |
+| `claim`             | `ExpenseClaim \| null`                  | 正在查看的报销单，默认 `null`，即填写新的一张        |
+| `defaultDraft`      | `Partial<ExpenseDraft>`                 | 新建时预先填好的内容，只在开始填写时读取             |
+| `categories`        | `{ value: string; label: string }[]`    | 费用类型，默认交通、住宿、餐饮、招待、办公用品和其他 |
+| `planFlow`          | `(draft, totalCents) => ApprovalNode[]` | 按填写的内容预览审批节点，不含发起人                 |
+| `requireAttachment` | `boolean`                               | 必须上传票据才能提交，默认 `true`                    |
+| `today`             | `string`                                | 费用日期不能晚于这一天，默认取设备的本地日期         |
+| `onCreate`          | `(draft?) => void`                      | 流程结束后新建一张。不传时不显示按钮                 |
+| `labels`            | `Partial<ExpenseLabels>`                | 覆盖默认文案                                         |
+
+两个异步回调抛出 `Error` 时，界面显示它的 `message`，已填内容保留。
+
+### ExpenseClaim
+
+| 字段             | 类型                           | 说明                                   |
+| ---------------- | ------------------------------ | -------------------------------------- |
+| `id`             | `string`                       | 单据 ID                                |
+| `number`         | `string`                       | 单号，原样显示                         |
+| `createdAt`      | `string`                       | 提交时间，原样显示                     |
+| `applicant`      | `{ id: string; name: string }` | 报销人                                 |
+| `departmentName` | `string`                       | 归属部门的名称                         |
+| `nodes`          | `ApprovalNode[]`               | 审批节点，单据状态由它算出             |
+| `reason`         | `string`                       | 报销事由                               |
+| `departmentId`   | `string \| null`               | 归属部门的 ID                          |
+| `items`          | `ExpenseItem[]`                | 费用明细                               |
+| `attachments`    | `ExpenseAttachment[]`          | 票据：`id`、`name`、`size`，可选 `url` |
+| `copyTo`         | `string[]`                     | 抄送人的 ID                            |
+
+后五项合起来就是 `ExpenseDraft`。`ExpenseItem` 是 `{ id, date, category, description, amountCents }`，日期为本地 `YYYY-MM-DD`。
+
+### data-slot
+
+| 标记                     | 元素                               |
+| ------------------------ | ---------------------------------- |
+| `expense-01`             | 整张单据，`data-status` 是当前状态 |
+| `expense-01-header`      | 抬头                               |
+| `expense-01-status`      | 状态文字                           |
+| `expense-01-returned`    | 退回原因                           |
+| `expense-01-items`       | 费用明细                           |
+| `expense-01-item-form`   | 正在编辑的一笔                     |
+| `expense-01-total`       | 合计                               |
+| `expense-01-attachments` | 已上传的票据                       |
+| `expense-01-bar`         | 窄容器底部的提交栏                 |
+
+## 可访问性
+
+- 展开一笔费用后，焦点进入日期。保存或取消后，焦点回到这一笔的修改按钮。按 Esc 可以收起。
+- 提交时没填完，焦点移到第一个要补的地方，并显示原因。
+- 提交成功后，焦点移到单据标题，状态变化会播报给读屏。
+
+## 注意事项
+
+- 正在编辑的一笔没有保存时，不能提交整张报销单，避免漏记。
+- 只有发起节点待处理时才能修改内容。审批中想修改，先让审批人退回，或撤销后重新填写。
+- 刷新页面会丢失没提交的内容，示例也不保存数据。需要草稿时，把内容存到自己的接口，再用 `defaultDraft` 传回来。
+- 只支持人民币，不含借款冲销和按人数计算的补贴。
+
+## 源码
+
+<ComponentSource name="expense-01" />

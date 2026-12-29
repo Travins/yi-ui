@@ -258,6 +258,7 @@ export const registryViews: Record<string, LazyExoticComponent<ComponentType>> =
   "auth-08": lazy(() => import("./blocks/auth-08/demo")),
   "checkout-01": lazy(() => import("./blocks/checkout-01/demo")),
   "data-table-01": lazy(() => import("./blocks/data-table-01/demo")),
+  "expense-01": lazy(() => import("./pages/expense-01/demo")),
   "orders-01": lazy(() => import("./blocks/orders-01/demo")),
   "orders-console-01": lazy(() => import("./pages/orders-console-01/demo")),
   "settings-01": lazy(() => import("./blocks/settings-01/demo")),

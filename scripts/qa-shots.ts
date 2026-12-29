@@ -9,11 +9,12 @@
  * 输出：.qa/<时间戳>/index.html（含所有截图与检查结果）。
  * Chrome 由 scripts/lib/chrome.ts 自动查找，可用 CHROME_PATH 覆盖。
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, writeFileSync } from "node:fs"
 import { exec } from "node:child_process"
 import { join, resolve } from "node:path"
 import { chromium, type Browser, type Page } from "playwright-core"
 
+import { getRegistryItem } from "../src/components/docs/registry-items"
 import { chromePath } from "./lib/chrome"
 import { startNextServer } from "./lib/next-server"
 
@@ -156,9 +157,7 @@ async function main() {
           issues,
           name,
         )
-        const title = JSON.parse(
-          readFileSync("registry.json", "utf8"),
-        ).items.find((item: { name: string }) => item.name === name).title
+        const { title } = getRegistryItem(name)
         const frame = page.getByTitle(`${title} 预览`, { exact: true })
         await frame.scrollIntoViewIfNeeded()
         await page.waitForTimeout(1200)

@@ -3928,6 +3928,121 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "expense-01",
+      "title": "报销审批 · Expense Claim",
+      "description": "一张费用报销单走完填写、审批、退回修改和重新提交：费用逐笔记录，合计带人民币大写，审批流程随部门和金额变化。 Expense claim / reimbursement form page with line items, receipts upload and a multi-step approval workflow.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "https://yiui.dev/r/approval-flow.json",
+        "https://yiui.dev/r/member-picker.json",
+        "https://yiui.dev/r/amount-input.json",
+        "https://yiui.dev/r/bar-field.json",
+        "https://yiui.dev/r/bar-select.json",
+        "https://yiui.dev/r/bar-date.json",
+        "https://yiui.dev/r/bar-date-range.json",
+        "https://yiui.dev/r/file-upload.json",
+        "https://yiui.dev/r/chinese-number.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/pages/expense-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/expense/page.tsx"
+        },
+        {
+          "path": "src/registry/pages/expense-01/expense-01.tsx",
+          "type": "registry:component",
+          "target": "@components/expense-01/expense-01.tsx"
+        },
+        {
+          "path": "src/registry/pages/expense-01/editor.tsx",
+          "type": "registry:component",
+          "target": "@components/expense-01/editor.tsx"
+        },
+        {
+          "path": "src/registry/pages/expense-01/view.tsx",
+          "type": "registry:component",
+          "target": "@components/expense-01/view.tsx"
+        },
+        {
+          "path": "src/registry/pages/expense-01/items.tsx",
+          "type": "registry:component",
+          "target": "@components/expense-01/items.tsx"
+        },
+        {
+          "path": "src/registry/pages/expense-01/item-form.tsx",
+          "type": "registry:component",
+          "target": "@components/expense-01/item-form.tsx"
+        },
+        {
+          "path": "src/registry/pages/expense-01/attachments.tsx",
+          "type": "registry:component",
+          "target": "@components/expense-01/attachments.tsx"
+        },
+        {
+          "path": "src/registry/pages/expense-01/parts.tsx",
+          "type": "registry:component",
+          "target": "@components/expense-01/parts.tsx"
+        },
+        {
+          "path": "src/registry/pages/expense-01/claim.ts",
+          "type": "registry:component",
+          "target": "@components/expense-01/claim.ts"
+        },
+        {
+          "path": "src/registry/pages/expense-01/config.ts",
+          "type": "registry:component",
+          "target": "@components/expense-01/config.ts"
+        },
+        {
+          "path": "src/registry/pages/expense-01/types.ts",
+          "type": "registry:component",
+          "target": "@components/expense-01/types.ts"
+        },
+        {
+          "path": "src/registry/pages/expense-01/sample-service.ts",
+          "type": "registry:component",
+          "target": "@components/expense-01/sample-service.ts"
+        },
+        {
+          "path": "src/registry/hooks/use-now.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-now.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-edge": "var(--edge)"
+        },
+        "light": {
+          "edge": "color-mix(in oklch, var(--foreground) 12%, transparent)",
+          "flow-green": "oklch(0.62 0.16 150)",
+          "flow-amber": "oklch(0.7 0.16 70)",
+          "flow-blue": "oklch(0.56 0.2 258)",
+          "flow-rose": "oklch(0.62 0.21 5)",
+          "flow-violet": "oklch(0.56 0.22 292)",
+          "flow-cyan": "oklch(0.66 0.12 215)"
+        },
+        "dark": {
+          "edge": "color-mix(in oklch, var(--foreground) 18%, transparent)",
+          "flow-green": "oklch(0.77 0.17 152)",
+          "flow-amber": "oklch(0.82 0.15 82)",
+          "flow-blue": "oklch(0.72 0.15 255)",
+          "flow-rose": "oklch(0.74 0.16 8)",
+          "flow-violet": "oklch(0.74 0.15 295)",
+          "flow-cyan": "oklch(0.82 0.11 208)"
+        }
+      },
+      "meta": {
+        "iframeHeight": "880px"
+      },
+      "type": "registry:page"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "bar-field",
       "title": "方条文本框 · Bar Field",
       "description": "方条系列基础文本框，支持标签、图标、后缀和错误提示。 Text input field with inline label, icon, suffix and error message.",

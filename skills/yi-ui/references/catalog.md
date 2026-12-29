@@ -128,3 +128,4 @@
 | --- | --- | --- |
 | [app-shell-01](https://yiui.dev/md/pages/app-shell-01.md) | 企业控制台布局 | 提炼自企业监控平台的控制台外壳：固定顶栏、可折叠一级导航、二级工作区侧栏、独立滚动主区域，窄屏变抽屉，并预留右侧 aside 插槽（可放 AI 助手面板）。 |
 | [orders-console-01](https://yiui.dev/md/pages/orders-console-01.md) | 订单工作台 | 在控制台中查询订单、核对收退款汇总，并处理发货、退款、取消和备注。 |
+| [expense-01](https://yiui.dev/md/pages/expense-01.md) | 报销审批 | 一张费用报销单走完填写、审批、退回修改和重新提交，审批流程随部门和金额变化。 |
