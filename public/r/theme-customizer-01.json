@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme-customizer-01",
-  "title": "主题定制面板",
-  "description": "即时调整主题色、圆角、内容宽度与亮暗，支持局部预览和首帧恢复。",
+  "title": "主题定制面板 · Theme Customizer",
+  "description": "即时调整主题色、圆角、内容宽度与亮暗，支持局部预览和首帧恢复。 Theme customizer for colors, radius, content width and dark mode.",
   "dependencies": [
     "next-themes",
     "lucide-react"

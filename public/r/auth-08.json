@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "auth-08",
-  "title": "邮箱免密登录",
-  "description": "只填邮箱的免密登录：发送登录链接后可一键打开对应网页邮箱，或输入邮件里的验证码，支持后缀补全与重发倒计时。",
+  "title": "邮箱免密登录 · Magic Link",
+  "description": "只填邮箱的免密登录：发送登录链接后可一键打开对应网页邮箱，或输入邮件里的验证码，支持后缀补全与重发倒计时。 Passwordless login page with an email magic link or one-time code.",
   "dependencies": [
     "lucide-react",
     "motion",

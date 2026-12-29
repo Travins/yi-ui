@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "timeline",
-  "title": "时间线",
-  "description": "可组合的时间线原语，支持经历、活动流、项目进度、水平路线图与交替更新日志。",
+  "title": "时间线 · Timeline",
+  "description": "可组合的时间线原语，支持经历、活动流、项目进度、水平路线图与交替更新日志。 Timeline for work experience, activity feeds, roadmaps and changelogs.",
   "dependencies": [
     "class-variance-authority"
   ],

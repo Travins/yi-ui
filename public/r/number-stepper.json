@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "number-stepper",
-  "title": "数量选择",
-  "description": "方条数量选择：− 数字 +，支持长按步进、范围约束和异步提交，保存失败自动回滚。",
+  "title": "数量选择 · Number Stepper",
+  "description": "方条数量选择：− 数字 +，支持长按步进、范围约束和异步提交，保存失败自动回滚。 Quantity stepper / number input with plus and minus buttons.",
   "dependencies": [
     "@base-ui/react",
     "class-variance-authority",

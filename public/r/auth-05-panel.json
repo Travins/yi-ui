@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "auth-05-panel",
-  "title": "Passkey 与多因素验证（面板）",
-  "description": "auth-05 的验证内容部分（Auth05Panel）：没有页面外壳和示例页，可嵌进已有的登录布局。",
+  "title": "Passkey 与多因素验证（面板） · Passkey & MFA Panel",
+  "description": "auth-05 的验证内容部分（Auth05Panel）：没有页面外壳和示例页，可嵌进已有的登录布局。 Embeddable two-factor (2FA / MFA) verification panel without the page shell.",
   "dependencies": [
     "motion",
     "lucide-react"

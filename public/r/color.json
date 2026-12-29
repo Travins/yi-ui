@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "color",
-  "title": "颜色计算",
-  "description": "零依赖 HEX、RGB、HSV 与 HSL 颜色转换。",
+  "title": "颜色计算 · Color Utilities",
+  "description": "零依赖 HEX、RGB、HSV 与 HSL 颜色转换。 Color conversion utilities for HEX, RGB, HSV and HSL.",
   "files": [
     {
       "path": "src/registry/lib/color.ts",

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "auth-06",
-  "title": "注册向导",
-  "description": "多步注册：账号、资料、实名（可跳过）三步，左侧步骤栏可回退，前后切换保留已填值，最后统一提交。",
+  "title": "注册向导 · Sign-up Wizard",
+  "description": "多步注册：账号、资料、实名（可跳过）三步，左侧步骤栏可回退，前后切换保留已填值，最后统一提交。 Multi-step sign up wizard for registration and onboarding.",
   "dependencies": [
     "lucide-react",
     "motion",

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "palette-editor",
-  "title": "配色编辑器",
-  "description": "编辑有序配色，提供色觉模拟与可区分性提示。",
+  "title": "配色编辑器 · Palette Editor",
+  "description": "编辑有序配色，提供色觉模拟与可区分性提示。 Color palette editor with color blindness checks.",
   "dependencies": [
     "lucide-react"
   ],

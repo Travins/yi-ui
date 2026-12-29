@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "glyph-field",
-  "title": "字符矩阵",
-  "description": "由主题色字符组成的自适应画布背景，支持混合色调、渐隐遮罩、中心内容与离屏暂停。",
+  "title": "字符矩阵 · Glyph Field",
+  "description": "由主题色字符组成的自适应画布背景，支持混合色调、渐隐遮罩、中心内容与离屏暂停。 ASCII character canvas background in theme colors.",
   "dependencies": [
     "class-variance-authority"
   ],

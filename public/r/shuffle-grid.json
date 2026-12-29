@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "shuffle-grid",
-  "title": "动态格",
-  "description": "方格里的内容随机出现、换位、点亮，支持分类胶囊切换、首字母头像、纯色像素块与离屏暂停。",
+  "title": "动态格 · Shuffle Grid",
+  "description": "方格里的内容随机出现、换位、点亮，支持分类胶囊切换、首字母头像、纯色像素块与离屏暂停。 Animated grid of logos or avatars that shuffle, swap and light up.",
   "dependencies": [
     "motion"
   ],

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "text-animate",
-  "title": "文字动效",
-  "description": "关键词轮换、分字显现、乱码解码与高亮扫过，支持中文与渐进增强。",
+  "title": "文字动效 · Text Animate",
+  "description": "关键词轮换、分字显现、乱码解码与高亮扫过，支持中文与渐进增强。 Text animation: word rotate, split text reveal, scramble decode and highlight.",
   "dependencies": [
     "motion",
     "class-variance-authority"

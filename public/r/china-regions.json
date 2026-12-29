@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "china-regions",
-  "title": "全国行政区划",
-  "description": "全国省、市、区县三级行政区划数据，取自国家地名信息库：6 位国标代码、官方全称和校对过的地名拼音，直辖市照官方为两级。纯数据，可替换为自己的版本。",
+  "title": "全国行政区划 · China Regions",
+  "description": "全国省、市、区县三级行政区划数据，取自国家地名信息库：6 位国标代码、官方全称和校对过的地名拼音，直辖市照官方为两级。纯数据，可替换为自己的版本。 China province, city and district data (administrative divisions).",
   "files": [
     {
       "path": "src/registry/lib/china-regions.ts",

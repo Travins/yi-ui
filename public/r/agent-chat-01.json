@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "agent-chat-01",
-  "title": "AI 助手面板",
-  "description": "从企业监控平台提炼的 AI 助手：嵌入与浮动布局切换，Trace 展示分析摘要、工具调用与来源，内置流式演示。",
+  "title": "AI 助手面板 · AI Assistant Panel",
+  "description": "从企业监控平台提炼的 AI 助手：嵌入与浮动布局切换，Trace 展示分析摘要、工具调用与来源，内置流式演示。 AI chat assistant panel with streaming, tool calls, trace and sources; docked or floating.",
   "dependencies": [
     "ai",
     "@ai-sdk/react",

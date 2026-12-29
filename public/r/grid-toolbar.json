@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "grid-toolbar",
-  "title": "网格工具栏",
-  "description": "一行格子组成的工具栏，格子之间虚线分隔、窄容器自动换行；方条输入、分段选择、方条下拉放进来会自动去掉外框铺满整格。",
+  "title": "网格工具栏 · Grid Toolbar",
+  "description": "一行格子组成的工具栏，格子之间虚线分隔、窄容器自动换行；方条输入、分段选择、方条下拉放进来会自动去掉外框铺满整格。 Table toolbar for search, filters and column settings.",
   "dependencies": [
     "class-variance-authority"
   ],

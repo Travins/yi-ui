@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "globe",
-  "title": "点阵地球",
-  "description": "用点阵绘制的 WebGL 地球，颜色跟随主题，支持城市标记、标签、弧线、拖拽旋转与离屏暂停。",
+  "title": "点阵地球 · Dotted Globe",
+  "description": "用点阵绘制的 WebGL 地球，颜色跟随主题，支持城市标记、标签、弧线、拖拽旋转与离屏暂停。 Dotted WebGL globe with city markers, labels and arcs (world map).",
   "dependencies": [
     "cobe",
     "motion"

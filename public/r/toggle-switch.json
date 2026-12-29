@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-switch",
-  "title": "方条开关",
-  "description": "整条可点的开关，打开时铺上淡色、圆形手柄滑到右端，与数值滑块同一套高度。",
+  "title": "方条开关 · Toggle Switch",
+  "description": "整条可点的开关，打开时铺上淡色、圆形手柄滑到右端，与数值滑块同一套高度。 Full-width toggle switch bar.",
   "dependencies": [
     "@base-ui/react",
     "class-variance-authority"

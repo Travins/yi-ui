@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "auth-02",
-  "title": "扫码优先登录",
-  "description": "以扫码为主、短信和密码为备用入口的线条网格登录区块，包含五种扫码状态。",
+  "title": "扫码优先登录 · QR Sign-in",
+  "description": "以扫码为主、短信和密码为备用入口的线条网格登录区块，包含五种扫码状态。 QR code login page with SMS and password fallback.",
   "dependencies": [
     "uqr",
     "zod",

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "grid-pagination",
-  "title": "网格分页",
-  "description": "整条是一行格子的分页：信息、每页条数、首尾页、页码与跳页各占一格，可单独使用，也可贴在表格底部。",
+  "title": "网格分页 · Grid Pagination",
+  "description": "整条是一行格子的分页：信息、每页条数、首尾页、页码与跳页各占一格，可单独使用，也可贴在表格底部。 Table pagination bar with page size, page numbers and jump to page.",
   "dependencies": [
     "lucide-react",
     "motion"

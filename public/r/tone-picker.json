@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tone-picker",
-  "title": "色调选择",
-  "description": "方条左侧标签、右侧一排色点的单选组，色点取主题变量，跟随亮暗与颜色主题。",
+  "title": "色调选择 · Tone Picker",
+  "description": "方条左侧标签、右侧一排色点的单选组，色点取主题变量，跟随亮暗与颜色主题。 Color swatch picker for choosing an accent tone.",
   "dependencies": [
     "@base-ui/react",
     "class-variance-authority"

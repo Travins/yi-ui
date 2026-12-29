@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "auth-03",
-  "title": "手机号验证码登录",
-  "description": "窄单列短信登录：输入手机号、验证短信两步完成，支持协议确认、重发倒计时与异步错误。",
+  "title": "手机号验证码登录 · SMS Sign-in",
+  "description": "窄单列短信登录：输入手机号、验证短信两步完成，支持协议确认、重发倒计时与异步错误。 Phone number login page with SMS OTP verification code.",
   "dependencies": [
     "motion",
     "zod"

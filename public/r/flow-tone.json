@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "flow-tone",
-  "title": "色调变量",
-  "description": "全站带颜色的组件共用的色调：primary、blue、green 等内置名或任意 CSS 颜色，统一换成 --flow-tone 变量；附带六种多彩色调的亮 / 暗取值，在全局样式里改写即可换成品牌色。",
+  "title": "色调变量 · Flow Tone",
+  "description": "全站带颜色的组件共用的色调：primary、blue、green 等内置名或任意 CSS 颜色，统一换成 --flow-tone 变量；附带六种多彩色调的亮 / 暗取值，在全局样式里改写即可换成品牌色。 Shared accent color tokens (CSS variables) for colorful components.",
   "files": [
     {
       "path": "src/registry/lib/flow-tone.ts",

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "auth-05",
-  "title": "Passkey 与多因素验证",
-  "description": "登录第二步：通行密钥、验证器 App、短信验证码和恢复码四种验证方式，可互相切换，并支持记住设备。",
+  "title": "Passkey 与多因素验证 · Passkey & MFA",
+  "description": "登录第二步：通行密钥、验证器 App、短信验证码和恢复码四种验证方式，可互相切换，并支持记住设备。 Two-factor authentication (2FA / MFA) page: passkey, authenticator app TOTP, SMS OTP and backup codes.",
   "registryDependencies": [
     "https://yiui.dev/r/auth-05-panel.json",
     "https://yiui.dev/r/grid-layout.json"

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "approval-flow",
-  "title": "审批流程",
-  "description": "展示会签、或签、依次审批、转交、加签和退回的完整经过，并提供审批操作表单。",
+  "title": "审批流程 · Approval Flow",
+  "description": "展示会签、或签、依次审批、转交、加签和退回的完整经过，并提供审批操作表单。 Approval workflow history and actions: approve, reject, transfer, add approver and return.",
   "dependencies": [
     "lucide-react"
   ],

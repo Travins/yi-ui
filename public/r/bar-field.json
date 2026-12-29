@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "bar-field",
-  "title": "方条文本框",
-  "description": "方条系列基础文本框，支持标签、图标、后缀和错误提示。",
+  "title": "方条文本框 · Bar Field",
+  "description": "方条系列基础文本框，支持标签、图标、后缀和错误提示。 Text input field with inline label, icon, suffix and error message.",
   "dependencies": [
     "class-variance-authority",
     "lucide-react"

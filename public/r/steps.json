@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "steps",
-  "title": "步骤条",
-  "description": "多步流程的进度与回退导航，支持横排、竖排、错误状态和随容器宽度切换的紧凑形态。",
+  "title": "步骤条 · Steps",
+  "description": "多步流程的进度与回退导航，支持横排、竖排、错误状态和随容器宽度切换的紧凑形态。 Stepper / progress steps for multi-step forms and wizards.",
   "dependencies": [
     "class-variance-authority",
     "lucide-react"

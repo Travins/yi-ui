@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "orders-console-01",
-  "title": "订单工作台",
-  "description": "在控制台中查询订单、核对收退款汇总，并处理发货、退款、取消和备注。",
+  "title": "订单工作台 · Orders Console",
+  "description": "在控制台中查询订单、核对收退款汇总，并处理发货、退款、取消和备注。 Order management admin dashboard page: search orders, ship, refund and add notes.",
   "dependencies": [
     "lucide-react"
   ],

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "address-parser",
-  "title": "地址智能识别",
-  "description": "粘贴整段文字，识别出收件人、电话、省市区和详细地址，用来填写收货表单。",
+  "title": "地址智能识别 · Address Parser",
+  "description": "粘贴整段文字，识别出收件人、电话、省市区和详细地址，用来填写收货表单。 Smart address parser: paste text to autofill name, phone, region and street in shipping address forms.",
   "registryDependencies": [
     "button"
   ],

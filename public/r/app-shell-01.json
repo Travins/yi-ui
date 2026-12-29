@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "app-shell-01",
-  "title": "企业控制台布局",
-  "description": "提炼自企业监控平台的控制台外壳：固定顶栏、可折叠一级导航、二级工作区侧栏、独立滚动主区域，窄屏变抽屉，并预留右侧 aside 插槽（可放 AI 助手面板）。",
+  "title": "企业控制台布局 · Console Shell",
+  "description": "提炼自企业监控平台的控制台外壳：固定顶栏、可折叠一级导航、二级工作区侧栏、独立滚动主区域，窄屏变抽屉，并预留右侧 aside 插槽（可放 AI 助手面板）。 Admin dashboard app shell: top bar, collapsible navigation, workspace sidebar and mobile drawer.",
   "dependencies": [
     "lucide-react",
     "next-themes"

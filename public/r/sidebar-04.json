@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sidebar-04",
-  "title": "右侧上下文面板",
-  "description": "右侧上下文面板，组合项目进度、状态分布与分给我的任务。",
+  "title": "右侧上下文面板 · Context Panel",
+  "description": "右侧上下文面板，组合项目进度、状态分布与分给我的任务。 Right sidebar / inspector with project progress, status breakdown and assigned tasks.",
   "dependencies": [
     "lucide-react"
   ],

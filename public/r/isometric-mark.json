@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "isometric-mark",
-  "title": "等轴测标志",
-  "description": "把任意平面多边形挤出成等轴测线条 3D，带斜纹顶面、跟随鼠标的线条高光与点击按下效果。",
+  "title": "等轴测标志 · Isometric Mark",
+  "description": "把任意平面多边形挤出成等轴测线条 3D，带斜纹顶面、跟随鼠标的线条高光与点击按下效果。 Isometric 3D logo mark in line art with a pointer-following highlight.",
   "dependencies": [
     "motion"
   ],

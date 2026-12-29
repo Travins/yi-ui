@@ -9,8 +9,8 @@
       "dependencies": [
         "class-variance-authority"
       ],
-      "title": "线条网格布局",
-      "description": "带全宽横线、竖线容器、刻度尺等多种纹路分隔带和交点十字的响应式布局原语。",
+      "title": "线条网格布局 · Grid Layout",
+      "description": "带全宽横线、竖线容器、刻度尺等多种纹路分隔带和交点十字的响应式布局原语。 Line-grid page layout: full-width rules, ruled container, columns, patterned dividers and crosshairs.",
       "files": [
         {
           "path": "src/registry/ui/grid-layout/grid-layout.tsx",
@@ -121,8 +121,8 @@
     {
       "name": "local-time",
       "type": "registry:ui",
-      "title": "实时当地时间",
-      "description": "按指定 IANA 时区显示实时时间：行内时间可带 UTC 偏移、昼夜图标与同访客的时差；另提供世界时钟（列表 / 卡片）和平滑转动的 SVG 模拟表盘。",
+      "title": "实时当地时间 · Local Time",
+      "description": "按指定 IANA 时区显示实时时间：行内时间可带 UTC 偏移、昼夜图标与同访客的时差；另提供世界时钟（列表 / 卡片）和平滑转动的 SVG 模拟表盘。 Live clock for any time zone: inline time, world clock and analog clock.",
       "files": [
         {
           "path": "src/registry/ui/local-time/local-time.tsx",
@@ -179,8 +179,8 @@
     {
       "name": "greeting",
       "type": "registry:ui",
-      "title": "时段问候",
-      "description": "按访客本地时间问候：时段图标与色调、可配置的分段时间与称呼；附带四时段指示条和会轮换副标题的问候卡片，首屏用静态文案避免水合差异。",
+      "title": "时段问候 · Greeting",
+      "description": "按访客本地时间问候：时段图标与色调、可配置的分段时间与称呼；附带四时段指示条和会轮换副标题的问候卡片，首屏用静态文案避免水合差异。 Time-of-day greeting card for welcome headers and dashboards.",
       "files": [
         {
           "path": "src/registry/ui/greeting/greeting.tsx",
@@ -239,8 +239,8 @@
     {
       "name": "auth-01",
       "type": "registry:block",
-      "title": "分屏登录页",
-      "description": "左侧品牌面板 + 右侧表单的分屏登录页：登录（密码 / 验证码）、注册（带强度条）、找回密码，zod 校验。",
+      "title": "分屏登录页 · Split Sign-in",
+      "description": "左侧品牌面板 + 右侧表单的分屏登录页：登录（密码 / 验证码）、注册（带强度条）、找回密码，zod 校验。 Split-screen login page with sign up, password reset and email code; zod validation.",
       "dependencies": [
         "motion",
         "zod",
@@ -343,8 +343,8 @@
     {
       "name": "auth-02",
       "type": "registry:block",
-      "title": "扫码优先登录",
-      "description": "以扫码为主、短信和密码为备用入口的线条网格登录区块，包含五种扫码状态。",
+      "title": "扫码优先登录 · QR Sign-in",
+      "description": "以扫码为主、短信和密码为备用入口的线条网格登录区块，包含五种扫码状态。 QR code login page with SMS and password fallback.",
       "dependencies": [
         "uqr",
         "zod",
@@ -420,8 +420,8 @@
     {
       "name": "auth-03",
       "type": "registry:block",
-      "title": "手机号验证码登录",
-      "description": "窄单列短信登录：输入手机号、验证短信两步完成，支持协议确认、重发倒计时与异步错误。",
+      "title": "手机号验证码登录 · SMS Sign-in",
+      "description": "窄单列短信登录：输入手机号、验证短信两步完成，支持协议确认、重发倒计时与异步错误。 Phone number login page with SMS OTP verification code.",
       "dependencies": [
         "motion",
         "zod"
@@ -493,8 +493,8 @@
     {
       "name": "auth-04",
       "type": "registry:block",
-      "title": "企业 SSO 登录",
-      "description": "先识别工作邮箱所属组织的两栏登录：企业身份（SAML / OIDC）单点登录或账号密码，带组织面板、组织标识入口与异步错误。",
+      "title": "企业 SSO 登录 · Enterprise SSO",
+      "description": "先识别工作邮箱所属组织的两栏登录：企业身份（SAML / OIDC）单点登录或账号密码，带组织面板、组织标识入口与异步错误。 Enterprise SSO login page (SAML / OIDC) that looks up the organization by work email.",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -576,8 +576,8 @@
     {
       "name": "auth-05-panel",
       "type": "registry:component",
-      "title": "Passkey 与多因素验证（面板）",
-      "description": "auth-05 的验证内容部分（Auth05Panel）：没有页面外壳和示例页，可嵌进已有的登录布局。",
+      "title": "Passkey 与多因素验证（面板） · Passkey & MFA Panel",
+      "description": "auth-05 的验证内容部分（Auth05Panel）：没有页面外壳和示例页，可嵌进已有的登录布局。 Embeddable two-factor (2FA / MFA) verification panel without the page shell.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -656,8 +656,8 @@
     {
       "name": "auth-05",
       "type": "registry:block",
-      "title": "Passkey 与多因素验证",
-      "description": "登录第二步：通行密钥、验证器 App、短信验证码和恢复码四种验证方式，可互相切换，并支持记住设备。",
+      "title": "Passkey 与多因素验证 · Passkey & MFA",
+      "description": "登录第二步：通行密钥、验证器 App、短信验证码和恢复码四种验证方式，可互相切换，并支持记住设备。 Two-factor authentication (2FA / MFA) page: passkey, authenticator app TOTP, SMS OTP and backup codes.",
       "registryDependencies": [
         "https://yiui.dev/r/auth-05-panel.json",
         "https://yiui.dev/r/grid-layout.json"
@@ -692,8 +692,8 @@
     {
       "name": "auth-06",
       "type": "registry:block",
-      "title": "注册向导",
-      "description": "多步注册：账号、资料、实名（可跳过）三步，左侧步骤栏可回退，前后切换保留已填值，最后统一提交。",
+      "title": "注册向导 · Sign-up Wizard",
+      "description": "多步注册：账号、资料、实名（可跳过）三步，左侧步骤栏可回退，前后切换保留已填值，最后统一提交。 Multi-step sign up wizard for registration and onboarding.",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -791,8 +791,8 @@
     {
       "name": "auth-07",
       "type": "registry:block",
-      "title": "锁屏与重新验证",
-      "description": "已登录用户的全屏锁屏：大号时钟、头像问候，用密码或 6 位 PIN 解锁，连续输错会暂时锁定并倒计时恢复。",
+      "title": "锁屏与重新验证 · Lock Screen",
+      "description": "已登录用户的全屏锁屏：大号时钟、头像问候，用密码或 6 位 PIN 解锁，连续输错会暂时锁定并倒计时恢复。 Lock screen: unlock the session with a password or PIN.",
       "dependencies": [
         "input-otp",
         "lucide-react",
@@ -868,8 +868,8 @@
     {
       "name": "auth-08",
       "type": "registry:block",
-      "title": "邮箱免密登录",
-      "description": "只填邮箱的免密登录：发送登录链接后可一键打开对应网页邮箱，或输入邮件里的验证码，支持后缀补全与重发倒计时。",
+      "title": "邮箱免密登录 · Magic Link",
+      "description": "只填邮箱的免密登录：发送登录链接后可一键打开对应网页邮箱，或输入邮件里的验证码，支持后缀补全与重发倒计时。 Passwordless login page with an email magic link or one-time code.",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -947,8 +947,8 @@
     {
       "name": "account-01",
       "type": "registry:block",
-      "title": "个人中心",
-      "description": "管理个人资料、登录方式、安全凭据与设备，支持数据导出和注销冷静期。",
+      "title": "个人中心 · Account Center",
+      "description": "管理个人资料、登录方式、安全凭据与设备，支持数据导出和注销冷静期。 Account center / user profile page: personal info, login methods, security, devices, data export and account deletion.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1088,8 +1088,8 @@
     {
       "name": "settings-01",
       "type": "registry:block",
-      "title": "设置页",
-      "description": "用方条控件拼成的完整设置页：分区导航、实时预览、已修改计数、恢复默认与异步保存。",
+      "title": "设置页 · Settings Page",
+      "description": "用方条控件拼成的完整设置页：分区导航、实时预览、已修改计数、恢复默认与异步保存。 Settings / preferences page with section navigation, live preview and async save.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -1201,8 +1201,8 @@
     {
       "name": "sidebar-01",
       "type": "registry:block",
-      "title": "可收起侧栏",
-      "description": "基于官方 Sidebar 的可收起侧栏：搜索过滤、手风琴分组、带引导线的子项，收起成图标栏后悬停浮出子菜单，手机端沿用抽屉。",
+      "title": "可收起侧栏 · Collapsible Sidebar",
+      "description": "基于官方 Sidebar 的可收起侧栏：搜索过滤、手风琴分组、带引导线的子项，收起成图标栏后悬停浮出子菜单，手机端沿用抽屉。 Collapsible sidebar navigation with search, accordion groups and an icon rail.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1286,8 +1286,8 @@
     {
       "name": "sidebar-02",
       "type": "registry:block",
-      "title": "团队与账号切换侧栏",
-      "description": "基于 shadcn 官方 Sidebar：团队切换（⌘1…⌘9）、⌘K 搜索、分组导航、用户卡与多账号切换，可收起成图标，移动端为抽屉。",
+      "title": "团队与账号切换侧栏 · Team & Account",
+      "description": "基于 shadcn 官方 Sidebar：团队切换（⌘1…⌘9）、⌘K 搜索、分组导航、用户卡与多账号切换，可收起成图标，移动端为抽屉。 Sidebar with a team switcher, account switcher and command search.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1376,8 +1376,8 @@
     {
       "name": "sidebar-03",
       "type": "registry:block",
-      "title": "工作区树侧栏",
-      "description": "图标轨与工作区树双栏侧栏，支持树键盘导航、模块切换、筛选和移动端抽屉。",
+      "title": "工作区树侧栏 · Workspace Tree",
+      "description": "图标轨与工作区树双栏侧栏，支持树键盘导航、模块切换、筛选和移动端抽屉。 Workspace file tree sidebar (tree view) with keyboard navigation and filtering.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1442,8 +1442,8 @@
     {
       "name": "sidebar-04",
       "type": "registry:block",
-      "title": "右侧上下文面板",
-      "description": "右侧上下文面板，组合项目进度、状态分布与分给我的任务。",
+      "title": "右侧上下文面板 · Context Panel",
+      "description": "右侧上下文面板，组合项目进度、状态分布与分给我的任务。 Right sidebar / inspector with project progress, status breakdown and assigned tasks.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1509,8 +1509,8 @@
     {
       "name": "agent-chat-01",
       "type": "registry:block",
-      "title": "AI 助手面板",
-      "description": "从企业监控平台提炼的 AI 助手：嵌入与浮动布局切换，Trace 展示分析摘要、工具调用与来源，内置流式演示。",
+      "title": "AI 助手面板 · AI Assistant Panel",
+      "description": "从企业监控平台提炼的 AI 助手：嵌入与浮动布局切换，Trace 展示分析摘要、工具调用与来源，内置流式演示。 AI chat assistant panel with streaming, tool calls, trace and sources; docked or floating.",
       "dependencies": [
         "ai",
         "@ai-sdk/react",
@@ -1645,8 +1645,8 @@
     {
       "name": "app-shell-01",
       "type": "registry:page",
-      "title": "企业控制台布局",
-      "description": "提炼自企业监控平台的控制台外壳：固定顶栏、可折叠一级导航、二级工作区侧栏、独立滚动主区域，窄屏变抽屉，并预留右侧 aside 插槽（可放 AI 助手面板）。",
+      "title": "企业控制台布局 · Console Shell",
+      "description": "提炼自企业监控平台的控制台外壳：固定顶栏、可折叠一级导航、二级工作区侧栏、独立滚动主区域，窄屏变抽屉，并预留右侧 aside 插槽（可放 AI 助手面板）。 Admin dashboard app shell: top bar, collapsible navigation, workspace sidebar and mobile drawer.",
       "dependencies": [
         "lucide-react",
         "next-themes"
@@ -1824,8 +1824,8 @@
     {
       "name": "isometric-mark",
       "type": "registry:ui",
-      "title": "等轴测标志",
-      "description": "把任意平面多边形挤出成等轴测线条 3D，带斜纹顶面、跟随鼠标的线条高光与点击按下效果。",
+      "title": "等轴测标志 · Isometric Mark",
+      "description": "把任意平面多边形挤出成等轴测线条 3D，带斜纹顶面、跟随鼠标的线条高光与点击按下效果。 Isometric 3D logo mark in line art with a pointer-following highlight.",
       "dependencies": [
         "motion"
       ],
@@ -1850,8 +1850,8 @@
     {
       "name": "flow-tone",
       "type": "registry:lib",
-      "title": "色调变量",
-      "description": "全站带颜色的组件共用的色调：primary、blue、green 等内置名或任意 CSS 颜色，统一换成 --flow-tone 变量；附带六种多彩色调的亮 / 暗取值，在全局样式里改写即可换成品牌色。",
+      "title": "色调变量 · Flow Tone",
+      "description": "全站带颜色的组件共用的色调：primary、blue、green 等内置名或任意 CSS 颜色，统一换成 --flow-tone 变量；附带六种多彩色调的亮 / 暗取值，在全局样式里改写即可换成品牌色。 Shared accent color tokens (CSS variables) for colorful components.",
       "files": [
         {
           "path": "src/registry/lib/flow-tone.ts",
@@ -1881,8 +1881,8 @@
     {
       "name": "flow-diagram",
       "type": "registry:ui",
-      "title": "流程动画图示",
-      "description": "节点、细线与流动光点组成的循环动画流程图：统一时间轴、进入视口才播放、减少动态效果时停在静帧；色调与底纹可配置，附带光点路径、逐字输入、加载圈与状态点等原语。",
+      "title": "流程动画图示 · Flow Diagram",
+      "description": "节点、细线与流动光点组成的循环动画流程图：统一时间轴、进入视口才播放、减少动态效果时停在静帧；色调与底纹可配置，附带光点路径、逐字输入、加载圈与状态点等原语。 Animated workflow diagram with nodes, connectors and moving beams.",
       "dependencies": [
         "motion"
       ],
@@ -1937,8 +1937,8 @@
     {
       "name": "stat-card",
       "type": "registry:ui",
-      "title": "统计卡片",
-      "description": "一组可组合的统计卡片原语：KPI 数字与涨跌幅（绿涨红跌 / 红涨绿跌可切换）、目标状态行、配额进度条、分格计量条、延迟分区表、占比分布条与图例，数字默认按万 / 亿压缩。",
+      "title": "统计卡片 · Stat Card",
+      "description": "一组可组合的统计卡片原语：KPI 数字与涨跌幅（绿涨红跌 / 红涨绿跌可切换）、目标状态行、配额进度条、分格计量条、延迟分区表、占比分布条与图例，数字默认按万 / 亿压缩。 KPI stat cards / metric cards for dashboards: deltas, progress, meters and legends.",
       "dependencies": [
         "lucide-react",
         "@base-ui/react"
@@ -2002,8 +2002,8 @@
     {
       "name": "mini-chart",
       "type": "registry:ui",
-      "title": "迷你图",
-      "description": "放进卡片的极简图表：柱、折线、面积、阶梯线、进度环与环形图。无网格无纵轴，可选 11px 横轴，涨跌色随配色约定变化，尊重「减少动态效果」。",
+      "title": "迷你图 · Mini Chart",
+      "description": "放进卡片的极简图表：柱、折线、面积、阶梯线、进度环与环形图。无网格无纵轴，可选 11px 横轴，涨跌色随配色约定变化，尊重「减少动态效果」。 Mini charts / sparklines for cards: bar, line, area, step, progress ring and donut.",
       "dependencies": [
         "recharts",
         "motion"
@@ -2060,8 +2060,8 @@
     {
       "name": "change-summary",
       "type": "registry:ui",
-      "title": "改动摘要",
-      "description": "一张卡片逐行列出指标的变化：指标名、一句话变化和趋势标记。好坏（绿 / 红 / 灰）与方向（上 / 下 / 平）分开设置，读屏会念出两者；数据是纯 JSON，入场依次淡入并尊重「减少动态效果」。",
+      "title": "改动摘要 · Change Summary",
+      "description": "一张卡片逐行列出指标的变化：指标名、一句话变化和趋势标记。好坏（绿 / 红 / 灰）与方向（上 / 下 / 平）分开设置，读屏会念出两者；数据是纯 JSON，入场依次淡入并尊重「减少动态效果」。 Change summary card listing metric deltas and trends.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2109,8 +2109,8 @@
     {
       "name": "chart-card",
       "type": "registry:ui",
-      "title": "图表卡片",
-      "description": "图表卡片布局（标题、指标行、图例、明细表）加三个图表：刻度式环形仪表、多序列折线 / 柱 / 面积图（支持堆叠与正负对比）、横向排名条。基于 shadcn chart，颜色全部取自主题变量。",
+      "title": "图表卡片 · Chart Card",
+      "description": "图表卡片布局（标题、指标行、图例、明细表）加三个图表：刻度式环形仪表、多序列折线 / 柱 / 面积图（支持堆叠与正负对比）、横向排名条。基于 shadcn chart，颜色全部取自主题变量。 Chart cards: gauge, line, bar and area charts, ranking bars; built on shadcn chart.",
       "dependencies": [
         "recharts",
         "motion"
@@ -2182,8 +2182,8 @@
     {
       "name": "orbit",
       "type": "registry:ui",
-      "title": "轨道环绕",
-      "description": "可组合的同心轨道与正向节点，支持半弧、反向运行与离屏暂停。",
+      "title": "轨道环绕 · Orbit",
+      "description": "可组合的同心轨道与正向节点，支持半弧、反向运行与离屏暂停。 Orbiting icons on concentric circles.",
       "dependencies": [
         "motion"
       ],
@@ -2213,8 +2213,8 @@
     {
       "name": "ripple",
       "type": "registry:ui",
-      "title": "波纹脉冲",
-      "description": "同心波纹与径向标记，支持扩散脉冲、覆盖范围与离屏暂停。",
+      "title": "波纹脉冲 · Ripple",
+      "description": "同心波纹与径向标记，支持扩散脉冲、覆盖范围与离屏暂停。 Ripple / pulse animation with concentric rings and radial markers.",
       "dependencies": [
         "motion"
       ],
@@ -2244,8 +2244,8 @@
     {
       "name": "value-slider",
       "type": "registry:ui",
-      "title": "数值滑块",
-      "description": "带标签与读数的数值滑块，支持区间、缓冲进度、刻度磁吸、数值格式化与拖出两端的弹性过冲。",
+      "title": "数值滑块 · Value Slider",
+      "description": "带标签与读数的数值滑块，支持区间、缓冲进度、刻度磁吸、数值格式化与拖出两端的弹性过冲。 Number slider with label and readout: range, step snapping and formatting.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2328,8 +2328,8 @@
     {
       "name": "chinese-number",
       "type": "registry:lib",
-      "title": "中文数字",
-      "description": "人民币大写（按财务规范，万亿级、零的省略、分以下四舍五入）与整数中文读法的纯函数工具，无依赖，服务端可用。",
+      "title": "中文数字 · Chinese Number",
+      "description": "人民币大写（按财务规范，万亿级、零的省略、分以下四舍五入）与整数中文读法的纯函数工具，无依赖，服务端可用。 Convert numbers to Chinese numerals and uppercase RMB currency amounts.",
       "files": [
         {
           "path": "src/registry/lib/chinese-number.ts",
@@ -2341,8 +2341,8 @@
     {
       "name": "china-regions",
       "type": "registry:lib",
-      "title": "全国行政区划",
-      "description": "全国省、市、区县三级行政区划数据，取自国家地名信息库：6 位国标代码、官方全称和校对过的地名拼音，直辖市照官方为两级。纯数据，可替换为自己的版本。",
+      "title": "全国行政区划 · China Regions",
+      "description": "全国省、市、区县三级行政区划数据，取自国家地名信息库：6 位国标代码、官方全称和校对过的地名拼音，直辖市照官方为两级。纯数据，可替换为自己的版本。 China province, city and district data (administrative divisions).",
       "files": [
         {
           "path": "src/registry/lib/china-regions.ts",
@@ -2354,8 +2354,8 @@
     {
       "name": "amount-input",
       "type": "registry:ui",
-      "title": "金额输入",
-      "description": "付款、报销、订单金额用的输入框：实时千分位且光标不乱跳，限制小数位与范围，粘贴自动规范化，下方同步显示人民币大写与「约 1.2亿」估读。",
+      "title": "金额输入 · Amount Input",
+      "description": "付款、报销、订单金额用的输入框：实时千分位且光标不乱跳，限制小数位与范围，粘贴自动规范化，下方同步显示人民币大写与「约 1.2亿」估读。 Currency / money input with thousands separators and uppercase RMB preview.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -2432,8 +2432,8 @@
     {
       "name": "phone-input",
       "type": "registry:ui",
-      "title": "手机号输入",
-      "description": "中国大陆手机号输入：边输边按 3-4-4 分隔且光标不乱跳，粘贴、自动填充带 +86 或横线的号码自动整理，失焦校验号段；条内可放带倒计时的「获取验证码」。值是 11 位纯数字。",
+      "title": "手机号输入 · Phone Input",
+      "description": "中国大陆手机号输入：边输边按 3-4-4 分隔且光标不乱跳，粘贴、自动填充带 +86 或横线的号码自动整理，失焦校验号段；条内可放带倒计时的「获取验证码」。值是 11 位纯数字。 Phone number input for mainland China mobile numbers, with a send-code button.",
       "registryDependencies": [
         "button",
         "https://yiui.dev/r/bar-field.json"
@@ -2490,8 +2490,8 @@
     {
       "name": "id-number-input",
       "type": "registry:ui",
-      "title": "证件号输入",
-      "description": "身份证号、银行卡号与统一社会信用代码输入：自动整理与分组、保持光标、失焦校验，支持打码显示和原始值提交。",
+      "title": "证件号输入 · ID Number Input",
+      "description": "身份证号、银行卡号与统一社会信用代码输入：自动整理与分组、保持光标、失焦校验，支持打码显示和原始值提交。 Chinese ID card, bank card and tax number input with validation and masking.",
       "files": [
         {
           "path": "src/registry/ui/id-number-input/id-number-input.tsx",
@@ -2552,8 +2552,8 @@
     {
       "name": "number-stepper",
       "type": "registry:ui",
-      "title": "数量选择",
-      "description": "方条数量选择：− 数字 +，支持长按步进、范围约束和异步提交，保存失败自动回滚。",
+      "title": "数量选择 · Number Stepper",
+      "description": "方条数量选择：− 数字 +，支持长按步进、范围约束和异步提交，保存失败自动回滚。 Quantity stepper / number input with plus and minus buttons.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2594,8 +2594,8 @@
     {
       "name": "steps",
       "type": "registry:ui",
-      "title": "步骤条",
-      "description": "多步流程的进度与回退导航，支持横排、竖排、错误状态和随容器宽度切换的紧凑形态。",
+      "title": "步骤条 · Steps",
+      "description": "多步流程的进度与回退导航，支持横排、竖排、错误状态和随容器宽度切换的紧凑形态。 Stepper / progress steps for multi-step forms and wizards.",
       "dependencies": [
         "class-variance-authority",
         "lucide-react"
@@ -2640,8 +2640,8 @@
     {
       "name": "region-picker",
       "type": "registry:ui",
-      "title": "省市区选择",
-      "description": "分步选择省 / 市 / 区：步骤条清楚显示第几步、可点回上一步，长列表按拼音首字母分组，支持汉字、全拼、首字母搜索；手机上从底部弹出面板。值只存最末一级的代码，数据由 props 传入、可惰性加载。",
+      "title": "省市区选择 · Region Picker",
+      "description": "分步选择省 / 市 / 区：步骤条清楚显示第几步、可点回上一步，长列表按拼音首字母分组，支持汉字、全拼、首字母搜索；手机上从底部弹出面板。值只存最末一级的代码，数据由 props 传入、可惰性加载。 Region picker / cascader for China province, city and district addresses.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2705,8 +2705,8 @@
     {
       "name": "address-parser",
       "type": "registry:ui",
-      "title": "地址智能识别",
-      "description": "粘贴整段文字，识别出收件人、电话、省市区和详细地址，用来填写收货表单。",
+      "title": "地址智能识别 · Address Parser",
+      "description": "粘贴整段文字，识别出收件人、电话、省市区和详细地址，用来填写收货表单。 Smart address parser: paste text to autofill name, phone, region and street in shipping address forms.",
       "registryDependencies": [
         "button"
       ],
@@ -2764,8 +2764,8 @@
     {
       "name": "segmented-control",
       "type": "registry:ui",
-      "title": "分段选择",
-      "description": "方条样式的互斥选项组，选中块在选项间滑动，可带图标或小样，与数值滑块同一套高度。",
+      "title": "分段选择 · Segmented Control",
+      "description": "方条样式的互斥选项组，选中块在选项间滑动，可带图标或小样，与数值滑块同一套高度。 Segmented control / toggle group for picking one option.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -2802,8 +2802,8 @@
     {
       "name": "toggle-switch",
       "type": "registry:ui",
-      "title": "方条开关",
-      "description": "整条可点的开关，打开时铺上淡色、圆形手柄滑到右端，与数值滑块同一套高度。",
+      "title": "方条开关 · Toggle Switch",
+      "description": "整条可点的开关，打开时铺上淡色、圆形手柄滑到右端，与数值滑块同一套高度。 Full-width toggle switch bar.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -2833,8 +2833,8 @@
     {
       "name": "tone-picker",
       "type": "registry:ui",
-      "title": "色调选择",
-      "description": "方条左侧标签、右侧一排色点的单选组，色点取主题变量，跟随亮暗与颜色主题。",
+      "title": "色调选择 · Tone Picker",
+      "description": "方条左侧标签、右侧一排色点的单选组，色点取主题变量，跟随亮暗与颜色主题。 Color swatch picker for choosing an accent tone.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -2869,8 +2869,8 @@
     {
       "name": "angle-dial",
       "type": "registry:ui",
-      "title": "角度刻度尺",
-      "description": "方条样式的角度输入：左右拖动刻度、中间竖线指针读数，满一圈首尾相接，与数值滑块同一套高度。",
+      "title": "角度刻度尺 · Angle Dial",
+      "description": "方条样式的角度输入：左右拖动刻度、中间竖线指针读数，满一圈首尾相接，与数值滑块同一套高度。 Angle / rotation input with a draggable ruler dial.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -2904,8 +2904,8 @@
     {
       "name": "xy-pad",
       "type": "registry:ui",
-      "title": "二维拖拽板",
-      "description": "一块带网格的区域，拖动手柄同时调两个值，十字线与淡色填充标出位置，键盘左右 / 上下分别调两条轴。",
+      "title": "二维拖拽板 · XY Pad",
+      "description": "一块带网格的区域，拖动手柄同时调两个值，十字线与淡色填充标出位置，键盘左右 / 上下分别调两条轴。 XY pad: drag one handle to set two values (2D slider).",
       "dependencies": [],
       "registryDependencies": [
         "https://yiui.dev/r/flow-tone.json"
@@ -2937,8 +2937,8 @@
     {
       "name": "control-panel",
       "type": "registry:ui",
-      "title": "控制面板",
-      "description": "承载方条控件的面板容器：标题栏、分组网格、恢复按钮，以及把当前参数复制为 JSX 的按钮。",
+      "title": "控制面板 · Control Panel",
+      "description": "承载方条控件的面板容器：标题栏、分组网格、恢复按钮，以及把当前参数复制为 JSX 的按钮。 Control panel for tweaking parameters, with reset and copy as JSX.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2972,8 +2972,8 @@
     {
       "name": "timeline",
       "type": "registry:ui",
-      "title": "时间线",
-      "description": "可组合的时间线原语，支持经历、活动流、项目进度、水平路线图与交替更新日志。",
+      "title": "时间线 · Timeline",
+      "description": "可组合的时间线原语，支持经历、活动流、项目进度、水平路线图与交替更新日志。 Timeline for work experience, activity feeds, roadmaps and changelogs.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -3019,8 +3019,8 @@
     {
       "name": "approval-flow",
       "type": "registry:ui",
-      "title": "审批流程",
-      "description": "展示会签、或签、依次审批、转交、加签和退回的完整经过，并提供审批操作表单。",
+      "title": "审批流程 · Approval Flow",
+      "description": "展示会签、或签、依次审批、转交、加签和退回的完整经过，并提供审批操作表单。 Approval workflow history and actions: approve, reject, transfer, add approver and return.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3092,8 +3092,8 @@
     {
       "name": "focus-gallery",
       "type": "registry:ui",
-      "title": "焦点画廊",
-      "description": "横向浏览封面、作品卡片和页面预览，当前项居中，两侧可翻转、缩放或堆叠。",
+      "title": "焦点画廊 · Focus Gallery",
+      "description": "横向浏览封面、作品卡片和页面预览，当前项居中，两侧可翻转、缩放或堆叠。 Cover flow carousel / gallery with 3D flip, scale and stacked looks.",
       "dependencies": [
         "class-variance-authority",
         "lucide-react"
@@ -3147,8 +3147,8 @@
     {
       "name": "card-stack",
       "type": "registry:ui",
-      "title": "卡片堆叠",
-      "description": "细边框卡片的层叠轮播，支持自动轮换、拖拽、键盘切换与减少动态效果。",
+      "title": "卡片堆叠 · Card Stack",
+      "description": "细边框卡片的层叠轮播，支持自动轮换、拖拽、键盘切换与减少动态效果。 Stacked card carousel for testimonials, with autoplay and drag.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -3198,8 +3198,8 @@
     {
       "name": "globe",
       "type": "registry:ui",
-      "title": "点阵地球",
-      "description": "用点阵绘制的 WebGL 地球，颜色跟随主题，支持城市标记、标签、弧线、拖拽旋转与离屏暂停。",
+      "title": "点阵地球 · Dotted Globe",
+      "description": "用点阵绘制的 WebGL 地球，颜色跟随主题，支持城市标记、标签、弧线、拖拽旋转与离屏暂停。 Dotted WebGL globe with city markers, labels and arcs (world map).",
       "dependencies": [
         "cobe",
         "motion"
@@ -3249,8 +3249,8 @@
     {
       "name": "checklist",
       "type": "registry:ui",
-      "title": "手写清单",
-      "description": "勾选时文字被手写感划线划掉的清单，支持受控与非受控、进度汇总、自动播放与紧凑尺寸。",
+      "title": "手写清单 · Checklist",
+      "description": "勾选时文字被手写感划线划掉的清单，支持受控与非受控、进度汇总、自动播放与紧凑尺寸。 Hand-drawn checklist / todo list with animated strike-through.",
       "dependencies": [
         "@base-ui/react",
         "motion"
@@ -3302,8 +3302,8 @@
     {
       "name": "shuffle-grid",
       "type": "registry:ui",
-      "title": "动态格",
-      "description": "方格里的内容随机出现、换位、点亮，支持分类胶囊切换、首字母头像、纯色像素块与离屏暂停。",
+      "title": "动态格 · Shuffle Grid",
+      "description": "方格里的内容随机出现、换位、点亮，支持分类胶囊切换、首字母头像、纯色像素块与离屏暂停。 Animated grid of logos or avatars that shuffle, swap and light up.",
       "dependencies": [
         "motion"
       ],
@@ -3348,8 +3348,8 @@
     {
       "name": "marquee",
       "type": "registry:ui",
-      "title": "跑马灯",
-      "description": "纯 CSS 无缝跑马灯，支持四向滚动、恒定速度、渐隐与斜向丝带。",
+      "title": "跑马灯 · Marquee",
+      "description": "纯 CSS 无缝跑马灯，支持四向滚动、恒定速度、渐隐与斜向丝带。 Infinite marquee / ticker for logos and testimonials, pure CSS.",
       "files": [
         {
           "path": "src/registry/ui/marquee/marquee.tsx",
@@ -3361,8 +3361,8 @@
     {
       "name": "text-animate",
       "type": "registry:ui",
-      "title": "文字动效",
-      "description": "关键词轮换、分字显现、乱码解码与高亮扫过，支持中文与渐进增强。",
+      "title": "文字动效 · Text Animate",
+      "description": "关键词轮换、分字显现、乱码解码与高亮扫过，支持中文与渐进增强。 Text animation: word rotate, split text reveal, scramble decode and highlight.",
       "dependencies": [
         "motion",
         "class-variance-authority"
@@ -3414,8 +3414,8 @@
     {
       "name": "glyph-field",
       "type": "registry:ui",
-      "title": "字符矩阵",
-      "description": "由主题色字符组成的自适应画布背景，支持混合色调、渐隐遮罩、中心内容与离屏暂停。",
+      "title": "字符矩阵 · Glyph Field",
+      "description": "由主题色字符组成的自适应画布背景，支持混合色调、渐隐遮罩、中心内容与离屏暂停。 ASCII character canvas background in theme colors.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -3433,8 +3433,8 @@
     {
       "name": "code-stack",
       "type": "registry:ui",
-      "title": "代码文件堆叠",
-      "description": "带行号与语法骨架的代码文件卡，支持扇形、级联、网格排列与悬停散开。",
+      "title": "代码文件堆叠 · Code Stack",
+      "description": "带行号与语法骨架的代码文件卡，支持扇形、级联、网格排列与悬停散开。 Stacked code file cards with fan, cascade and grid layouts.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -3463,8 +3463,8 @@
     {
       "name": "file-upload",
       "type": "registry:ui",
-      "title": "文件上传",
-      "description": "多文件选择与证件槽位，支持拖放、拍照、格式大小校验与受控上传状态，组件不发送请求。",
+      "title": "文件上传 · File Upload",
+      "description": "多文件选择与证件槽位，支持拖放、拍照、格式大小校验与受控上传状态，组件不发送请求。 File upload dropzone with drag and drop, camera capture, validation and ID photo slots.",
       "dependencies": [
         "lucide-react",
         "@base-ui/react"
@@ -3535,8 +3535,8 @@
     {
       "name": "checkout-01",
       "type": "registry:block",
-      "title": "订单结算",
-      "description": "地址、配送、发票与支付方式组成的订单结算区块。",
+      "title": "订单结算 · Checkout",
+      "description": "地址、配送、发票与支付方式组成的订单结算区块。 Checkout page: shipping address, delivery, invoice and payment method.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3604,8 +3604,8 @@
     {
       "name": "data-table-01",
       "type": "registry:block",
-      "title": "数据表格",
-      "description": "支持筛选、选择、编辑与虚拟滚动的数据集表格。",
+      "title": "数据表格 · Data Table",
+      "description": "支持筛选、选择、编辑与虚拟滚动的数据集表格。 Data table / data grid with sorting, filtering, selection, inline editing and virtual scrolling.",
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "@tanstack/react-virtual@^3.14.24",
@@ -3736,8 +3736,8 @@
     {
       "name": "orders-01",
       "type": "registry:block",
-      "title": "订单查询",
-      "description": "按日期、状态和支付方式查询订单，核对收退款汇总，并在详情中发货、退款或取消订单。",
+      "title": "订单查询 · Orders",
+      "description": "按日期、状态和支付方式查询订单，核对收退款汇总，并在详情中发货、退款或取消订单。 Order management list with filters, payment reconciliation and a details drawer for shipping and refunds.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3831,8 +3831,8 @@
     {
       "name": "orders-console-01",
       "type": "registry:page",
-      "title": "订单工作台",
-      "description": "在控制台中查询订单、核对收退款汇总，并处理发货、退款、取消和备注。",
+      "title": "订单工作台 · Orders Console",
+      "description": "在控制台中查询订单、核对收退款汇总，并处理发货、退款、取消和备注。 Order management admin dashboard page: search orders, ship, refund and add notes.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3868,8 +3868,8 @@
     {
       "name": "bar-field",
       "type": "registry:ui",
-      "title": "方条文本框",
-      "description": "方条系列基础文本框，支持标签、图标、后缀和错误提示。",
+      "title": "方条文本框 · Bar Field",
+      "description": "方条系列基础文本框，支持标签、图标、后缀和错误提示。 Text input field with inline label, icon, suffix and error message.",
       "dependencies": [
         "class-variance-authority",
         "lucide-react"
@@ -3904,8 +3904,8 @@
     {
       "name": "grid-pagination",
       "type": "registry:ui",
-      "title": "网格分页",
-      "description": "整条是一行格子的分页：信息、每页条数、首尾页、页码与跳页各占一格，可单独使用，也可贴在表格底部。",
+      "title": "网格分页 · Grid Pagination",
+      "description": "整条是一行格子的分页：信息、每页条数、首尾页、页码与跳页各占一格，可单独使用，也可贴在表格底部。 Table pagination bar with page size, page numbers and jump to page.",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -3947,8 +3947,8 @@
     {
       "name": "grid-toolbar",
       "type": "registry:ui",
-      "title": "网格工具栏",
-      "description": "一行格子组成的工具栏，格子之间虚线分隔、窄容器自动换行；方条输入、分段选择、方条下拉放进来会自动去掉外框铺满整格。",
+      "title": "网格工具栏 · Grid Toolbar",
+      "description": "一行格子组成的工具栏，格子之间虚线分隔、窄容器自动换行；方条输入、分段选择、方条下拉放进来会自动去掉外框铺满整格。 Table toolbar for search, filters and column settings.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -3974,8 +3974,8 @@
     {
       "name": "context-panel",
       "type": "registry:ui",
-      "title": "上下文面板",
-      "description": "主内容右侧的详情面板：开合状态独立于左侧导航，页面用插槽声明内容，没有内容时开合按钮不出现，窄屏变成抽屉。",
+      "title": "上下文面板 · Context Panel",
+      "description": "主内容右侧的详情面板：开合状态独立于左侧导航，页面用插槽声明内容，没有内容时开合按钮不出现，窄屏变成抽屉。 Contextual right side panel / details pane that becomes a drawer on mobile.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3999,8 +3999,8 @@
     {
       "name": "bar-select",
       "type": "registry:ui",
-      "title": "方条下拉选择",
-      "description": "方条下拉选择，支持搜索、多选、分组与触屏底部面板。",
+      "title": "方条下拉选择 · Bar Select",
+      "description": "方条下拉选择，支持搜索、多选、分组与触屏底部面板。 Select / combobox dropdown with search, multi-select and groups.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority"
@@ -4048,8 +4048,8 @@
     {
       "name": "bar-date",
       "type": "registry:ui",
-      "title": "方条日期选择",
-      "description": "直接输入，或从日历里选择一天，适合截止日期、预约和生日。",
+      "title": "方条日期选择 · Bar Date",
+      "description": "直接输入，或从日历里选择一天，适合截止日期、预约和生日。 Date picker: type a date or pick a day from the calendar.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4107,8 +4107,8 @@
     {
       "name": "bar-date-range",
       "type": "registry:ui",
-      "title": "方条日期范围",
-      "description": "用快捷项、日历或键入日期选择连续区间，支持表单和触屏底部面板。",
+      "title": "方条日期范围 · Bar Date Range",
+      "description": "用快捷项、日历或键入日期选择连续区间，支持表单和触屏底部面板。 Date range picker with presets, calendar and typed input.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4179,8 +4179,8 @@
     {
       "name": "member-picker",
       "type": "registry:ui",
-      "title": "部门人员选择",
-      "description": "按部门逐级选择成员或部门，支持拼音搜索、整个部门勾选、人数上限和触屏底部面板。",
+      "title": "部门人员选择 · Member Picker",
+      "description": "按部门逐级选择成员或部门，支持拼音搜索、整个部门勾选、人数上限和触屏底部面板。 People picker / org chart tree select for employees, users and departments.",
       "dependencies": [
         "class-variance-authority",
         "lucide-react"
@@ -4273,8 +4273,8 @@
     {
       "name": "color",
       "type": "registry:lib",
-      "title": "颜色计算",
-      "description": "零依赖 HEX、RGB、HSV 与 HSL 颜色转换。",
+      "title": "颜色计算 · Color Utilities",
+      "description": "零依赖 HEX、RGB、HSV 与 HSL 颜色转换。 Color conversion utilities for HEX, RGB, HSV and HSL.",
       "files": [
         {
           "path": "src/registry/lib/color.ts",
@@ -4286,8 +4286,8 @@
     {
       "name": "color-picker",
       "type": "registry:ui",
-      "title": "颜色选择",
-      "description": "可直接编辑 HEX 的方条颜色选择，支持二维取色、透明度与预设色板。",
+      "title": "颜色选择 · Color Picker",
+      "description": "可直接编辑 HEX 的方条颜色选择，支持二维取色、透明度与预设色板。 Color picker with HEX input, alpha and preset swatches.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -4336,8 +4336,8 @@
     {
       "name": "color-vision",
       "type": "registry:lib",
-      "title": "色觉计算",
-      "description": "零依赖色觉模拟、Lab 与 CIEDE2000 色差计算。",
+      "title": "色觉计算 · Color Vision",
+      "description": "零依赖色觉模拟、Lab 与 CIEDE2000 色差计算。 Color blindness simulation and color difference (CIEDE2000) utilities.",
       "registryDependencies": [
         "https://yiui.dev/r/color.json"
       ],
@@ -4352,8 +4352,8 @@
     {
       "name": "palette-editor",
       "type": "registry:ui",
-      "title": "配色编辑器",
-      "description": "编辑有序配色，提供色觉模拟与可区分性提示。",
+      "title": "配色编辑器 · Palette Editor",
+      "description": "编辑有序配色，提供色觉模拟与可区分性提示。 Color palette editor with color blindness checks.",
       "registryDependencies": [
         "button",
         "https://yiui.dev/r/color-picker.json",
@@ -4391,8 +4391,8 @@
     {
       "name": "theme-customizer-01",
       "type": "registry:block",
-      "title": "主题定制面板",
-      "description": "即时调整主题色、圆角、内容宽度与亮暗，支持局部预览和首帧恢复。",
+      "title": "主题定制面板 · Theme Customizer",
+      "description": "即时调整主题色、圆角、内容宽度与亮暗，支持局部预览和首帧恢复。 Theme customizer for colors, radius, content width and dark mode.",
       "dependencies": [
         "next-themes",
         "lucide-react"

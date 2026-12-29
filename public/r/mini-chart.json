@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "mini-chart",
-  "title": "迷你图",
-  "description": "放进卡片的极简图表：柱、折线、面积、阶梯线、进度环与环形图。无网格无纵轴，可选 11px 横轴，涨跌色随配色约定变化，尊重「减少动态效果」。",
+  "title": "迷你图 · Mini Chart",
+  "description": "放进卡片的极简图表：柱、折线、面积、阶梯线、进度环与环形图。无网格无纵轴，可选 11px 横轴，涨跌色随配色约定变化，尊重「减少动态效果」。 Mini charts / sparklines for cards: bar, line, area, step, progress ring and donut.",
   "dependencies": [
     "recharts",
     "motion"

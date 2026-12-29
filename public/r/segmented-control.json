@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "segmented-control",
-  "title": "分段选择",
-  "description": "方条样式的互斥选项组，选中块在选项间滑动，可带图标或小样，与数值滑块同一套高度。",
+  "title": "分段选择 · Segmented Control",
+  "description": "方条样式的互斥选项组，选中块在选项间滑动，可带图标或小样，与数值滑块同一套高度。 Segmented control / toggle group for picking one option.",
   "dependencies": [
     "@base-ui/react",
     "class-variance-authority",

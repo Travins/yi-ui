@@ -4,6 +4,26 @@ import {
 } from "fumadocs-core/search/server"
 import { blogSource, source } from "@/lib/source"
 import { searchGroup } from "@/lib/search"
+import {
+  getRegistryItem,
+  hasRegistryItem,
+} from "@/components/docs/registry-items"
+
+/** 条目的英文说明也进索引，站内可以用 date picker、login 这类常用叫法搜到 */
+function withKeywords(
+  slugs: string[],
+  data: AdvancedIndex["structuredData"],
+): AdvancedIndex["structuredData"] {
+  const name = slugs.length === 2 ? slugs[1] : undefined
+  if (!name || !hasRegistryItem(name)) return data
+  return {
+    ...data,
+    contents: [
+      { heading: undefined, content: getRegistryItem(name).descriptionEn },
+      ...data.contents,
+    ],
+  }
+}
 
 export function createSiteSearch() {
   return createSearchAPI("advanced", {
@@ -23,7 +43,7 @@ export function createSiteSearch() {
               : page.data.title,
           description: page.data.description,
           breadcrumbs: [searchGroup(page.url)],
-          structuredData: page.data.structuredData,
+          structuredData: withKeywords(page.slugs, page.data.structuredData),
         })),
       )
       indexes.push({

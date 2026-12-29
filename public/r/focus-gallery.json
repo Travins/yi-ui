@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "focus-gallery",
-  "title": "焦点画廊",
-  "description": "横向浏览封面、作品卡片和页面预览，当前项居中，两侧可翻转、缩放或堆叠。",
+  "title": "焦点画廊 · Focus Gallery",
+  "description": "横向浏览封面、作品卡片和页面预览，当前项居中，两侧可翻转、缩放或堆叠。 Cover flow carousel / gallery with 3D flip, scale and stacked looks.",
   "dependencies": [
     "class-variance-authority",
     "lucide-react"

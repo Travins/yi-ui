@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "bar-date-range",
-  "title": "方条日期范围",
-  "description": "用快捷项、日历或键入日期选择连续区间，支持表单和触屏底部面板。",
+  "title": "方条日期范围 · Bar Date Range",
+  "description": "用快捷项、日历或键入日期选择连续区间，支持表单和触屏底部面板。 Date range picker with presets, calendar and typed input.",
   "dependencies": [
     "lucide-react"
   ],

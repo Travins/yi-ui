@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "xy-pad",
-  "title": "二维拖拽板",
-  "description": "一块带网格的区域，拖动手柄同时调两个值，十字线与淡色填充标出位置，键盘左右 / 上下分别调两条轴。",
+  "title": "二维拖拽板 · XY Pad",
+  "description": "一块带网格的区域，拖动手柄同时调两个值，十字线与淡色填充标出位置，键盘左右 / 上下分别调两条轴。 XY pad: drag one handle to set two values (2D slider).",
   "dependencies": [],
   "registryDependencies": [
     "https://yiui.dev/r/flow-tone.json"

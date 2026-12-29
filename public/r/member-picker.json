@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "member-picker",
-  "title": "部门人员选择",
-  "description": "按部门逐级选择成员或部门，支持拼音搜索、整个部门勾选、人数上限和触屏底部面板。",
+  "title": "部门人员选择 · Member Picker",
+  "description": "按部门逐级选择成员或部门，支持拼音搜索、整个部门勾选、人数上限和触屏底部面板。 People picker / org chart tree select for employees, users and departments.",
   "dependencies": [
     "class-variance-authority",
     "lucide-react"

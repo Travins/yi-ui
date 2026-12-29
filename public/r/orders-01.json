@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "orders-01",
-  "title": "订单查询",
-  "description": "按日期、状态和支付方式查询订单，核对收退款汇总，并在详情中发货、退款或取消订单。",
+  "title": "订单查询 · Orders",
+  "description": "按日期、状态和支付方式查询订单，核对收退款汇总，并在详情中发货、退款或取消订单。 Order management list with filters, payment reconciliation and a details drawer for shipping and refunds.",
   "dependencies": [
     "lucide-react"
   ],

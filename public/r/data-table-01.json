@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "data-table-01",
-  "title": "数据表格",
-  "description": "支持筛选、选择、编辑与虚拟滚动的数据集表格。",
+  "title": "数据表格 · Data Table",
+  "description": "支持筛选、选择、编辑与虚拟滚动的数据集表格。 Data table / data grid with sorting, filtering, selection, inline editing and virtual scrolling.",
   "dependencies": [
     "@tanstack/react-table@^8.21.3",
     "@tanstack/react-virtual@^3.14.24",

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "value-slider",
-  "title": "数值滑块",
-  "description": "带标签与读数的数值滑块，支持区间、缓冲进度、刻度磁吸、数值格式化与拖出两端的弹性过冲。",
+  "title": "数值滑块 · Value Slider",
+  "description": "带标签与读数的数值滑块，支持区间、缓冲进度、刻度磁吸、数值格式化与拖出两端的弹性过冲。 Number slider with label and readout: range, step snapping and formatting.",
   "dependencies": [
     "@base-ui/react",
     "class-variance-authority",

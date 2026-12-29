@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "color-vision",
-  "title": "色觉计算",
-  "description": "零依赖色觉模拟、Lab 与 CIEDE2000 色差计算。",
+  "title": "色觉计算 · Color Vision",
+  "description": "零依赖色觉模拟、Lab 与 CIEDE2000 色差计算。 Color blindness simulation and color difference (CIEDE2000) utilities.",
   "registryDependencies": [
     "https://yiui.dev/r/color.json"
   ],

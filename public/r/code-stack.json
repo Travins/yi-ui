@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "code-stack",
-  "title": "代码文件堆叠",
-  "description": "带行号与语法骨架的代码文件卡，支持扇形、级联、网格排列与悬停散开。",
+  "title": "代码文件堆叠 · Code Stack",
+  "description": "带行号与语法骨架的代码文件卡，支持扇形、级联、网格排列与悬停散开。 Stacked code file cards with fan, cascade and grid layouts.",
   "dependencies": [
     "class-variance-authority"
   ],

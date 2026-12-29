@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "angle-dial",
-  "title": "角度刻度尺",
-  "description": "方条样式的角度输入：左右拖动刻度、中间竖线指针读数，满一圈首尾相接，与数值滑块同一套高度。",
+  "title": "角度刻度尺 · Angle Dial",
+  "description": "方条样式的角度输入：左右拖动刻度、中间竖线指针读数，满一圈首尾相接，与数值滑块同一套高度。 Angle / rotation input with a draggable ruler dial.",
   "dependencies": [
     "class-variance-authority"
   ],

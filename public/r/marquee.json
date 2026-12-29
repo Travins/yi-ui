@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "marquee",
-  "title": "跑马灯",
-  "description": "纯 CSS 无缝跑马灯，支持四向滚动、恒定速度、渐隐与斜向丝带。",
+  "title": "跑马灯 · Marquee",
+  "description": "纯 CSS 无缝跑马灯，支持四向滚动、恒定速度、渐隐与斜向丝带。 Infinite marquee / ticker for logos and testimonials, pure CSS.",
   "files": [
     {
       "path": "src/registry/ui/marquee/marquee.tsx",

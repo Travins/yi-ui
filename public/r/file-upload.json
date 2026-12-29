@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "file-upload",
-  "title": "文件上传",
-  "description": "多文件选择与证件槽位，支持拖放、拍照、格式大小校验与受控上传状态，组件不发送请求。",
+  "title": "文件上传 · File Upload",
+  "description": "多文件选择与证件槽位，支持拖放、拍照、格式大小校验与受控上传状态，组件不发送请求。 File upload dropzone with drag and drop, camera capture, validation and ID photo slots.",
   "dependencies": [
     "lucide-react",
     "@base-ui/react"

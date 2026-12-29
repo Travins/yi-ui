@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "amount-input",
-  "title": "金额输入",
-  "description": "付款、报销、订单金额用的输入框：实时千分位且光标不乱跳，限制小数位与范围，粘贴自动规范化，下方同步显示人民币大写与「约 1.2亿」估读。",
+  "title": "金额输入 · Amount Input",
+  "description": "付款、报销、订单金额用的输入框：实时千分位且光标不乱跳，限制小数位与范围，粘贴自动规范化，下方同步显示人民币大写与「约 1.2亿」估读。 Currency / money input with thousands separators and uppercase RMB preview.",
   "dependencies": [
     "class-variance-authority"
   ],

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "account-01",
-  "title": "个人中心",
-  "description": "管理个人资料、登录方式、安全凭据与设备，支持数据导出和注销冷静期。",
+  "title": "个人中心 · Account Center",
+  "description": "管理个人资料、登录方式、安全凭据与设备，支持数据导出和注销冷静期。 Account center / user profile page: personal info, login methods, security, devices, data export and account deletion.",
   "dependencies": [
     "lucide-react"
   ],

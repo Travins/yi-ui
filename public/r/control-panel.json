@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "control-panel",
-  "title": "控制面板",
-  "description": "承载方条控件的面板容器：标题栏、分组网格、恢复按钮，以及把当前参数复制为 JSX 的按钮。",
+  "title": "控制面板 · Control Panel",
+  "description": "承载方条控件的面板容器：标题栏、分组网格、恢复按钮，以及把当前参数复制为 JSX 的按钮。 Control panel for tweaking parameters, with reset and copy as JSX.",
   "dependencies": [
     "lucide-react"
   ],

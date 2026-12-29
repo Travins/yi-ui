@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import type { MDXComponents } from "mdx/types"
 import { source } from "@/lib/source"
 import { siteConfig } from "@/config/site"
-import { pageMetadata } from "@/lib/metadata"
+import { entryMeta, pageMetadata } from "@/lib/metadata"
 import { DocsShell } from "./docs-shell"
 import { BlockViewer } from "./block-viewer"
 import { mdxComponents } from "./mdx-components"
@@ -36,8 +36,7 @@ export async function entryMetadata(
 ): Promise<Metadata> {
   const page = getPage(section, (await params).slug)
   return pageMetadata({
-    title: page.data.title,
-    description: page.data.description,
+    ...entryMeta(page.slugs[1], page.data.title, page.data.description),
     path: page.url,
     ogKey: page.slugs.join("/"),
   })

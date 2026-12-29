@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "bar-date",
-  "title": "方条日期选择",
-  "description": "直接输入，或从日历里选择一天，适合截止日期、预约和生日。",
+  "title": "方条日期选择 · Bar Date",
+  "description": "直接输入，或从日历里选择一天，适合截止日期、预约和生日。 Date picker: type a date or pick a day from the calendar.",
   "dependencies": [
     "lucide-react"
   ],

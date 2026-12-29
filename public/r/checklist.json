@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "checklist",
-  "title": "手写清单",
-  "description": "勾选时文字被手写感划线划掉的清单，支持受控与非受控、进度汇总、自动播放与紧凑尺寸。",
+  "title": "手写清单 · Checklist",
+  "description": "勾选时文字被手写感划线划掉的清单，支持受控与非受控、进度汇总、自动播放与紧凑尺寸。 Hand-drawn checklist / todo list with animated strike-through.",
   "dependencies": [
     "@base-ui/react",
     "motion"

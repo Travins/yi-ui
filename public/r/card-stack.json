@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "card-stack",
-  "title": "卡片堆叠",
-  "description": "细边框卡片的层叠轮播，支持自动轮换、拖拽、键盘切换与减少动态效果。",
+  "title": "卡片堆叠 · Card Stack",
+  "description": "细边框卡片的层叠轮播，支持自动轮换、拖拽、键盘切换与减少动态效果。 Stacked card carousel for testimonials, with autoplay and drag.",
   "dependencies": [
     "motion",
     "lucide-react"

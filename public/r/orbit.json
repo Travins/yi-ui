@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "orbit",
-  "title": "轨道环绕",
-  "description": "可组合的同心轨道与正向节点，支持半弧、反向运行与离屏暂停。",
+  "title": "轨道环绕 · Orbit",
+  "description": "可组合的同心轨道与正向节点，支持半弧、反向运行与离屏暂停。 Orbiting icons on concentric circles.",
   "dependencies": [
     "motion"
   ],

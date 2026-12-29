@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "id-number-input",
-  "title": "证件号输入",
-  "description": "身份证号、银行卡号与统一社会信用代码输入：自动整理与分组、保持光标、失焦校验，支持打码显示和原始值提交。",
+  "title": "证件号输入 · ID Number Input",
+  "description": "身份证号、银行卡号与统一社会信用代码输入：自动整理与分组、保持光标、失焦校验，支持打码显示和原始值提交。 Chinese ID card, bank card and tax number input with validation and masking.",
   "registryDependencies": [
     "https://yiui.dev/r/bar-field.json"
   ],

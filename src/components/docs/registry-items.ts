@@ -7,8 +7,12 @@ export type CssTree = { [key: string]: string | CssTree }
 export type RegistryItem = {
   name: string
   type: string
+  /** 中文名和中文说明 */
   title: string
   description: string
+  /** 英文名和带常用搜索词的英文说明，只给搜索用 */
+  titleEn: string
+  descriptionEn: string
   dependencies?: string[]
   registryDependencies?: string[]
   files: RegistryFile[]
@@ -27,7 +31,25 @@ export const entrySections = {
 } as const
 export type EntrySection = keyof typeof entrySections
 
-const items = registry.items as RegistryItem[]
+/**
+ * registry.json 里的标题和说明是中英对照：「中文名 · English Name」「中文说明。 English sentence.」，
+ * 让 shadcn CLI 和 MCP 用英文也能搜到。站内界面只显示中文，在这里拆开。
+ */
+export function splitBilingual(title: string, description: string) {
+  const [zh = title, en = ""] = title.split(" · ")
+  const end = description.lastIndexOf("。") + 1
+  return {
+    title: zh,
+    titleEn: en,
+    description: description.slice(0, end),
+    descriptionEn: description.slice(end).trim(),
+  }
+}
+
+const items = registry.items.map((item) => ({
+  ...item,
+  ...splitBilingual(item.title, item.description),
+})) as RegistryItem[]
 
 export function getRegistryItem(name: string) {
   const item = items.find((entry) => entry.name === name)

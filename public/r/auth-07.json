@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "auth-07",
-  "title": "锁屏与重新验证",
-  "description": "已登录用户的全屏锁屏：大号时钟、头像问候，用密码或 6 位 PIN 解锁，连续输错会暂时锁定并倒计时恢复。",
+  "title": "锁屏与重新验证 · Lock Screen",
+  "description": "已登录用户的全屏锁屏：大号时钟、头像问候，用密码或 6 位 PIN 解锁，连续输错会暂时锁定并倒计时恢复。 Lock screen: unlock the session with a password or PIN.",
   "dependencies": [
     "input-otp",
     "lucide-react",

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "greeting",
-  "title": "时段问候",
-  "description": "按访客本地时间问候：时段图标与色调、可配置的分段时间与称呼；附带四时段指示条和会轮换副标题的问候卡片，首屏用静态文案避免水合差异。",
+  "title": "时段问候 · Greeting",
+  "description": "按访客本地时间问候：时段图标与色调、可配置的分段时间与称呼；附带四时段指示条和会轮换副标题的问候卡片，首屏用静态文案避免水合差异。 Time-of-day greeting card for welcome headers and dashboards.",
   "dependencies": [
     "lucide-react",
     "motion"

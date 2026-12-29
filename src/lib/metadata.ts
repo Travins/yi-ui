@@ -1,11 +1,29 @@
 import type { Metadata } from "next"
 import { siteConfig } from "@/config/site"
+import {
+  getRegistryItem,
+  hasRegistryItem,
+} from "@/components/docs/registry-items"
 
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 }
 
 /** 分享卡片地址：key 对应 src/lib/og-cards.ts，由 /og/[...slug] 在构建时生成；相对地址会经 metadataBase 变成绝对地址 */
 export function ogImageUrl(key: string) {
   return `/og/${key}.png`
+}
+
+/** 条目页的标题和说明补上英文，方便搜索引擎匹配；页面正文仍只有中文 */
+export function entryMeta(
+  name: string | undefined,
+  title: string,
+  description: string,
+) {
+  if (!name || !hasRegistryItem(name)) return { title, description }
+  const { titleEn, descriptionEn } = getRegistryItem(name)
+  return {
+    title: `${title} ${titleEn}`,
+    description: `${description} ${descriptionEn}`,
+  }
 }
 
 /**

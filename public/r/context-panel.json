@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "context-panel",
-  "title": "上下文面板",
-  "description": "主内容右侧的详情面板：开合状态独立于左侧导航，页面用插槽声明内容，没有内容时开合按钮不出现，窄屏变成抽屉。",
+  "title": "上下文面板 · Context Panel",
+  "description": "主内容右侧的详情面板：开合状态独立于左侧导航，页面用插槽声明内容，没有内容时开合按钮不出现，窄屏变成抽屉。 Contextual right side panel / details pane that becomes a drawer on mobile.",
   "dependencies": [
     "lucide-react"
   ],

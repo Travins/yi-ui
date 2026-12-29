@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sidebar-03",
-  "title": "工作区树侧栏",
-  "description": "图标轨与工作区树双栏侧栏，支持树键盘导航、模块切换、筛选和移动端抽屉。",
+  "title": "工作区树侧栏 · Workspace Tree",
+  "description": "图标轨与工作区树双栏侧栏，支持树键盘导航、模块切换、筛选和移动端抽屉。 Workspace file tree sidebar (tree view) with keyboard navigation and filtering.",
   "dependencies": [
     "lucide-react"
   ],

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "bar-select",
-  "title": "方条下拉选择",
-  "description": "方条下拉选择，支持搜索、多选、分组与触屏底部面板。",
+  "title": "方条下拉选择 · Bar Select",
+  "description": "方条下拉选择，支持搜索、多选、分组与触屏底部面板。 Select / combobox dropdown with search, multi-select and groups.",
   "dependencies": [
     "lucide-react",
     "class-variance-authority"

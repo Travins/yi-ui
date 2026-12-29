@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "grid-layout",
-  "title": "线条网格布局",
-  "description": "带全宽横线、竖线容器、刻度尺等多种纹路分隔带和交点十字的响应式布局原语。",
+  "title": "线条网格布局 · Grid Layout",
+  "description": "带全宽横线、竖线容器、刻度尺等多种纹路分隔带和交点十字的响应式布局原语。 Line-grid page layout: full-width rules, ruled container, columns, patterned dividers and crosshairs.",
   "dependencies": [
     "class-variance-authority"
   ],

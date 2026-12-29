@@ -15,7 +15,7 @@ metadata:
 
 1. **源码**：`src/registry/{ui,blocks,pages}/<name>/`，组件入口通常为 `<name>.tsx`，区块和页面按实际文件结构登记，页面含 `page.tsx`。
 2. **登记 `registry.json`**
-   - `name`、`type`、`title`、`description`（中文）。
+   - `title` 写「中文名 · 英文名」，英文名和 MDX 的 `titleEn` 一致。`description` 先写中文，以「。」结束，再加一句英文，带上别人常搜的叫法（如 date picker、calendar）。shadcn CLI 和 MCP 只搜 `name`、`title`、`description`，没有英文就搜不到；站内界面仍只显示中文。新条目在 `scripts/registry-search.test.ts` 补一个搜索词。
    - `dependencies` 写 npm 包；`registryDependencies` 写 shadcn 组件名，或本站条目的完整 URL。
    - `files` 列出全部文件；页面文件必须写 `target`（如 `app/page.tsx`）。两个条目有意写同一个路由文件时，按 `orders-console-01` 的 `meta.overrides` 登记。
    - 新的工具类、CSS 变量写进 `css` / `cssVars`。grid-layout 条目的 `css` 由 `src/styles/grid.css` 生成，不手改。

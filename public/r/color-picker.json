@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "color-picker",
-  "title": "颜色选择",
-  "description": "可直接编辑 HEX 的方条颜色选择，支持二维取色、透明度与预设色板。",
+  "title": "颜色选择 · Color Picker",
+  "description": "可直接编辑 HEX 的方条颜色选择，支持二维取色、透明度与预设色板。 Color picker with HEX input, alpha and preset swatches.",
   "dependencies": [
     "@base-ui/react",
     "lucide-react"
